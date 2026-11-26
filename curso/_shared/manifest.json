@@ -8,7 +8,7 @@
     ]},
     { "n": "2", "title": "Técnica I · Base", "modules": [
       { "id": "2-1", "title": "Identidade — o arquivo-alma (CLAUDE.md)", "topics": 9, "href": "curso/trilha2/modulo-2-1.html" },
-      { "id": "2-2", "title": "Substrato & Contexto — o caminhão de lixo em chamas", "topics": 9, "href": "curso/trilha2/modulo-2-2.html" },
+      { "id": "2-2", "title": "Substrato & Contexto — o caminhêo de lixo em chamas", "topics": 9, "href": "curso/trilha2/modulo-2-2.html" },
       { "id": "2-3", "title": "Regras & Ganchos — as cercas", "topics": 9, "href": "curso/trilha2/modulo-2-3.html" }
     ]},
     { "n": "3", "title": "Técnica II · Capacidade", "modules": [
@@ -30,7 +30,7 @@
       { "id": "5-3", "title": "Support OS", "topics": 7, "href": "curso/trilha5/modulo-5-3.html" },
       { "id": "5-4", "title": "Content OS", "topics": 7, "href": "curso/trilha5/modulo-5-4.html" },
       { "id": "5-5", "title": "Consulting OS", "topics": 7, "href": "curso/trilha5/modulo-5-5.html" },
-      { "id": "5-6", "title": "Freedom OS & padrões de produção", "topics": 8, "href": "curso/trilha5/modulo-5-6.html" },
+      { "id": "5-6", "title": "Freedom OS & padrões de produçêo", "topics": 8, "href": "curso/trilha5/modulo-5-6.html" },
       { "id": "5-7", "title": "OS que trabalha horas sozinho", "topics": 7, "href": "curso/trilha5/modulo-5-7.html" }
     ]}
   ]

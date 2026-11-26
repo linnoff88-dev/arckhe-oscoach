@@ -3535,7 +3535,7 @@
   "ff307286e58a1ff5": "never logs this actual value",
   "36a48d80e075f887": "in any file in the folder. Instead, it uses a stable, non-identifying identifier: \"Client A,\" initials, a short code.",
   "c2a116aa910d147b": "handle",
-  "c701206045b86d32": "(identifier) is a nickname that represents data without revealing it. Instead of writing \"Maria and João Silva,\" the OS writes \"Couple A.\" You know who they are; the file doesn’t. That way, even if the folder leaks, no personal data goes with it.",
+  "c701206045b86d32": "(identifier) is a nickname that represents data without revealing it. Instead of writing \"Maria and Joêo Silva,\" the OS writes \"Couple A.\" You know who they are; the file doesn’t. That way, even if the folder leaks, no personal data goes with it.",
   "0b7777d2bf93f243": "The forbidden contradiction",
   "93c722e11578e60a": "The coach never writes a file that says “this field was excluded” and then lists the field right below. That contradiction is itself a leak. If a handle would make the OS unusable for you, it",
   "a2ac9b474d7bea99": "to record the actual amount instead of deciding on its own.",

@@ -4,29 +4,29 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="oscoach" name="inema-course"/>
+<meta content="oscoach" name="ARCKHÉ-course"/>
 <title>Module 3.2 · Tools &amp; Connections — the wires going out | AIOS</title>
 <!-- ANTI-FOUC (Erro #18) -->
 <script>
   (function () {
     try {
       var html = document.documentElement;
-      var DEF = { theme: 'inema-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
+      var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('ARCKHÉ.prefs');
         if (raw) { var parsed = JSON.parse(raw); if (parsed && typeof parsed === 'object') { for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k]; } }
-        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'inema-dark'; }
+        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'ARCKHÉ-dark'; }
       } catch (e) { p = clone(DEF); }
-      var THEMES = { 'inema-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
-      var t = THEMES[p.theme] || THEMES['inema-dark'];
+      var THEMES = { 'ARCKHÉ-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['ARCKHÉ-dark'];
       if (t.dark === true) html.classList.add('dark'); else if (t.dark === false) html.classList.remove('dark');
       if (t.attr) html.setAttribute('data-theme', t.attr); else html.removeAttribute('data-theme');
       html.style.colorScheme = (t.cs ? t.cs : (html.classList.contains('dark') ? 'dark' : 'light'));
       html.setAttribute('data-font', p.font || 'inter'); html.setAttribute('data-accent', p.accent || 'emerald');
       var s = html.style, scale = (+p.fontScale || 100);
-      s.setProperty('--inema-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
+      s.setProperty('--ARCKHÉ-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
       s.setProperty('--measure', (+p.lineWidth || 68) + 'ch'); s.setProperty('--lh-body', (+p.leading || 1.7).toString());
       var fam = p.font === 'system' ? 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' : (p.font === 'leitura' ? '"Atkinson Hyperlegible", "Inter", system-ui, sans-serif' : '"Inter", system-ui, sans-serif');
       s.setProperty('--font-body', fam);
@@ -37,7 +37,7 @@
   })();
   </script>
 <!-- MANIFESTO (idêntico em toda página — Erro #28) -->
-<script data-inema-manifest="" type="application/json">
+<script data-ARCKHÉ-manifest="" type="application/json">
 {
   "course": "oscoach",
   "tracks": [
@@ -283,8 +283,8 @@
     }
   </style>
 <link href="../../../assets/learn.css" rel="stylesheet"/>
-<link href="https://inematds.github.io/oscoach/curso/trilha3/modulo-3-2.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/oscoach/en/curso/trilha3/modulo-3-2.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/oscoach/es/curso/trilha3/modulo-3-2.html" hreflang="es" rel="alternate"/><link href="https://inematds.github.io/oscoach/curso/trilha3/modulo-3-2.html" hreflang="x-default" rel="alternate"/><link href="https://inematds.github.io/oscoach/en/curso/trilha3/modulo-3-2.html" rel="canonical"/></head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="modulo-3-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">EN</a><a href="../../../es/curso/trilha3/modulo-3-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha3/modulo-3-2.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/en/curso/trilha3/modulo-3-2.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha3/modulo-3-2.html" hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha3/modulo-3-2.html" hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/en/curso/trilha3/modulo-3-2.html" rel="canonical"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="modulo-3-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">EN</a><a href="../../../es/curso/trilha3/modulo-3-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <a class="skip" href="#conteudo">Skip to content</a>
 <!-- NAV (curso/trilhaN/ — T3 ATIVA) -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -295,7 +295,7 @@
 <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">AIOS</span>
 </a>
 <span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a>
 </div>
 <div class="flex items-center gap-1 sm:gap-1.5">
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors whitespace-nowrap" href="../trilha1/index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentals</span></a>
@@ -304,39 +304,39 @@
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors whitespace-nowrap" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Step-by-step</span></a>
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors whitespace-nowrap" href="../trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Advanced</span></a>
 <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
-<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-inema-journey-open="" type="button">
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
 <span aria-hidden="true">◷</span><span class="hidden md:inline">My journey</span>
-<span class="inema-journey-badge" data-count="0" data-inema-journey-badge=""></span>
+<span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
 </button>
 <div class="relative">
-<button aria-expanded="false" class="inema-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-inema-appearance-toggle="#inema-appearance-panel" type="button">
+<button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-ARCKHÉ-appearance-toggle="#ARCKHÉ-appearance-panel" type="button">
 <span aria-hidden="true">◑</span><span class="hidden md:inline">Appearance</span>
 </button>
-<div class="inema-appearance-pop right-0" data-inema-appearance="" id="inema-appearance-panel">
-<div class="inema-pref-group"><span class="inema-pref-group__label">Topic</span>
-<div class="inema-segment"><button data-inema-set-theme="inema-dark" type="button">Dark</button><button data-inema-set-theme="claro" type="button">Clear</button><button data-inema-set-theme="sepia" type="button">Sepia</button></div>
-<div class="inema-segment"><button data-inema-set-theme="foco" type="button">Focus</button><button data-inema-set-theme="contraste" type="button">High contrast</button></div>
+<div class="ARCKHÉ-appearance-pop right-0" data-ARCKHÉ-appearance="" id="ARCKHÉ-appearance-panel">
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Topic</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Dark</button><button data-ARCKHÉ-set-theme="claro" type="button">Clear</button><button data-ARCKHÉ-set-theme="sepia" type="button">Sepia</button></div>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="foco" type="button">Focus</button><button data-ARCKHÉ-set-theme="contraste" type="button">High contrast</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Source</span>
-<div class="inema-segment"><button data-inema-set-font="inter" type="button">Inter</button><button data-inema-set-font="system" type="button">System</button><button data-inema-set-font="leitura" type="button">Reading</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Source</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-font="inter" type="button">Inter</button><button data-ARCKHÉ-set-font="system" type="button">System</button><button data-ARCKHÉ-set-font="leitura" type="button">Reading</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Size</span>
-<div class="inema-segment"><button data-inema-set-fontscale="100" type="button">A</button><button data-inema-set-fontscale="112" type="button">A+</button><button data-inema-set-fontscale="125" type="button">A++</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Size</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-fontscale="100" type="button">A</button><button data-ARCKHÉ-set-fontscale="112" type="button">A+</button><button data-ARCKHÉ-set-fontscale="125" type="button">A++</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Width</span>
-<div class="inema-segment"><button data-inema-set-linewidth="60" type="button">Narrow</button><button data-inema-set-linewidth="68" type="button">Intermediate</button><button data-inema-set-linewidth="75" type="button">Broad</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Width</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-linewidth="60" type="button">Narrow</button><button data-ARCKHÉ-set-linewidth="68" type="button">Intermediate</button><button data-ARCKHÉ-set-linewidth="75" type="button">Broad</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Subtext</span>
-<div class="inema-segment"><button data-inema-set-leading="1.45" type="button">Compact</button><button data-inema-set-leading="1.7" type="button">Comfortable</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Subtext</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-leading="1.45" type="button">Compact</button><button data-ARCKHÉ-set-leading="1.7" type="button">Comfortable</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Accent</span>
-<div class="inema-accent-grid">
-<button aria-label="Emerald accent" data-inema-set-accent="emerald" type="button"></button>
-<button aria-label="Blue accent" data-inema-set-accent="blue" type="button"></button>
-<button aria-label="Purple accent" data-inema-set-accent="purple" type="button"></button>
-<button aria-label="Amber accent" data-inema-set-accent="amber" type="button"></button>
-<button aria-label="Teal accent" data-inema-set-accent="teal" type="button"></button>
-<button aria-label="Pink accent" data-inema-set-accent="rose" type="button"></button>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Accent</span>
+<div class="ARCKHÉ-accent-grid">
+<button aria-label="Emerald accent" data-ARCKHÉ-set-accent="emerald" type="button"></button>
+<button aria-label="Blue accent" data-ARCKHÉ-set-accent="blue" type="button"></button>
+<button aria-label="Purple accent" data-ARCKHÉ-set-accent="purple" type="button"></button>
+<button aria-label="Amber accent" data-ARCKHÉ-set-accent="amber" type="button"></button>
+<button aria-label="Teal accent" data-ARCKHÉ-set-accent="teal" type="button"></button>
+<button aria-label="Pink accent" data-ARCKHÉ-set-accent="rose" type="button"></button>
 </div>
 </div>
 </div>
@@ -349,7 +349,7 @@
 </div>
 </div>
 </nav>
-<main data-inema-module="3-2" data-inema-track="3" id="conteudo">
+<main data-ARCKHÉ-module="3-2" data-ARCKHÉ-track="3" id="conteudo">
 <!-- BREADCRUMB -->
 <nav aria-label="Navigation path" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
 <div class="flex items-center space-x-2 text-sm text-neutral-400">
@@ -372,8 +372,8 @@
 </div>
 <!-- progresso do módulo -->
 <div class="flex items-center gap-3 mt-8">
-<div aria-label="Module 3.2 progress" class="inema-ring" data-inema-meter="modulo:3-2"><span class="inema-ring__value" data-inema-meter-pct="">0%</span></div>
-<div class="inema-meter-label" data-inema-meter="modulo:3-2"><strong data-inema-meter-frac="">0 of 0</strong> topics read · <span data-inema-section-counter="">Section 1 of 9</span></div>
+<div aria-label="Module 3.2 progress" class="ARCKHÉ-ring" data-ARCKHÉ-meter="modulo:3-2"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
+<div class="ARCKHÉ-meter-label" data-ARCKHÉ-meter="modulo:3-2"><strong data-ARCKHÉ-meter-frac="">0 of 0</strong> topics read · <span data-ARCKHÉ-section-counter="">Section 1 of 9</span></div>
 </div>
 </div>
 </header>
@@ -381,38 +381,38 @@
 <div class="lg:flex lg:gap-10">
 <!-- TOC sticky + scrollspy -->
 <aside class="hidden lg:block lg:w-56 flex-shrink-0">
-<nav aria-label="Page index" class="sticky top-20 self-start" data-inema-toc="">
+<nav aria-label="Page index" class="sticky top-20 self-start" data-ARCKHÉ-toc="">
 <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">In this module</p>
 <ol class="space-y-1 text-sm">
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-1">1. Skill, CLI, API, or MCP?</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-2">2. MCP loses relevance</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-3">3. CLI from an API</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-4">4. Read-only CLI</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-5">5. Be intentional</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-6">6. Real examples</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-7">7. Copy-run: API → read-only CLI</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-8">8. When NOT to create infrastructure</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-9">9. Agent Runtime</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-1">1. Skill, CLI, API, or MCP?</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-2">2. MCP loses relevance</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-3">3. CLI from an API</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-4">4. Read-only CLI</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-5">5. Be intentional</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-6">6. Real examples</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-7">7. Copy-run: API → read-only CLI</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-8">8. When NOT to create infrastructure</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-9">9. Agent Runtime</a></li>
 </ol>
 </nav>
 </aside>
 <!-- ARTIGO -->
-<article class="inema-prose flex-1 min-w-0">
+<article class="ARCKHÉ-prose flex-1 min-w-0">
 <h2 class="text-2xl font-bold mb-8">Detailed content</h2>
 <!-- TÓPICO 1 -->
-<section class="mb-16" data-inema-topic="modulo-3-2#topico-1" id="topico-1" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-1" id="topico-1" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span>
 <h2 class="text-2xl font-bold pt-1">❓ Skill, CLI, API, or just MCP?</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Mark a question about this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Mark a question about this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t1-p1">Before connecting any tool to your OS, audit it: does it give you a <strong class="text-purple-400">skill</strong>, one <strong class="text-purple-400">CLI</strong>, one <strong class="text-purple-400">API</strong> or just one <strong class="text-purple-400">MCP</strong>? The answer determines the path—and sometimes you use a combination of all four.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t1-p1">Before connecting any tool to your OS, audit it: does it give you a <strong class="text-purple-400">skill</strong>, one <strong class="text-purple-400">CLI</strong>, one <strong class="text-purple-400">API</strong> or just one <strong class="text-purple-400">MCP</strong>? The answer determines the path—and sometimes you use a combination of all four.</p>
 <div class="bg-dark-800 border border-purple-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-purple-400 font-semibold mb-1">🌱 New here?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m3-2-t1-p2">The four connectors, one sentence each: a <strong>API</strong> is a service’s data doorway (the building’s "service entrance"). A <strong>CLI</strong> (command-line interface) is a terminal program that communicates with this service—a compact remote control. A <strong>MCP</strong> (Model Context Protocol) is a power adapter that plugs AI into an external tool. And an <strong>skill</strong> is the recipe that uses those wires. Knowing which one exists for each tool is the starting point.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m3-2-t1-p2">The four connectors, one sentence each: a <strong>API</strong> is a service’s data doorway (the building’s "service entrance"). A <strong>CLI</strong> (command-line interface) is a terminal program that communicates with this service—a compact remote control. A <strong>MCP</strong> (Model Context Protocol) is a power adapter that plugs AI into an external tool. And an <strong>skill</strong> is the recipe that uses those wires. Knowing which one exists for each tool is the starting point.</p>
 </div>
 <!-- SVG A: os 4 conectores -->
 <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
@@ -452,7 +452,7 @@
 </div>
 <p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-purple-400">How to read:</strong> there are four possible paths between the OS and the same tool. This module asks which one to choose—and the tool doesn't always offer all of them.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Why learn</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t1-p3">Because choosing the wrong connector is costly—in maintenance and context. Asking the question first filters the effort: if there’s a ready-made skill, you may not need to build anything; if there’s an API and the work is command-line based, building your own CLI may be worthwhile.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t1-p3">Because choosing the wrong connector is costly—in maintenance and context. Asking the question first filters the effort: if there’s a ready-made skill, you may not need to build anything; if there’s an API and the work is command-line based, building your own CLI may be worthwhile.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Key concepts</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Skill</div><div class="text-xs text-neutral-400">the recipe</div></div>
@@ -461,26 +461,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">MCP</div><div class="text-xs text-neutral-400">power adapter</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Mark as read</span>
-<span class="inema-label-done">Read</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Mark as read</span>
+<span class="ARCKHÉ-label-done">Read</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 2 -->
-<section class="mb-16" data-inema-topic="modulo-3-2#topico-2" id="topico-2" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-2" id="topico-2" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span>
 <h2 class="text-2xl font-bold pt-1">📉 MCP becomes less relevant over time</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Mark a question about this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Mark a question about this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t2-p1">A pattern the author observes: over time, the <strong class="text-purple-400">MCP tends to become less relevant</strong>. It remains useful in one specific case—when the tool provides MCP but <strong class="text-neutral-100">no</strong> provides an API. Then you use what you have. But when there is an API, a skill or a custom CLI is almost always a better fit.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t2-p1">A pattern the author observes: over time, the <strong class="text-purple-400">MCP tends to become less relevant</strong>. It remains useful in one specific case—when the tool provides MCP but <strong class="text-neutral-100">no</strong> provides an API. Then you use what you have. But when there is an API, a skill or a custom CLI is almost always a better fit.</p>
 <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> The audit question</h3>
 <p class="text-neutral-300 text-sm">"Does this tool give me a skill, CLI, and API — or <strong class="text-neutral-100">only</strong> MCP?" If an API is available and the work is mostly command-line based, create your own CLI. If only MCP is available, install the MCP without guilt: it's the best available there.</p>
@@ -504,7 +504,7 @@
 </div>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Why learn</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t2-p2">Because it gets you off autopilot when it comes to “installing the trendy MCP.” By treating MCP as an exception (MCP-only, no API), you favor leaner, more controllable connections—and your OS has fewer components to maintain.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t2-p2">Because it gets you off autopilot when it comes to “installing the trendy MCP.” By treating MCP as an exception (MCP-only, no API), you favor leaner, more controllable connections—and your OS has fewer components to maintain.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Key concepts</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">MCP in decline</div><div class="text-xs text-neutral-400">less relevant</div></div>
@@ -513,26 +513,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Audit</div><div class="text-xs text-neutral-400">what the tool provides</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Mark as read</span>
-<span class="inema-label-done">Read</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Mark as read</span>
+<span class="ARCKHÉ-label-done">Read</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 3 -->
-<section class="mb-16" data-inema-topic="modulo-3-2#topico-3" id="topico-3" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-3" id="topico-3" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span>
 <h2 class="text-2xl font-bold pt-1">🛠️ Build Your Own CLI from an API</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Mark a question about this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Mark a question about this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t3-p1">Here’s the superpower of this layer: <strong class="text-purple-400">you can wrap any API in your own CLI</strong>. If the tool provides an API and you perform many command-line actions, just ask Claude Code: "turn this API into a custom CLI, and these are the functions I care about".</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t3-p1">Here’s the superpower of this layer: <strong class="text-purple-400">you can wrap any API in your own CLI</strong>. If the tool provides an API and you perform many command-line actions, just ask Claude Code: "turn this API into a custom CLI, and these are the functions I care about".</p>
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
 <p class="text-xs text-neutral-500 mb-2 font-semibold">Illustrative recreation — what you get</p>
 <pre class="font-mono text-xs sm:text-sm text-neutral-300 overflow-x-auto leading-relaxed whitespace-pre-wrap"><span class="text-red-400"># before: raw, verbose API call</span>
@@ -547,7 +547,7 @@ meuservico listar --limite 50</pre>
 <p class="text-neutral-300 text-sm">You don’t involve the entire API — only the <strong class="text-neutral-100">functions that matter to you</strong>. The CLI becomes your “tool context creation”: a concise vocabulary of your own that Claude Code uses predictably, without having to remember endpoints and headers.</p>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Why learn</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t3-p2">Because it unlocks any tool with an API. Instead of depending on a third-party MCP or raw calls, you design the remote control to fit your OS—with only the buttons you use. And it’s the foundation for the security hack in the next topic.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t3-p2">Because it unlocks any tool with an API. Instead of depending on a third-party MCP or raw calls, you design the remote control to fit your OS—with only the buttons you use. And it’s the foundation for the security hack in the next topic.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Key concepts</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">API wrapper</div><div class="text-xs text-neutral-400">wrap in a CLI</div></div>
@@ -556,29 +556,29 @@ meuservico listar --limite 50</pre>
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Predictable</div><div class="text-xs text-neutral-400">Claude uses it the same way</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Mark as read</span>
-<span class="inema-label-done">Read</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Mark as read</span>
+<span class="ARCKHÉ-label-done">Read</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 4 — O HACK -->
-<section class="mb-16" data-inema-topic="modulo-3-2#topico-4" id="topico-4" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-4" id="topico-4" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span>
 <h2 class="text-2xl font-bold pt-1">🔒 The security hack: the read-only CLI</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Mark a question about this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Mark a question about this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t4-p1">This is the topic that changes how you connect the OS to data that matters. When you create your CLI from the API, you can <strong class="text-purple-400">intentionally remove all write access</strong>. The CLI only reads information; it never writes anything. This “interesting trick” is one of the biggest risk reductions in the entire course.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t4-p1">This is the topic that changes how you connect the OS to data that matters. When you create your CLI from the API, you can <strong class="text-purple-400">intentionally remove all write access</strong>. The CLI only reads information; it never writes anything. This “interesting trick” is one of the biggest risk reductions in the entire course.</p>
 <div class="bg-dark-800 border border-purple-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-purple-400 font-semibold mb-1">🌱 New here?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m3-2-t4-p2">In APIs, reading data is a <strong>GET</strong>; recording/changing is a <strong>POST</strong>/<strong>PUT</strong>/<strong>DELETE</strong>. A CLI <strong>read-only</strong> (read-only) only implements GETs—the write commands simply <strong>don’t exist</strong> in it. It’s not a “soft” rule asking the AI not to write: it’s the physical absence of the button.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m3-2-t4-p2">In APIs, reading data is a <strong>GET</strong>; recording/changing is a <strong>POST</strong>/<strong>PUT</strong>/<strong>DELETE</strong>. A CLI <strong>read-only</strong> (read-only) only implements GETs—the write commands simply <strong>don’t exist</strong> in it. It’s not a “soft” rule asking the AI not to write: it’s the physical absence of the button.</p>
 </div>
 <!-- SVG B: read passa, write bloqueado -->
 <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
@@ -631,7 +631,7 @@ meuservico listar --limite 50</pre>
 </div>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Why learn</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t4-p3">Because it’s the difference between trusting and hoping. If you point Claude Code directly at the API or at a skill with write access, it might—depending on how deeply it’s embedded in the context—trigger an endpoint that overwrites data. The read-only CLI removes that possibility at the root: the tripwire that keeps the system safe enough for daily use.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t4-p3">Because it’s the difference between trusting and hoping. If you point Claude Code directly at the API or at a skill with write access, it might—depending on how deeply it’s embedded in the context—trigger an endpoint that overwrites data. The read-only CLI removes that possibility at the root: the tripwire that keeps the system safe enough for daily use.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Key concepts</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Read-only</div><div class="text-xs text-neutral-400">read-only</div></div>
@@ -640,26 +640,26 @@ meuservico listar --limite 50</pre>
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Accidental POST</div><div class="text-xs text-neutral-400">the risk that disappears</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Mark as read</span>
-<span class="inema-label-done">Read</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Mark as read</span>
+<span class="ARCKHÉ-label-done">Read</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 5 -->
-<section class="mb-16" data-inema-topic="modulo-3-2#topico-5" id="topico-5" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-5" id="topico-5" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span>
 <h2 class="text-2xl font-bold pt-1">🧰 Be intentional: all infrastructure becomes maintenance</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Mark a question about this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Mark a question about this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t5-p1">Being able to wrap every API in a CLI doesn’t mean you <strong class="text-neutral-100">should</strong>. Be very intentional about the infrastructure you add—because, at the end of the day, <strong class="text-purple-400">you'll have to maintain it</strong>. Every CLI, every connection, is a new component that can break and need attention.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t5-p1">Being able to wrap every API in a CLI doesn’t mean you <strong class="text-neutral-100">should</strong>. Be very intentional about the infrastructure you add—because, at the end of the day, <strong class="text-purple-400">you'll have to maintain it</strong>. Every CLI, every connection, is a new component that can break and need attention.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-4">Why learn — the lifecycle of a piece of infrastructure</h3>
 <div class="space-y-6 mb-6">
 <div class="flex items-start gap-4">
@@ -680,7 +680,7 @@ meuservico listar --limite 50</pre>
 <p class="text-neutral-300 text-sm">"Does this CLI provide enough value to justify maintaining it?" If a ready-made skill already does the job — like the Appify skill handles scraping — the author would rather not break their back maintaining a custom CLI. Fewer parts, less technical debt.</p>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Why learn</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t5-p2">Because infrastructure is seductive and quietly expensive. Every wire you pull outward is a maintenance commitment. Being intentional keeps the OS lightweight, reliable, and easy to audit—the opposite of a web of connections you don’t remember creating.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t5-p2">Because infrastructure is seductive and quietly expensive. Every wire you pull outward is a maintenance commitment. Being intentional keeps the OS lightweight, reliable, and easy to audit—the opposite of a web of connections you don’t remember creating.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Key concepts</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Intentional</div><div class="text-xs text-neutral-400">add with judgment</div></div>
@@ -689,26 +689,26 @@ meuservico listar --limite 50</pre>
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Lightness</div><div class="text-xs text-neutral-400">less is more</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Mark as read</span>
-<span class="inema-label-done">Read</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Mark as read</span>
+<span class="ARCKHÉ-label-done">Read</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 6 -->
-<section class="mb-16" data-inema-topic="modulo-3-2#topico-6" id="topico-6" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-6" id="topico-6" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span>
 <h2 class="text-2xl font-bold pt-1">🧩 Real examples: Supabase, Obsidian, Appify</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Mark a question about this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Mark a question about this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t6-p1">How does this show up in the author's real OSes? Three examples show when to build your own infrastructure and when a third-party skill is enough — the central decision in this module.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t6-p1">How does this show up in the author's real OSes? Three examples show when to build your own infrastructure and when a third-party skill is enough — the central decision in this module.</p>
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><div class="text-2xl mb-2">🗄️</div><div class="font-semibold mb-1">Supabase CLI</div><p class="text-xs text-neutral-400">In Health OS: create databases, edit tables, all frictionlessly. CLI makes sense because usage is constant and command-line based.</p></div>
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><div class="text-2xl mb-2">🧠</div><div class="font-semibold mb-1">Obsidian CLI</div><p class="text-xs text-neutral-400">The “second brain”: storing goals and health notes for the OS to consult when needed. Its own CLI connects everything easily.</p></div>
@@ -719,7 +719,7 @@ meuservico listar --limite 50</pre>
 <p class="text-neutral-300 text-sm">Supabase and Obsidian become <strong class="text-neutral-100">Custom CLI</strong> because usage is intensive, continuous, and command-line based. Appify remains as <strong class="text-neutral-100">ready-made skill</strong> because it already does the job — creating an "Appify CLI" would only add maintenance. Sometimes you combine all three types in the same OS.</p>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Why learn</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t6-p2">Because concrete examples calibrate your judgment. You start asking, for each tool: “Is this heavy command-line use (your own CLI), or is there already a skill that does it (use that)?” That’s the filter that keeps the Tools layer lean.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t6-p2">Because concrete examples calibrate your judgment. You start asking, for each tool: “Is this heavy command-line use (your own CLI), or is there already a skill that does it (use that)?” That’s the filter that keeps the Tools layer lean.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Key concepts</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Supabase CLI</div><div class="text-xs text-neutral-400">Health OS database</div></div>
@@ -728,26 +728,26 @@ meuservico listar --limite 50</pre>
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Combine</div><div class="text-xs text-neutral-400">the three in the same OS</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Mark as read</span>
-<span class="inema-label-done">Read</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Mark as read</span>
+<span class="ARCKHÉ-label-done">Read</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 7 — PRÁTICO / COPY-RUN -->
-<section class="mb-16" data-inema-topic="modulo-3-2#topico-7" id="topico-7" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-7" id="topico-7" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">7</span>
 <h2 class="text-2xl font-bold pt-1">📝 Copy-run: turn this API into a read-only CLI</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Mark a question about this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Mark a question about this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t7-p1">Time to put it all together: topic 3 (CLI from API) with topic 4 (the read-only hack). Pick one of your tools with an API — a database, a CRM, Supabase — and ask Claude Code to wrap it in a CLI that <strong class="text-purple-400">does not physically write</strong>. Paste the prompt below.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t7-p1">Time to put it all together: topic 3 (CLI from API) with topic 4 (the read-only hack). Pick one of your tools with an API — a database, a CRM, Supabase — and ask Claude Code to wrap it in a CLI that <strong class="text-purple-400">does not physically write</strong>. Paste the prompt below.</p>
 <!-- CODE BOX copy-run -->
 <div class="bg-dark-800 border border-purple-500/30 rounded-xl p-5 mb-6">
 <div class="flex items-center gap-2 mb-3"><span class="text-lg">📋</span><h4 class="font-bold text-purple-400">Copy and run in Claude Code</h4></div>
@@ -779,7 +779,7 @@ you'll generate and confirm that NONE of them writes. Wait for my OK.</pre>
 <p class="text-neutral-300 text-sm">The temptation will come up: "just this one little write command." The moment you add write access, the tripwire disappears and the risk of an accidental POST returns. If you really need to write, use a separate, explicit path—never loosen the read-only CLI.</p>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Why learn</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t7-p2">Because it’s the exercise that puts security into practice. Running this prompt gives you a CLI that connects the OS to your data without the risk of destroying it—the production pattern that comes back in every domain in Track 5.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t7-p2">Because it’s the exercise that puts security into practice. Running this prompt gives you a CLI that connects the OS to your data without the risk of destroying it—the production pattern that comes back in every domain in Track 5.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Key concepts</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Read-only</div><div class="text-xs text-neutral-400">GET/list only</div></div>
@@ -788,26 +788,26 @@ you'll generate and confirm that NONE of them writes. Wait for my OK.</pre>
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Confirm first</div><div class="text-xs text-neutral-400">list and wait for OK</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Mark as read</span>
-<span class="inema-label-done">Read</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Mark as read</span>
+<span class="ARCKHÉ-label-done">Read</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 8 -->
-<section class="mb-16" data-inema-topic="modulo-3-2#topico-8" id="topico-8" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-8" id="topico-8" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">8</span>
 <h2 class="text-2xl font-bold pt-1">🚫 When NOT to Create Infrastructure</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Mark a question about this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Mark a question about this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t8-p1">We close out the layer with the most mature decision: knowing <strong class="text-purple-400">stop</strong>. Recognizing when NOT to create infrastructure is just as valuable as knowing how to build it. If an existing skill already delivers the result, creating your own version only adds debt.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t8-p1">We close out the layer with the most mature decision: knowing <strong class="text-purple-400">stop</strong>. Recognizing when NOT to create infrastructure is just as valuable as knowing how to build it. If an existing skill already delivers the result, creating your own version only adds debt.</p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
 <h4 class="font-bold text-purple-400 mb-4">✓ Build when</h4>
@@ -831,7 +831,7 @@ you'll generate and confirm that NONE of them writes. Wait for my OK.</pre>
 <p class="text-neutral-300 text-sm">"I’m more than happy to use the Appify skill. I don’t need to build my own Appify CLI — the skill does the job better than I needed." Not breaking your back maintaining infrastructure someone else has already solved is an engineering decision, not laziness.</p>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Why learn</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t8-p2">Because maturity in the Tools layer means knowing when to build and when to reuse. Every extra piece is debt that compounds. Stopping at the right time keeps the OS lightweight—and gets you ready for the final action layer: Agents.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t8-p2">Because maturity in the Tools layer means knowing when to build and when to reuse. Every extra piece is debt that compounds. Stopping at the right time keeps the OS lightweight—and gets you ready for the final action layer: Agents.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Key concepts</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">A ready-made skill is enough</div><div class="text-xs text-neutral-400">don’t reinvent</div></div>
@@ -840,26 +840,26 @@ you'll generate and confirm that NONE of them writes. Wait for my OK.</pre>
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Reuse &gt; build</div><div class="text-xs text-neutral-400">when it already exists</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Mark as read</span>
-<span class="inema-label-done">Read</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Mark as read</span>
+<span class="ARCKHÉ-label-done">Read</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 9 -->
-<section class="mb-16" data-inema-topic="modulo-3-2#topico-9" id="topico-9" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-9" id="topico-9" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">9</span>
 <h2 class="text-2xl font-bold pt-1">🔌 Agent Runtime: MCP bridge, tool table, and single source of truth for models</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Mark a question about this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Mark a question about this topic" type="button"><span aria-hidden="true">?</span><span>I have a question</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t9-p1">O <a class="text-primary hover:underline" href="https://inematds.github.io/inema-agent-runtime/guia/" rel="noopener" target="_blank">INEMA Agent Runtime</a> is a copyable toolkit for Claude Code and Codex <strong class="text-purple-400">to discover, connect, and use</strong> the tools you already have. It works through your <strong class="text-purple-400">subscription</strong>without paid APIs as a prerequisite. It is the organized version of everything you saw in this module.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t9-p1">O <a class="text-primary hover:underline" href="https://linnoff88-dev.github.io/arckhe-/guia/" rel="noopener" target="_blank">ARCKHÉ Agent Runtime</a> is a copyable toolkit for Claude Code and Codex <strong class="text-purple-400">to discover, connect, and use</strong> the tools you already have. It works through your <strong class="text-purple-400">subscription</strong>without paid APIs as a prerequisite. It is the organized version of everything you saw in this module.</p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
 <h4 class="font-bold text-purple-400 mb-4">📦 What’s in the runtime/ folder</h4>
@@ -881,7 +881,7 @@ you'll generate and confirm that NONE of them writes. Wait for my OK.</pre>
 </ul>
 </div>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t9-p3">A <strong class="text-purple-400">tools table</strong> assigns a level to each action, not to the entire tool. Reading a file is safe; deleting one isn’t. This way, the agent knows on its own when it can act and when it needs to ask.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t9-p3">A <strong class="text-purple-400">tools table</strong> assigns a level to each action, not to the entire tool. Reading a file is safe; deleting one isn’t. This way, the agent knows on its own when it can act and when it needs to ask.</p>
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
 <p class="text-xs text-neutral-500 mb-2 font-semibold">Illustrative: 3 rows from the tools table</p>
 <pre class="font-mono text-xs sm:text-sm text-neutral-300 overflow-x-auto leading-relaxed whitespace-pre-wrap">tool          action             level
@@ -893,9 +893,9 @@ gmail        send email         N1 (prepares, you send)</pre>
 <h3 class="text-lg font-semibold text-amber-400 mb-2 flex items-center"><span class="mr-2">🔑</span> Single source for models and API rules</h3>
 <p class="text-neutral-300 text-sm">A single configuration file specifies which model each bot or app uses. To switch, change it <strong class="text-neutral-100">there</strong>, never in the code. And the rule applies: no API without explicit authorization. An existing key is not permission.</p>
 </div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-6 border border-dark-600"><p class="text-sm text-neutral-300" data-inema-block="m3-2-t9-p4"><strong>🌱 New here?</strong> An MCP bridge is the wire that connects the agent to an external tool. The guard is the gatekeeper: it checks the action’s level before letting it through.</p></div>
+<div class="bg-dark-800/50 rounded-lg p-4 mb-6 border border-dark-600"><p class="text-sm text-neutral-300" data-ARCKHÉ-block="m3-2-t9-p4"><strong>🌱 New here?</strong> An MCP bridge is the wire that connects the agent to an external tool. The guard is the gatekeeper: it checks the action’s level before letting it through.</p></div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Why learn</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-2-t9-p2">Because connecting tools without rules leads to chaos and risk. With a bridge, a level table, and a single source for models, the agent can see what’s available, act within the right limits, and you can switch models in one place.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t9-p2">Because connecting tools without rules leads to chaos and risk. With a bridge, a level table, and a single source for models, the agent can see what’s available, act within the right limits, and you can switch models in one place.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Key concepts</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">MCP bridge</div><div class="text-xs text-neutral-400">connects the tool</div></div>
@@ -904,11 +904,11 @@ gmail        send email         N1 (prepares, you send)</pre>
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Single source</div><div class="text-xs text-neutral-400">models in one file</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Mark as read</span>
-<span class="inema-label-done">Read</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Mark as read</span>
+<span class="ARCKHÉ-label-done">Read</span>
 </button>
 </div>
 </div>
@@ -941,7 +941,7 @@ gmail        send email         N1 (prepares, you send)</pre>
 </main>
 <footer class="border-t border-dark-600 py-8 mt-8">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>AIOS Engineering · INEMA.CLUB — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a></p>
+<p>AIOS Engineering · ARCKHÉ AI — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
 </div>
 </footer>
 <!-- SCRIPTS NÚCLEO v1 -->
@@ -967,15 +967,15 @@ gmail        send email         N1 (prepares, you send)</pre>
       if (themeToggle) themeToggle.addEventListener('click', function () {
         html.classList.toggle('dark'); var nowDark = html.classList.contains('dark'); html.style.colorScheme = nowDark ? 'dark' : 'light';
         try { localStorage.setItem('theme', nowDark ? 'dark' : 'light'); } catch (e) {}
-        try { var p = JSON.parse(localStorage.getItem('inema.prefs') || '{}'); p.theme = nowDark ? 'inema-dark' : 'claro'; localStorage.setItem('inema.prefs', JSON.stringify(p)); } catch (e) {}
+        try { var p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}'); p.theme = nowDark ? 'ARCKHÉ-dark' : 'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); } catch (e) {}
         sync();
       });
     })();
   </script>
-<!-- learn.js + INEMA.init() POR ÚLTIMO (autoResume rola ao último ponto) -->
+<!-- learn.js + ARCKHÉ.init() POR ÚLTIMO (autoResume rola ao último ponto) -->
 <script src="../../../assets/learn.js"></script>
 <script>
-    if (window.INEMA && typeof window.INEMA.init === 'function') { window.INEMA.init({ autoResume: true }); }
+    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init({ autoResume: true }); }
   </script>
 </body>
 </html>

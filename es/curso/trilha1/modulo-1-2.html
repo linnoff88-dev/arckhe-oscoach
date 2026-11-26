@@ -4,29 +4,29 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="oscoach" name="inema-course"/>
+<meta content="oscoach" name="ARCKHÉ-course"/>
 <title>Módulo 1.2 · Las 6 capas y el gráfico circular | AIOS</title>
 <!-- ANTI-FOUC (Erro #18) -->
 <script>
   (function () {
     try {
       var html = document.documentElement;
-      var DEF = { theme: 'inema-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
+      var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('ARCKHÉ.prefs');
         if (raw) { var parsed = JSON.parse(raw); if (parsed && typeof parsed === 'object') { for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k]; } }
-        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'inema-dark'; }
+        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'ARCKHÉ-dark'; }
       } catch (e) { p = clone(DEF); }
-      var THEMES = { 'inema-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
-      var t = THEMES[p.theme] || THEMES['inema-dark'];
+      var THEMES = { 'ARCKHÉ-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['ARCKHÉ-dark'];
       if (t.dark === true) html.classList.add('dark'); else if (t.dark === false) html.classList.remove('dark');
       if (t.attr) html.setAttribute('data-theme', t.attr); else html.removeAttribute('data-theme');
       html.style.colorScheme = (t.cs ? t.cs : (html.classList.contains('dark') ? 'dark' : 'light'));
       html.setAttribute('data-font', p.font || 'inter'); html.setAttribute('data-accent', p.accent || 'emerald');
       var s = html.style, scale = (+p.fontScale || 100);
-      s.setProperty('--inema-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
+      s.setProperty('--ARCKHÉ-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
       s.setProperty('--measure', (+p.lineWidth || 68) + 'ch'); s.setProperty('--lh-body', (+p.leading || 1.7).toString());
       var fam = p.font === 'system' ? 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' : (p.font === 'leitura' ? '"Atkinson Hyperlegible", "Inter", system-ui, sans-serif' : '"Inter", system-ui, sans-serif');
       s.setProperty('--font-body', fam);
@@ -37,7 +37,7 @@
   })();
   </script>
 <!-- MANIFESTO (idêntico em toda página — Erro #28) -->
-<script data-inema-manifest="" type="application/json">
+<script data-ARCKHÉ-manifest="" type="application/json">
 {
   "course": "oscoach",
   "tracks": [
@@ -283,8 +283,8 @@
     }
   </style>
 <link href="../../../assets/learn.css" rel="stylesheet"/>
-<link href="https://inematds.github.io/oscoach/curso/trilha1/modulo-1-2.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/oscoach/en/curso/trilha1/modulo-1-2.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/oscoach/es/curso/trilha1/modulo-1-2.html" hreflang="es" rel="alternate"/><link href="https://inematds.github.io/oscoach/curso/trilha1/modulo-1-2.html" hreflang="x-default" rel="alternate"/><link href="https://inematds.github.io/oscoach/es/curso/trilha1/modulo-1-2.html" rel="canonical"/></head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha1/modulo-1-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha1/modulo-1-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-1-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
+<link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha1/modulo-1-2.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/en/curso/trilha1/modulo-1-2.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha1/modulo-1-2.html" hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha1/modulo-1-2.html" hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha1/modulo-1-2.html" rel="canonical"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha1/modulo-1-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha1/modulo-1-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-1-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
 <a class="skip" href="#conteudo">Saltar al contenido</a>
 <!-- NAV (curso/trilhaN/ — T1 ATIVA) -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -295,7 +295,7 @@
 <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">AIOS</span>
 </a>
 <span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a>
 </div>
 <div class="flex items-center gap-1 sm:gap-1.5">
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10 whitespace-nowrap" href="index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentos</span></a>
@@ -304,39 +304,39 @@
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors whitespace-nowrap" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Paso a paso</span></a>
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors whitespace-nowrap" href="../trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Avanzado</span></a>
 <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
-<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-inema-journey-open="" type="button">
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
 <span aria-hidden="true">◷</span><span class="hidden md:inline">Mi recorrido</span>
-<span class="inema-journey-badge" data-count="0" data-inema-journey-badge=""></span>
+<span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
 </button>
 <div class="relative">
-<button aria-expanded="false" class="inema-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-inema-appearance-toggle="#inema-appearance-panel" type="button">
+<button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-ARCKHÉ-appearance-toggle="#ARCKHÉ-appearance-panel" type="button">
 <span aria-hidden="true">◑</span><span class="hidden md:inline">Apariencia</span>
 </button>
-<div class="inema-appearance-pop right-0" data-inema-appearance="" id="inema-appearance-panel">
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tema</span>
-<div class="inema-segment"><button data-inema-set-theme="inema-dark" type="button">Oscuro</button><button data-inema-set-theme="claro" type="button">Claro</button><button data-inema-set-theme="sepia" type="button">Sepia</button></div>
-<div class="inema-segment"><button data-inema-set-theme="foco" type="button">Enfoque</button><button data-inema-set-theme="contraste" type="button">Alto contraste</button></div>
+<div class="ARCKHÉ-appearance-pop right-0" data-ARCKHÉ-appearance="" id="ARCKHÉ-appearance-panel">
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Oscuro</button><button data-ARCKHÉ-set-theme="claro" type="button">Claro</button><button data-ARCKHÉ-set-theme="sepia" type="button">Sepia</button></div>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="foco" type="button">Enfoque</button><button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Fuente</span>
-<div class="inema-segment"><button data-inema-set-font="inter" type="button">Inter</button><button data-inema-set-font="system" type="button">Sistema</button><button data-inema-set-font="leitura" type="button">Lectura</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fuente</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-font="inter" type="button">Inter</button><button data-ARCKHÉ-set-font="system" type="button">Sistema</button><button data-ARCKHÉ-set-font="leitura" type="button">Lectura</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tamaño</span>
-<div class="inema-segment"><button data-inema-set-fontscale="100" type="button">A</button><button data-inema-set-fontscale="112" type="button">A+</button><button data-inema-set-fontscale="125" type="button">A++</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamaño</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-fontscale="100" type="button">A</button><button data-ARCKHÉ-set-fontscale="112" type="button">A+</button><button data-ARCKHÉ-set-fontscale="125" type="button">A++</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Ancho</span>
-<div class="inema-segment"><button data-inema-set-linewidth="60" type="button">Estrecho</button><button data-inema-set-linewidth="68" type="button">Medio</button><button data-inema-set-linewidth="75" type="button">Amplio</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Ancho</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-linewidth="60" type="button">Estrecho</button><button data-ARCKHÉ-set-linewidth="68" type="button">Medio</button><button data-ARCKHÉ-set-linewidth="75" type="button">Amplio</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Entre líneas</span>
-<div class="inema-segment"><button data-inema-set-leading="1.45" type="button">Compacto</button><button data-inema-set-leading="1.7" type="button">Cómodo</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entre líneas</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button><button data-ARCKHÉ-set-leading="1.7" type="button">Cómodo</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Acento</span>
-<div class="inema-accent-grid">
-<button aria-label="Acento esmeralda" data-inema-set-accent="emerald" type="button"></button>
-<button aria-label="Acento azul" data-inema-set-accent="blue" type="button"></button>
-<button aria-label="Acento morado" data-inema-set-accent="purple" type="button"></button>
-<button aria-label="Acento ámbar" data-inema-set-accent="amber" type="button"></button>
-<button aria-label="Acento teal" data-inema-set-accent="teal" type="button"></button>
-<button aria-label="Acento rosa" data-inema-set-accent="rose" type="button"></button>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span>
+<div class="ARCKHÉ-accent-grid">
+<button aria-label="Acento esmeralda" data-ARCKHÉ-set-accent="emerald" type="button"></button>
+<button aria-label="Acento azul" data-ARCKHÉ-set-accent="blue" type="button"></button>
+<button aria-label="Acento morado" data-ARCKHÉ-set-accent="purple" type="button"></button>
+<button aria-label="Acento ámbar" data-ARCKHÉ-set-accent="amber" type="button"></button>
+<button aria-label="Acento teal" data-ARCKHÉ-set-accent="teal" type="button"></button>
+<button aria-label="Acento rosa" data-ARCKHÉ-set-accent="rose" type="button"></button>
 </div>
 </div>
 </div>
@@ -349,7 +349,7 @@
 </div>
 </div>
 </nav>
-<main data-inema-module="1-2" data-inema-track="1" id="conteudo">
+<main data-ARCKHÉ-module="1-2" data-ARCKHÉ-track="1" id="conteudo">
 <!-- BREADCRUMB -->
 <nav aria-label="Ruta de navegación" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
 <div class="flex items-center space-x-2 text-sm text-neutral-400">
@@ -372,8 +372,8 @@
 </div>
 <!-- progresso do módulo -->
 <div class="flex items-center gap-3 mt-8">
-<div aria-label="Progreso del módulo 1.2" class="inema-ring" data-inema-meter="modulo:1-2"><span class="inema-ring__value" data-inema-meter-pct="">0%</span></div>
-<div class="inema-meter-label" data-inema-meter="modulo:1-2"><strong data-inema-meter-frac="">0 de 0</strong> temas leídos · <span data-inema-section-counter="">Sección 1 de 7</span></div>
+<div aria-label="Progreso del módulo 1.2" class="ARCKHÉ-ring" data-ARCKHÉ-meter="modulo:1-2"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
+<div class="ARCKHÉ-meter-label" data-ARCKHÉ-meter="modulo:1-2"><strong data-ARCKHÉ-meter-frac="">0 de 0</strong> temas leídos · <span data-ARCKHÉ-section-counter="">Sección 1 de 7</span></div>
 </div>
 </div>
 </header>
@@ -381,36 +381,36 @@
 <div class="lg:flex lg:gap-10">
 <!-- TOC sticky + scrollspy -->
 <aside class="hidden lg:block lg:w-56 flex-shrink-0">
-<nav aria-label="Índice de la página" class="sticky top-20 self-start" data-inema-toc="">
+<nav aria-label="Índice de la página" class="sticky top-20 self-start" data-ARCKHÉ-toc="">
 <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">En este módulo</p>
 <ol class="space-y-1 text-sm">
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-1">1. Las 6 capas</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-2">2. Por qué no es igual</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-3">3. El orden que funciona</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-4">4. El error n.º 1</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-5">5. Estáticos vs. dinámicos</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-6">6. Cambia según el dominio</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-7">7. Orden de operaciones</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-1">1. Las 6 capas</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-2">2. Por qué no es igual</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-3">3. El orden que funciona</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-4">4. El error n.º 1</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-5">5. Estáticos vs. dinámicos</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-6">6. Cambia según el dominio</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-7">7. Orden de operaciones</a></li>
 </ol>
 </nav>
 </aside>
 <!-- ARTIGO -->
-<article class="inema-prose flex-1 min-w-0">
+<article class="ARCKHÉ-prose flex-1 min-w-0">
 <h2 class="text-2xl font-bold mb-8">Contenido detallado</h2>
 <!-- TÓPICO 1 -->
-<section class="mb-16" data-inema-topic="modulo-1-2#topico-1" id="topico-1" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-1-2#topico-1" id="topico-1" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span>
 <h2 class="text-2xl font-bold pt-1">🧱 Las 6 capas — visión general</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m1-2-t1-p1">Todo AIOS, por diferente que sea el dominio, se construye a partir de las <strong class="text-emerald-400">las mismas 6 capas</strong>. Pensar en capas es lo que saca al OS del "montón de prompts sueltos" y lo convierte en un sistema con partes identificadas, cada una con una función clara que construyes y auditas por separado.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-2-t1-p1">Todo AIOS, por diferente que sea el dominio, se construye a partir de las <strong class="text-emerald-400">las mismas 6 capas</strong>. Pensar en capas es lo que saca al OS del "montón de prompts sueltos" y lo convierte en un sistema con partes identificadas, cada una con una función clara que construyes y auditas por separado.</p>
 <div class="bg-dark-800 border border-emerald-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-emerald-400 font-semibold mb-1">🌱 ¿Nuevo aquí?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m1-2-t1-p2">Una <strong>capa</strong> es solo un tipo de cosa que entra en tu OS: una agrupación. El <strong>"gráfico circular"</strong> es la metáfora del autor: imagina la suma de todo lo que compone un OS como una pizza entera, y cada capa como una porción. La idea clave del módulo es que <strong>las porciones tienen tamaños diferentes</strong> y cambian según el dominio. Cada término aquí (Identidad, Sustrato, Reglas…) se define en detalle en el Módulo 1.3 (el glosario); aquí solo tienes el mapa.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m1-2-t1-p2">Una <strong>capa</strong> es solo un tipo de cosa que entra en tu OS: una agrupación. El <strong>"gráfico circular"</strong> es la metáfora del autor: imagina la suma de todo lo que compone un OS como una pizza entera, y cada capa como una porción. La idea clave del módulo es que <strong>las porciones tienen tamaños diferentes</strong> y cambian según el dominio. Cada término aquí (Identidad, Sustrato, Reglas…) se define en detalle en el Módulo 1.3 (el glosario); aquí solo tienes el mapa.</p>
 </div>
 <!-- SVG A: gráfico de pizza das 6 camadas -->
 <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
@@ -451,7 +451,7 @@
 <div class="bg-dark-800 border border-sky-500/30 rounded-lg p-4"><div class="text-sky-400 font-semibold text-sm mb-1">6 · Agentes</div><div class="text-xs text-neutral-400">Roles con criterio que orquestan varias skills. La última capa.</div></div>
 </div>
 <h3 class="text-lg font-semibold text-emerald-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m1-2-t1-p3">Porque es el esqueleto de todo el curso. Trilha 2 y Trilha 3 son, literalmente, una capa por módulo; Trilha 4 te hace construirlas en orden. Si sales de aquí con el mapa de las 6 capas en la cabeza, todo lo demás se convierte en "completar las porciones".</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-2-t1-p3">Porque es el esqueleto de todo el curso. Trilha 2 y Trilha 3 son, literalmente, una capa por módulo; Trilha 4 te hace construirlas en orden. Si sales de aquí con el mapa de las 6 capas en la cabeza, todo lo demás se convierte en "completar las porciones".</p>
 <h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">6 capas</div><div class="text-xs text-neutral-400">el mismo esqueleto</div></div>
@@ -460,26 +460,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Mapa</div><div class="text-xs text-neutral-400">guía de todo el curso</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 2 -->
-<section class="mb-16" data-inema-topic="modulo-1-2#topico-2" id="topico-2" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-1-2#topico-2" id="topico-2" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span>
 <h2 class="text-2xl font-bold pt-1">🍕 Por qué la pizza NO está dividida en partes iguales</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m1-2-t2-p1">La frase exacta del autor es directa: <strong class="text-emerald-400">"el gráfico circular no está dividido uniformemente"</strong>. Las 6 capas existen en todo OS, pero el <strong class="text-neutral-100">peso</strong> de cada una depende del ámbito. Dedicarles a todas el mismo esfuerzo es la forma más rápida de perder tiempo en el lugar equivocado.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-2-t2-p1">La frase exacta del autor es directa: <strong class="text-emerald-400">"el gráfico circular no está dividido uniformemente"</strong>. Las 6 capas existen en todo OS, pero el <strong class="text-neutral-100">peso</strong> de cada una depende del ámbito. Dedicarles a todas el mismo esfuerzo es la forma más rápida de perder tiempo en el lugar equivocado.</p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
 <h4 class="font-bold text-red-400 mb-4">✗ Pizza igual (el error)</h4>
@@ -503,7 +503,7 @@
 <p class="text-neutral-300 text-sm">Antes de construir cualquier OS, haz las dos preguntas clave del curso: <strong class="text-neutral-100">"¿qué capa importa más aquí?"</strong> e <strong class="text-neutral-100">"¿qué se echará a perder más rápido?"</strong>. La primera indica dónde invertir; la segunda, qué requerirá mantenimiento. Juntas, dibujan tu pizza mejor que cualquier template.</p>
 </div>
 <h3 class="text-lg font-semibold text-emerald-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m1-2-t2-p2">Porque protege tu tiempo. La diferencia entre un OS que "quedó bien el fin de semana" y uno que se atascó casi siempre está en haber invertido en la parte adecuada. Aceptar que la pizza es desigual te permite priorizar con criterio, en vez de intentar hacerlo todo por igual.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-2-t2-p2">Porque protege tu tiempo. La diferencia entre un OS que "quedó bien el fin de semana" y uno que se atascó casi siempre está en haber invertido en la parte adecuada. Aceptar que la pizza es desigual te permite priorizar con criterio, en vez de intentar hacerlo todo por igual.</p>
 <h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Segmentos desiguales</div><div class="text-xs text-neutral-400">nunca uniforme</div></div>
@@ -512,26 +512,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Qué se deteriora</div><div class="text-xs text-neutral-400">dónde dar mantenimiento</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 3 -->
-<section class="mb-16" data-inema-topic="modulo-1-2#topico-3" id="topico-3" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-1-2#topico-3" id="topico-3" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span>
 <h2 class="text-2xl font-bold pt-1">🪜 El orden que funciona</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m1-2-t3-p1">Las porciones pueden tener cualquier tamaño, pero la <strong class="text-emerald-400">orden de construcción</strong> casi siempre es la misma: construyes los cimientos antes de añadir la capacidad. En una línea: <strong class="text-neutral-100">Identidad → Sustrato y contexto → Reglas y ganchos → Habilidades → Herramientas → Agentes</strong>. No es casualidad que las Rutas 2 y 3 de este curso sigan exactamente esta secuencia.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-2-t3-p1">Las porciones pueden tener cualquier tamaño, pero la <strong class="text-emerald-400">orden de construcción</strong> casi siempre es la misma: construyes los cimientos antes de añadir la capacidad. En una línea: <strong class="text-neutral-100">Identidad → Sustrato y contexto → Reglas y ganchos → Habilidades → Herramientas → Agentes</strong>. No es casualidad que las Rutas 2 y 3 de este curso sigan exactamente esta secuencia.</p>
 <h3 class="text-lg font-semibold text-emerald-400 mb-4">La secuencia, paso a paso</h3>
 <div class="space-y-5 mb-6">
 <div class="flex items-start gap-4">
@@ -564,7 +564,7 @@
 <p class="text-neutral-300 text-sm">Primero lo que ocurre tras bambalinas; después, la capacidad. <strong class="text-neutral-100">No le das brazos (agentes) a alguien que todavía no sabe quién es (identidad) ni qué sabe (contexto).</strong> El orden existe para impedir que construyas el techo antes que las paredes.</p>
 </div>
 <h3 class="text-lg font-semibold text-emerald-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m1-2-t3-p2">Porque el orden evita rehacer el trabajo. Quien empieza por el final (los agentes) termina rehaciéndolo todo cuando se da cuenta de que faltaba la base. Seguir la secuencia te da un OS utilizable en cada etapa, y cada capa se apoya en la anterior.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-2-t3-p2">Porque el orden evita rehacer el trabajo. Quien empieza por el final (los agentes) termina rehaciéndolo todo cuando se da cuenta de que faltaba la base. Seguir la secuencia te da un OS utilizable en cada etapa, y cada capa se apoya en la anterior.</p>
 <h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Primero, los cimientos</div><div class="text-xs text-neutral-400">después de la capacidad</div></div>
@@ -573,29 +573,29 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Sin retrabajo</div><div class="text-xs text-neutral-400">utilizable en cada parada</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 4 -->
-<section class="mb-16" data-inema-topic="modulo-1-2#topico-4" id="topico-4" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-1-2#topico-4" id="topico-4" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span>
 <h2 class="text-2xl font-bold pt-1">⚠️ El error n.º 1: saltar a Agentes demasiado pronto</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m1-2-t4-p1">El autor es categórico: <strong class="text-emerald-400">los agentes son la última capa, no la primera</strong> — e <strong class="text-neutral-100">"la mayoría de las personas pasa demasiado pronto a los agentes"</strong>. El agente es la parte brillante y emocionante, así que es natural querer empezar por ahí. Pero un agente sin fundamentos es un trabajador listo a quien nadie le explicó el trabajo.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-2-t4-p1">El autor es categórico: <strong class="text-emerald-400">los agentes son la última capa, no la primera</strong> — e <strong class="text-neutral-100">"la mayoría de las personas pasa demasiado pronto a los agentes"</strong>. El agente es la parte brillante y emocionante, así que es natural querer empezar por ahí. Pero un agente sin fundamentos es un trabajador listo a quien nadie le explicó el trabajo.</p>
 <div class="bg-dark-800 border border-emerald-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-emerald-400 font-semibold mb-1">🌱 ¿Nuevo aquí?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m1-2-t4-p2">Un <strong>agente</strong> es un un «papel con criterio»: en lugar de ejecutar un paso fijo, decide cuáles <strong>habilidades</strong> (verbos predefinidos) usar y en qué orden, normalmente con un punto de revisión antes de que algo salga. Por eso depende de las capas inferiores: sin skills que coordinen, sin reglas que respetar y sin contexto que consultar, el agente no tiene con qué trabajar. El glosario (Módulo 1.3) define agente con más calma.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m1-2-t4-p2">Un <strong>agente</strong> es un un «papel con criterio»: en lugar de ejecutar un paso fijo, decide cuáles <strong>habilidades</strong> (verbos predefinidos) usar y en qué orden, normalmente con un punto de revisión antes de que algo salga. Por eso depende de las capas inferiores: sin skills que coordinen, sin reglas que respetar y sin contexto que consultar, el agente no tiene con qué trabajar. El glosario (Módulo 1.3) define agente con más calma.</p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
@@ -620,7 +620,7 @@
 <p class="text-neutral-300 text-sm">"Armé un agente increíble y da respuestas genéricas / hace tonterías." Casi siempre el problema no está en el agente, sino en las capas inferiores que quedaron vacías. La solución no es modificar el agente: es volver atrás y completar el contexto y las reglas.</p>
 </div>
 <h3 class="text-lg font-semibold text-emerald-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m1-2-t4-p3">Porque este es, según el autor, el error más común de todos. Saberlo de antemano te evita construir primero el juguete brillante y tener que desmontarlo todo después. Ganas paciencia para hacer la parte "aburrida" que hace funcionar la parte divertida.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-2-t4-p3">Porque este es, según el autor, el error más común de todos. Saberlo de antemano te evita construir primero el juguete brillante y tener que desmontarlo todo después. Ganas paciencia para hacer la parte "aburrida" que hace funcionar la parte divertida.</p>
 <h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Agentes al final</div><div class="text-xs text-neutral-400">no por primero</div></div>
@@ -629,26 +629,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Volver a los fundamentos</div><div class="text-xs text-neutral-400">la corrección real</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 5 -->
-<section class="mb-16" data-inema-topic="modulo-1-2#topico-5" id="topico-5" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-1-2#topico-5" id="topico-5" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span>
 <h2 class="text-2xl font-bold pt-1">🏗️ Capas estáticas vs. dinámicas</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m1-2-t5-p1">Las 6 capas se dividen en dos grupos. Las tres primeras son la <strong class="text-emerald-400">fundación (estática)</strong> — el «back of house», los bastidores que cambian lentamente. Las tres últimas son la <strong class="text-sky-400">acción (dinámica)</strong> — los brazos que ejecutan. Exactamente por eso este curso tiene una Ruta 2 (base) y una Ruta 3 (capacidad).</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-2-t5-p1">Las 6 capas se dividen en dos grupos. Las tres primeras son la <strong class="text-emerald-400">fundación (estática)</strong> — el «back of house», los bastidores que cambian lentamente. Las tres últimas son la <strong class="text-sky-400">acción (dinámica)</strong> — los brazos que ejecutan. Exactamente por eso este curso tiene una Ruta 2 (base) y una Ruta 3 (capacidad).</p>
 <!-- SVG B: fundaçêo estática vs açêo dinâmica -->
 <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
 <svg aria-label="Dos columnas: a la izquierda, la Fundación estática (Identidad, Sustrato y Contexto, Reglas y Ganchos); a la derecha, la Acción dinámica (Habilidades, Herramientas y Conexiones, Agentes). Una flecha de izquierda a derecha indica que la base sustenta la acción." class="w-full h-auto" role="img" viewbox="0 0 820 320">
@@ -680,7 +680,7 @@
 </div>
 <p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-emerald-400">Cómo leer:</strong> la columna verde (fundación) es lo que construyes primero y modificas poco; la columna azul (acción) es lo que ejecutas y haces evolucionar constantemente. La flecha recuerda la regla: <strong>la base sostiene la acción</strong> — sin una izquierda sólida, la derecha no funciona.</p>
 <h3 class="text-lg font-semibold text-emerald-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m1-2-t5-p2">Porque esta división organiza tu cabeza y el curso. Cuando sabes si estás trabajando en los cimientos (algo que cambia lentamente) o en la acción (algo que evoluciona constantemente), calibras cuánto esfuerzo y mantenimiento merece cada parte.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-2-t5-p2">Porque esta división organiza tu cabeza y el curso. Cuando sabes si estás trabajando en los cimientos (algo que cambia lentamente) o en la acción (algo que evoluciona constantemente), calibras cuánto esfuerzo y mantenimiento merece cada parte.</p>
 <h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Estática</div><div class="text-xs text-neutral-400">cambia despacio</div></div>
@@ -689,26 +689,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">La base sostiene la acción</div><div class="text-xs text-neutral-400">la regla del grupo</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 6 -->
-<section class="mb-16" data-inema-topic="modulo-1-2#topico-6" id="topico-6" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-1-2#topico-6" id="topico-6" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span>
 <h2 class="text-2xl font-bold pt-1">🧭 Cómo cambia la distribución según el dominio</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m1-2-t6-p1">La mejor prueba de que la pizza es desigual es ver dominios reales lado a lado. Cada uno tiene una porción que pesa más, y eso cambia por completo dónde inviertes el esfuerzo. Esta es una vista previa de la <strong class="text-emerald-400">Ruta 5</strong>, donde cada dominio se convierte en un módulo completo.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-2-t6-p1">La mejor prueba de que la pizza es desigual es ver dominios reales lado a lado. Cada uno tiene una porción que pesa más, y eso cambia por completo dónde inviertes el esfuerzo. Esta es una vista previa de la <strong class="text-emerald-400">Ruta 5</strong>, donde cada dominio se convierte en un módulo completo.</p>
 <div class="overflow-x-auto rounded-xl border border-dark-600 mb-6">
 <table class="w-full text-sm">
 <thead class="bg-dark-800">
@@ -732,7 +732,7 @@
 <p class="text-neutral-300 text-sm">No memorices los porcentajes: son ejemplos. Lo que importa es el <strong class="text-neutral-100">estándar</strong>: los dominios con mucho conocimiento pesan en Contexto; los dominios de prospección pesan en Herramientas; los dominios bajo riesgo pesan en Reglas. Encontrar la porción dominante del <em>tu</em> dominio es el trabajo.</p>
 </div>
 <h3 class="text-lg font-semibold text-emerald-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m1-2-t6-p2">Porque te da repertorio. Al ver cinco formas diferentes de la misma pizza, empiezas a reconocer tu propia distribución más rápido y llegas a Trilha 5 sabiendo dónde suele concentrarse el peso de cada dominio.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-2-t6-p2">Porque te da repertorio. Al ver cinco formas diferentes de la misma pizza, empiezas a reconocer tu propia distribución más rápido y llegas a Trilha 5 sabiendo dónde suele concentrarse el peso de cada dominio.</p>
 <h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Segmento dominante</div><div class="text-xs text-neutral-400">cambia según el dominio</div></div>
@@ -741,29 +741,29 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Avance de la T5</div><div class="text-xs text-neutral-400">un dominio por módulo</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 7 -->
-<section class="mb-16" data-inema-topic="modulo-1-2#topico-7" id="topico-7" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-1-2#topico-7" id="topico-7" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">7</span>
 <h2 class="text-2xl font-bold pt-1">🔀 "Orden de operaciones": por dónde empezar</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m1-2-t7-p1">El orden del Tema 3 (Identidad primero) es el <strong class="text-emerald-400">estándar</strong>, no una ley rígida. En la práctica, a veces necesitas <strong class="text-neutral-100">organizar el contexto antes de escribir la identidad</strong> — porque solo después de ver el material del dominio puedes decir con claridad quién es el OS. Esto es "orden de operaciones": la secuencia sensata, con excepciones conscientes.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-2-t7-p1">El orden del Tema 3 (Identidad primero) es el <strong class="text-emerald-400">estándar</strong>, no una ley rígida. En la práctica, a veces necesitas <strong class="text-neutral-100">organizar el contexto antes de escribir la identidad</strong> — porque solo después de ver el material del dominio puedes decir con claridad quién es el OS. Esto es "orden de operaciones": la secuencia sensata, con excepciones conscientes.</p>
 <div class="bg-dark-800 border border-emerald-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-emerald-400 font-semibold mb-1">🌱 ¿Nuevo aquí?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m1-2-t7-p2"><strong>"Orden de las operaciones"</strong> es una expresión tomada de las matemáticas (el orden en que resuelves una operación). Aquí significa el orden en que tiene sentido construir las capas. La idea es que existe un buen orden predeterminado, pero tu dominio puede requerir un pequeño ajuste, y está bien, siempre que sea una decisión meditada y no un desorden.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m1-2-t7-p2"><strong>"Orden de las operaciones"</strong> es una expresión tomada de las matemáticas (el orden en que resuelves una operación). Aquí significa el orden en que tiene sentido construir las capas. La idea es que existe un buen orden predeterminado, pero tu dominio puede requerir un pequeño ajuste, y está bien, siempre que sea una decisión meditada y no un desorden.</p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
@@ -788,7 +788,7 @@
 <p class="text-neutral-300 text-sm">En la Ruta 4, la habilidad <span class="font-mono text-sm">/os-coach</span> decide por ti el "orden de operaciones": hace 2-3 preguntas y elige si empieza por la identidad o por el contexto. No necesitas acertar el orden de memoria; solo necesitas saber que existe y por qué a veces cambia.</p>
 </div>
 <h3 class="text-lg font-semibold text-emerald-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m1-2-t7-p3">Porque elimina la rigidez. Quien trata el orden como una ley se bloquea cuando el dominio no encaja. Entender que es un "patrón con excepciones conscientes" te permite adaptarlo sin culpa, exactamente con el espíritu de "más arte que ciencia" del Módulo 1.1.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-2-t7-p3">Porque elimina la rigidez. Quien trata el orden como una ley se bloquea cuando el dominio no encaja. Entender que es un "patrón con excepciones conscientes" te permite adaptarlo sin culpa, exactamente con el espíritu de "más arte que ciencia" del Módulo 1.1.</p>
 <h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Order of operations</div><div class="text-xs text-neutral-400">secuencia sensata</div></div>
@@ -797,11 +797,11 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">/os-coach decide</div><div class="text-xs text-neutral-400">el orden por ti</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
@@ -833,7 +833,7 @@
 </main>
 <footer class="border-t border-dark-600 py-8 mt-8">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Ingeniería de AIOS · INEMA.CLUB — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a></p>
+<p>Ingeniería de AIOS · ARCKHÉ AI — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
 </div>
 </footer>
 <!-- SCRIPTS NÚCLEO v1 -->
@@ -859,15 +859,15 @@
       if (themeToggle) themeToggle.addEventListener('click', function () {
         html.classList.toggle('dark'); var nowDark = html.classList.contains('dark'); html.style.colorScheme = nowDark ? 'dark' : 'light';
         try { localStorage.setItem('theme', nowDark ? 'dark' : 'light'); } catch (e) {}
-        try { var p = JSON.parse(localStorage.getItem('inema.prefs') || '{}'); p.theme = nowDark ? 'inema-dark' : 'claro'; localStorage.setItem('inema.prefs', JSON.stringify(p)); } catch (e) {}
+        try { var p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}'); p.theme = nowDark ? 'ARCKHÉ-dark' : 'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); } catch (e) {}
         sync();
       });
     })();
   </script>
-<!-- learn.js + INEMA.init() POR ÚLTIMO (autoResume rola ao último ponto) -->
+<!-- learn.js + ARCKHÉ.init() POR ÚLTIMO (autoResume rola ao último ponto) -->
 <script src="../../../assets/learn.js"></script>
 <script>
-    if (window.INEMA && typeof window.INEMA.init === 'function') { window.INEMA.init({ autoResume: true }); }
+    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init({ autoResume: true }); }
   </script>
 </body>
 </html>

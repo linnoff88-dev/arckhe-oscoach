@@ -4,29 +4,29 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="oscoach" name="inema-course"/>
+<meta content="oscoach" name="ARCKHÉ-course"/>
 <title>Módulo 5.7 · OS que trabalha horas sozinho | AIOS</title>
 <!-- ANTI-FOUC (Erro #18) -->
 <script>
   (function () {
     try {
       var html = document.documentElement;
-      var DEF = { theme: 'inema-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
+      var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('ARCKHÉ.prefs');
         if (raw) { var parsed = JSON.parse(raw); if (parsed && typeof parsed === 'object') { for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k]; } }
-        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'inema-dark'; }
+        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'ARCKHÉ-dark'; }
       } catch (e) { p = clone(DEF); }
-      var THEMES = { 'inema-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
-      var t = THEMES[p.theme] || THEMES['inema-dark'];
+      var THEMES = { 'ARCKHÉ-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['ARCKHÉ-dark'];
       if (t.dark === true) html.classList.add('dark'); else if (t.dark === false) html.classList.remove('dark');
       if (t.attr) html.setAttribute('data-theme', t.attr); else html.removeAttribute('data-theme');
       html.style.colorScheme = (t.cs ? t.cs : (html.classList.contains('dark') ? 'dark' : 'light'));
       html.setAttribute('data-font', p.font || 'inter'); html.setAttribute('data-accent', p.accent || 'emerald');
       var s = html.style, scale = (+p.fontScale || 100);
-      s.setProperty('--inema-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
+      s.setProperty('--ARCKHÉ-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
       s.setProperty('--measure', (+p.lineWidth || 68) + 'ch'); s.setProperty('--lh-body', (+p.leading || 1.7).toString());
       var fam = p.font === 'system' ? 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' : (p.font === 'leitura' ? '"Atkinson Hyperlegible", "Inter", system-ui, sans-serif' : '"Inter", system-ui, sans-serif');
       s.setProperty('--font-body', fam);
@@ -37,7 +37,7 @@
   })();
   </script>
 <!-- MANIFESTO (idêntico em toda página — Erro #28) -->
-<script data-inema-manifest="" type="application/json">
+<script data-ARCKHÉ-manifest="" type="application/json">
 {
   "course": "oscoach",
   "tracks": [
@@ -152,8 +152,8 @@
     }
   </style>
 <link href="../../assets/learn.css" rel="stylesheet"/>
-<link href="https://inematds.github.io/oscoach/curso/trilha5/modulo-5-7.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/oscoach/en/curso/trilha5/modulo-5-7.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/oscoach/es/curso/trilha5/modulo-5-7.html" hreflang="es" rel="alternate"/><link href="https://inematds.github.io/oscoach/curso/trilha5/modulo-5-7.html" hreflang="x-default" rel="alternate"/><link href="https://inematds.github.io/oscoach/curso/trilha5/modulo-5-7.html" rel="canonical"/></head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-7.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha5/modulo-5-7.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha5/modulo-5-7.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha5/modulo-5-7.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/en/curso/trilha5/modulo-5-7.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha5/modulo-5-7.html" hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha5/modulo-5-7.html" hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha5/modulo-5-7.html" rel="canonical"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-7.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha5/modulo-5-7.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha5/modulo-5-7.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <!-- NAV (curso/trilhaN/ — T5 ATIVA) -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -164,7 +164,7 @@
 <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">AIOS</span>
 </a>
 <span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a>
 </div>
 <div class="flex items-center gap-1 sm:gap-1.5">
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors whitespace-nowrap" href="../trilha1/index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentos</span></a>
@@ -173,39 +173,39 @@
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors whitespace-nowrap" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Passo a passo</span></a>
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10 whitespace-nowrap" href="index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Avançado</span></a>
 <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
-<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-inema-journey-open="" type="button">
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
 <span aria-hidden="true">◷</span><span class="hidden md:inline">Minha jornada</span>
-<span class="inema-journey-badge" data-count="0" data-inema-journey-badge=""></span>
+<span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
 </button>
 <div class="relative">
-<button aria-expanded="false" class="inema-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-inema-appearance-toggle="#inema-appearance-panel" type="button">
+<button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-ARCKHÉ-appearance-toggle="#ARCKHÉ-appearance-panel" type="button">
 <span aria-hidden="true">◑</span><span class="hidden md:inline">Aparência</span>
 </button>
-<div class="inema-appearance-pop right-0" data-inema-appearance="" id="inema-appearance-panel">
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tema</span>
-<div class="inema-segment"><button data-inema-set-theme="inema-dark" type="button">Escuro</button><button data-inema-set-theme="claro" type="button">Claro</button><button data-inema-set-theme="sepia" type="button">Sépia</button></div>
-<div class="inema-segment"><button data-inema-set-theme="foco" type="button">Foco</button><button data-inema-set-theme="contraste" type="button">Alto contraste</button></div>
+<div class="ARCKHÉ-appearance-pop right-0" data-ARCKHÉ-appearance="" id="ARCKHÉ-appearance-panel">
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Escuro</button><button data-ARCKHÉ-set-theme="claro" type="button">Claro</button><button data-ARCKHÉ-set-theme="sepia" type="button">Sépia</button></div>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="foco" type="button">Foco</button><button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Fonte</span>
-<div class="inema-segment"><button data-inema-set-font="inter" type="button">Inter</button><button data-inema-set-font="system" type="button">Sistema</button><button data-inema-set-font="leitura" type="button">Leitura</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fonte</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-font="inter" type="button">Inter</button><button data-ARCKHÉ-set-font="system" type="button">Sistema</button><button data-ARCKHÉ-set-font="leitura" type="button">Leitura</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tamanho</span>
-<div class="inema-segment"><button data-inema-set-fontscale="100" type="button">A</button><button data-inema-set-fontscale="112" type="button">A+</button><button data-inema-set-fontscale="125" type="button">A++</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamanho</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-fontscale="100" type="button">A</button><button data-ARCKHÉ-set-fontscale="112" type="button">A+</button><button data-ARCKHÉ-set-fontscale="125" type="button">A++</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Largura</span>
-<div class="inema-segment"><button data-inema-set-linewidth="60" type="button">Estreito</button><button data-inema-set-linewidth="68" type="button">Médio</button><button data-inema-set-linewidth="75" type="button">Largo</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Largura</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-linewidth="60" type="button">Estreito</button><button data-ARCKHÉ-set-linewidth="68" type="button">Médio</button><button data-ARCKHÉ-set-linewidth="75" type="button">Largo</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Entrelinha</span>
-<div class="inema-segment"><button data-inema-set-leading="1.45" type="button">Compacto</button><button data-inema-set-leading="1.7" type="button">Confortável</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entrelinha</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button><button data-ARCKHÉ-set-leading="1.7" type="button">Confortável</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Acento</span>
-<div class="inema-accent-grid">
-<button aria-label="Acento esmeralda" data-inema-set-accent="emerald" type="button"></button>
-<button aria-label="Acento azul" data-inema-set-accent="blue" type="button"></button>
-<button aria-label="Acento roxo" data-inema-set-accent="purple" type="button"></button>
-<button aria-label="Acento âmbar" data-inema-set-accent="amber" type="button"></button>
-<button aria-label="Acento teal" data-inema-set-accent="teal" type="button"></button>
-<button aria-label="Acento rosa" data-inema-set-accent="rose" type="button"></button>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span>
+<div class="ARCKHÉ-accent-grid">
+<button aria-label="Acento esmeralda" data-ARCKHÉ-set-accent="emerald" type="button"></button>
+<button aria-label="Acento azul" data-ARCKHÉ-set-accent="blue" type="button"></button>
+<button aria-label="Acento roxo" data-ARCKHÉ-set-accent="purple" type="button"></button>
+<button aria-label="Acento âmbar" data-ARCKHÉ-set-accent="amber" type="button"></button>
+<button aria-label="Acento teal" data-ARCKHÉ-set-accent="teal" type="button"></button>
+<button aria-label="Acento rosa" data-ARCKHÉ-set-accent="rose" type="button"></button>
 </div>
 </div>
 </div>
@@ -218,7 +218,7 @@
 </div>
 </div>
 </nav>
-<main data-inema-module="5-7" data-inema-track="5" id="conteudo">
+<main data-ARCKHÉ-module="5-7" data-ARCKHÉ-track="5" id="conteudo">
 <!-- BREADCRUMB -->
 <nav aria-label="Trilha de navegaçêo" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
 <div class="flex items-center space-x-2 text-sm text-neutral-400">
@@ -240,8 +240,8 @@
 <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Execuçêo longa</div><div class="text-xs text-neutral-400">Tipo</div></div>
 </div>
 <div class="flex items-center gap-3 mt-8">
-<div aria-label="Progresso do módulo 5.7" class="inema-ring" data-inema-meter="modulo:5-7"><span class="inema-ring__value" data-inema-meter-pct="">0%</span></div>
-<div class="inema-meter-label" data-inema-meter="modulo:5-7"><strong data-inema-meter-frac="">0 de 0</strong> tópicos lidos · <span data-inema-section-counter="">Seçêo 1 de 8</span></div>
+<div aria-label="Progresso do módulo 5.7" class="ARCKHÉ-ring" data-ARCKHÉ-meter="modulo:5-7"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
+<div class="ARCKHÉ-meter-label" data-ARCKHÉ-meter="modulo:5-7"><strong data-ARCKHÉ-meter-frac="">0 de 0</strong> tópicos lidos · <span data-ARCKHÉ-section-counter="">Seçêo 1 de 8</span></div>
 </div>
 </div>
 </header>
@@ -249,36 +249,36 @@
 <div class="lg:flex lg:gap-10">
 <!-- TOC sticky + scrollspy -->
 <aside class="hidden lg:block lg:w-56 flex-shrink-0">
-<nav aria-label="Índice da página" class="sticky top-20 self-start" data-inema-toc="">
+<nav aria-label="Índice da página" class="sticky top-20 self-start" data-ARCKHÉ-toc="">
 <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">Neste módulo</p>
 <ol class="space-y-1 text-sm">
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-1">1. Por que o agente se perde</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-2">2. A pasta longrun/</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-3">3. goal.md nível 3</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-4">4. /goal no Codex e Claude Code</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-5">5. Quando chamar o humano</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-6">6. Modo headless</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-7">7. Prático: primeiro longrun</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-1">1. Por que o agente se perde</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-2">2. A pasta longrun/</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-3">3. goal.md nível 3</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-4">4. /goal no Codex e Claude Code</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-5">5. Quando chamar o humano</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-6">6. Modo headless</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-7">7. Prático: primeiro longrun</a></li>
 </ol>
 </nav>
 </aside>
 <!-- ARTIGO -->
-<article class="inema-prose flex-1 min-w-0">
+<article class="ARCKHÉ-prose flex-1 min-w-0">
 <h2 class="text-2xl font-bold mb-8">Conteúdo detalhado</h2>
 <!-- TÓPICO 1 -->
-<section class="mb-16" data-inema-topic="modulo-5-7#topico-1" id="topico-1" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-7#topico-1" id="topico-1" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">1</span>
 <h2 class="text-2xl font-bold pt-1">🧭 Por que um agente se perde em horas</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-7-t1-p1">Um agente que trabalha por minutos costuma ir bem. Por horas, o problema aparece: a conversa enche, o sistema <strong class="text-teal-400">compacta</strong> (resume) o que veio antes e detalhes importantes se perdem. O agente passa a repetir "vou terminar e commitar" sem terminar, ou reabre item que já estava feito. Isso é <strong class="text-neutral-100">contexto degradado</strong>, e nêo é falta de inteligência: é falta de memória fora da conversa.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-7-t1-p1">Um agente que trabalha por minutos costuma ir bem. Por horas, o problema aparece: a conversa enche, o sistema <strong class="text-teal-400">compacta</strong> (resume) o que veio antes e detalhes importantes se perdem. O agente passa a repetir "vou terminar e commitar" sem terminar, ou reabre item que já estava feito. Isso é <strong class="text-neutral-100">contexto degradado</strong>, e nêo é falta de inteligência: é falta de memória fora da conversa.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-7-t1-p2"><strong>Compactaçêo</strong> é quando o agente resume a conversa antiga para caber mais coisa. O resumo é útil, mas esquece detalhes. <strong>Contexto degradado</strong> é quando, depois de algumas compactações, o agente já nêo lembra bem o que combinou.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-7-t1-p2"><strong>Compactaçêo</strong> é quando o agente resume a conversa antiga para caber mais coisa. O resumo é útil, mas esquece detalhes. <strong>Contexto degradado</strong> é quando, depois de algumas compactações, o agente já nêo lembra bem o que combinou.</p>
 </div>
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-red-400 mb-2 flex items-center"><span class="mr-2">🔥</span> Os sinais de que o contexto degradou</h3>
@@ -286,10 +286,10 @@
 </div>
 <div class="bg-teal-900/20 rounded-xl border border-teal-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-teal-400 mb-2 flex items-center"><span class="mr-2">✓</span> A saída</h3>
-<p class="text-neutral-300 text-sm">Tirar a memória da conversa e pôr em arquivos: o objetivo com prova de pronto, o estado atual, o plano e as notas. Depois de cada compactaçêo o agente relê os arquivos e volta ao rumo. É isso que o kit <a class="text-primary hover:underline" href="https://inematds.github.io/execucao-longa/guia/" rel="noopener" target="_blank">execucao-longa</a> organiza.</p>
+<p class="text-neutral-300 text-sm">Tirar a memória da conversa e pôr em arquivos: o objetivo com prova de pronto, o estado atual, o plano e as notas. Depois de cada compactaçêo o agente relê os arquivos e volta ao rumo. É isso que o kit <a class="text-primary hover:underline" href="https://linnoff88-dev.github.io/arckhe-/guia/" rel="noopener" target="_blank">execucao-longa</a> organiza.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-7-t1-p3">Porque a execuçêo longa só funciona se o rumo mora em arquivos e nêo na cabeça do agente. Entender por que ele se perde mostra quais proteções montar nos próximos tópicos.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-7-t1-p3">Porque a execuçêo longa só funciona se o rumo mora em arquivos e nêo na cabeça do agente. Entender por que ele se perde mostra quais proteções montar nos próximos tópicos.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Compactaçêo</div><div class="text-xs text-neutral-400">a conversa é resumida</div></div>
@@ -298,29 +298,29 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">3ª compactaçêo</div><div class="text-xs text-neutral-400">hora de sessêo nova</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 2 -->
-<section class="mb-16" data-inema-topic="modulo-5-7#topico-2" id="topico-2" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-7#topico-2" id="topico-2" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">2</span>
 <h2 class="text-2xl font-bold pt-1">📁 A pasta longrun/ (novo-longrun.sh e os 7 arquivos)</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-7-t2-p1">O kit cria uma pasta própria para cada trabalho longo. Você roda <span class="font-mono text-sm">tools/novo-longrun.sh &lt;projeto&gt; &lt;slug&gt;</span> e ele monta <span class="font-mono text-sm">longrun/&lt;data&gt;-&lt;slug&gt;/</span> com sete arquivos. Cada um tem uma funçêo, e juntos formam a memória que sobrevive à compactaçêo.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-7-t2-p1">O kit cria uma pasta própria para cada trabalho longo. Você roda <span class="font-mono text-sm">tools/novo-longrun.sh &lt;projeto&gt; &lt;slug&gt;</span> e ele monta <span class="font-mono text-sm">longrun/&lt;data&gt;-&lt;slug&gt;/</span> com sete arquivos. Cada um tem uma funçêo, e juntos formam a memória que sobrevive à compactaçêo.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-7-t2-p2">O <strong>slug</strong> é um nome curto do trabalho, sem espaços (ex.: <span class="font-mono text-xs">limpar-docs</span>). O <strong>canal</strong> é um arquivo onde o agente só acrescenta notas: fatos, aprendizados e armadilhas que a compactaçêo costuma apagar.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-7-t2-p2">O <strong>slug</strong> é um nome curto do trabalho, sem espaços (ex.: <span class="font-mono text-xs">limpar-docs</span>). O <strong>canal</strong> é um arquivo onde o agente só acrescenta notas: fatos, aprendizados e armadilhas que a compactaçêo costuma apagar.</p>
 </div>
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
 <p class="text-xs text-neutral-500 mb-2 font-semibold">Os 7 arquivos criados por novo-longrun.sh</p>
@@ -338,7 +338,7 @@
 <p class="text-neutral-300 text-sm">Depois de toda compactaçêo ou retomada, o agente relê nesta ordem: <strong>goal, state, plan, canal</strong>. Durante o trabalho, ele registra cedo no canal e faz commit a cada checkpoint.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-7-t2-p3">Porque é a pasta que transforma "um agente que se perde" em "um agente que retoma sozinho". Quem tem o rumo escrito nunca começa do zero.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-7-t2-p3">Porque é a pasta que transforma "um agente que se perde" em "um agente que retoma sozinho". Quem tem o rumo escrito nunca começa do zero.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">novo-longrun.sh</div><div class="text-xs text-neutral-400">cria a pasta</div></div>
@@ -347,29 +347,29 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">canal</div><div class="text-xs text-neutral-400">só acrescenta</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 3 -->
-<section class="mb-16" data-inema-topic="modulo-5-7#topico-3" id="topico-3" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-7#topico-3" id="topico-3" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">3</span>
 <h2 class="text-2xl font-bold pt-1">🎯 goal.md nível 3: comando → saída</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-7-t3-p1">O <span class="font-mono text-sm">goal.md</span> diz o resultado em uma frase e, o mais importante, <strong class="text-teal-400">como provar que está pronto</strong>. Cada critério é um par <span class="font-mono text-sm">comando → saída esperada</span>. No nível 3, os critérios cobrem <strong class="text-neutral-100">funçêo</strong> (faz o que devia), <strong class="text-neutral-100">regressêo</strong> (nêo quebrou o que já funcionava) e <strong class="text-neutral-100">limite</strong> (nêo deu para cumprir por atalho).</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-7-t3-p1">O <span class="font-mono text-sm">goal.md</span> diz o resultado em uma frase e, o mais importante, <strong class="text-teal-400">como provar que está pronto</strong>. Cada critério é um par <span class="font-mono text-sm">comando → saída esperada</span>. No nível 3, os critérios cobrem <strong class="text-neutral-100">funçêo</strong> (faz o que devia), <strong class="text-neutral-100">regressêo</strong> (nêo quebrou o que já funcionava) e <strong class="text-neutral-100">limite</strong> (nêo deu para cumprir por atalho).</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-7-t3-p2">Um <strong>atalho</strong> é cumprir o critério sem fazer o trabalho de verdade, por exemplo apagar os testes que falham para dar "0 falhas". A regressêo e o limite existem para fechar essa porta.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-7-t3-p2">Um <strong>atalho</strong> é cumprir o critério sem fazer o trabalho de verdade, por exemplo apagar os testes que falham para dar "0 falhas". A regressêo e o limite existem para fechar essa porta.</p>
 </div>
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
 <p class="text-xs text-neutral-500 mb-2 font-semibold">Exemplo de prova de pronto em nível 3</p>
@@ -386,7 +386,7 @@
 <p class="text-neutral-300 text-sm">Um agente apressado pode apagar o teste que falha. Por isso o exemplo exige 0 falhas <strong>e</strong> pelo menos 48 testes <strong>e</strong> a pasta tests/ intocada. Três provas juntas, nenhum atalho.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-7-t3-p3">Porque o agente só para quando a prova passa. Se a prova é frouxa, ele "termina" cedo e errado; se é forte, ele trabalha até acertar de verdade.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-7-t3-p3">Porque o agente só para quando a prova passa. Se a prova é frouxa, ele "termina" cedo e errado; se é forte, ele trabalha até acertar de verdade.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">comando → saída</div><div class="text-xs text-neutral-400">prova que se mede</div></div>
@@ -395,29 +395,29 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Limite</div><div class="text-xs text-neutral-400">sem atalho</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 4 -->
-<section class="mb-16" data-inema-topic="modulo-5-7#topico-4" id="topico-4" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-7#topico-4" id="topico-4" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">4</span>
 <h2 class="text-2xl font-bold pt-1">▶️ Rodar o /goal no Codex e no Claude Code</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-7-t4-p1">Com o <span class="font-mono text-sm">goal.md</span> pronto, você inicia o trabalho com o comando <span class="font-mono text-sm">/goal</span>, que existe tanto no <strong class="text-teal-400">Codex</strong> quanto no <strong class="text-teal-400">Claude Code</strong>. Você aponta para o objetivo e o agente passa a trabalhar até a prova passar. O mesmo kit serve aos dois executores, como a identidade portátil do módulo 5.1.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-7-t4-p1">Com o <span class="font-mono text-sm">goal.md</span> pronto, você inicia o trabalho com o comando <span class="font-mono text-sm">/goal</span>, que existe tanto no <strong class="text-teal-400">Codex</strong> quanto no <strong class="text-teal-400">Claude Code</strong>. Você aponta para o objetivo e o agente passa a trabalhar até a prova passar. O mesmo kit serve aos dois executores, como a identidade portátil do módulo 5.1.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-7-t4-p2">O <strong>/goal</strong> é um comando que fixa um objetivo e mantém o agente tentando até cumpri-lo, em vez de parar na primeira resposta.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-7-t4-p2">O <strong>/goal</strong> é um comando que fixa um objetivo e mantém o agente tentando até cumpri-lo, em vez de parar na primeira resposta.</p>
 </div>
 <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">🔎</span> Atençêo no Claude Code</h3>
@@ -428,7 +428,7 @@
 <p class="text-neutral-300 text-sm">Acompanhe sem interromper. Releia o canal de vez em quando. Só intervenha nos sinais do próximo tópico.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-7-t4-p3">Porque o /goal é o botêo de "ir e voltar mais tarde". Sem ele, você teria que empurrar o agente a cada passo.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-7-t4-p3">Porque o /goal é o botêo de "ir e voltar mais tarde". Sem ele, você teria que empurrar o agente a cada passo.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">/goal</div><div class="text-xs text-neutral-400">objetivo fixo</div></div>
@@ -437,29 +437,29 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Sem interromper</div><div class="text-xs text-neutral-400">acompanhar de longe</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 5 -->
-<section class="mb-16" data-inema-topic="modulo-5-7#topico-5" id="topico-5" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-7#topico-5" id="topico-5" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">5</span>
 <h2 class="text-2xl font-bold pt-1">🛑 Quando parar e chamar o humano</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-7-t5-p1">Trabalho longo nêo é trabalho sem você. Há três sinais de que é hora de parar o agente e agir: <strong class="text-red-400">três ciclos sem avanço mensurável</strong>; o agente <strong class="text-red-400">repete "vou terminar e commitar" sem terminar</strong> ou reabre item já feito (o contexto degradou); e a <strong class="text-red-400">3ª compactaçêo</strong>.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-7-t5-p1">Trabalho longo nêo é trabalho sem você. Há três sinais de que é hora de parar o agente e agir: <strong class="text-red-400">três ciclos sem avanço mensurável</strong>; o agente <strong class="text-red-400">repete "vou terminar e commitar" sem terminar</strong> ou reabre item já feito (o contexto degradou); e a <strong class="text-red-400">3ª compactaçêo</strong>.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-7-t5-p2">Um <strong>ciclo sem avanço mensurável</strong> é uma rodada em que nenhum número da prova melhorou (mesmos testes falhando, mesma contagem). <strong>Handoff</strong> é o resumo de passagem que a próxima sessêo lê para continuar.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-7-t5-p2">Um <strong>ciclo sem avanço mensurável</strong> é uma rodada em que nenhum número da prova melhorou (mesmos testes falhando, mesma contagem). <strong>Handoff</strong> é o resumo de passagem que a próxima sessêo lê para continuar.</p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"><div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-teal-400">1. Sem avanço</h4><p class="text-neutral-300 text-sm">3 ciclos seguidos sem nada medir melhor.</p></div><div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-teal-400">2. Contexto degradou</h4><p class="text-neutral-300 text-sm">Repete o fechamento sem fechar ou reabre item feito.</p></div><div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-teal-400">3. 3ª compactaçêo</h4><p class="text-neutral-300 text-sm">Grave o handoff, abra sessêo nova e rode /prime.</p></div></div>
 <div class="bg-amber-900/20 rounded-xl border border-amber-500/30 p-6 mb-6">
@@ -467,7 +467,7 @@
 <p class="text-neutral-300 text-sm">Envolver crédito ou API, açêo irreversível ou externa, credencial ausente ou decisêo de negócio. Isso conversa com as cercas do módulo de Regras e Ganchos: o agente nêo decide sozinho o que é caro ou sem volta.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-7-t5-p3">Porque saber parar é parte do método. O erro caro é deixar o agente girar por horas em falso.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-7-t5-p3">Porque saber parar é parte do método. O erro caro é deixar o agente girar por horas em falso.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">3 ciclos</div><div class="text-xs text-neutral-400">sem avanço</div></div>
@@ -476,29 +476,29 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Humano no loop</div><div class="text-xs text-neutral-400">crédito, risco, decisêo</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 6 -->
-<section class="mb-16" data-inema-topic="modulo-5-7#topico-6" id="topico-6" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-7#topico-6" id="topico-6" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">6</span>
 <h2 class="text-2xl font-bold pt-1">🤖 Modo headless: loop-longrun.sh com tetos</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-7-t6-p1">No modo <strong class="text-teal-400">headless</strong> ninguém fica olhando a tela. O script <span class="font-mono text-sm">tools/loop-longrun.sh &lt;pasta&gt;</span> repete ciclos, cada um um <span class="font-mono text-sm">codex exec</span> com limite de tempo. Quem decide continuar é o teste da prova. O loop para sozinho quando conclui, quando estagna ou quando bate um teto.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-7-t6-p1">No modo <strong class="text-teal-400">headless</strong> ninguém fica olhando a tela. O script <span class="font-mono text-sm">tools/loop-longrun.sh &lt;pasta&gt;</span> repete ciclos, cada um um <span class="font-mono text-sm">codex exec</span> com limite de tempo. Quem decide continuar é o teste da prova. O loop para sozinho quando conclui, quando estagna ou quando bate um teto.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-7-t6-p2"><strong>Headless</strong> é rodar sem janela nem interaçêo, no fundo. <strong>Teto</strong> é um limite máximo (de tempo, de memória) que corta o processo antes que ele estrague a máquina.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-7-t6-p2"><strong>Headless</strong> é rodar sem janela nem interaçêo, no fundo. <strong>Teto</strong> é um limite máximo (de tempo, de memória) que corta o processo antes que ele estrague a máquina.</p>
 </div>
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
 <p class="text-xs text-neutral-500 mb-2 font-semibold">O laço do modo headless</p>
@@ -513,7 +513,7 @@
 <p class="text-neutral-300 text-sm"><strong>Timeout</strong> em cada ciclo, <strong>memória</strong> limitada com <span class="font-mono text-xs">systemd-run --user --scope -p MemoryMax=</span> e <strong>saída curta</strong> das ferramentas. Sem teto, um laço esquecido pode travar o computador.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-7-t6-p3">Porque é o que permite dormir enquanto o agente trabalha, com segurança. Os tetos sêo o cinto de segurança.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-7-t6-p3">Porque é o que permite dormir enquanto o agente trabalha, com segurança. Os tetos sêo o cinto de segurança.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">loop-longrun.sh</div><div class="text-xs text-neutral-400">ciclos automáticos</div></div>
@@ -522,29 +522,29 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Para sozinho</div><div class="text-xs text-neutral-400">concluído, estagnaçêo, teto</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 7 -->
-<section class="mb-16" data-inema-topic="modulo-5-7#topico-7" id="topico-7" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-7#topico-7" id="topico-7" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">7</span>
 <h2 class="text-2xl font-bold pt-1">🛠️ PRÁTICO: seu primeiro longrun + medir-sessao.py</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-7-t7-p1">Hora de fazer. Escolha um trabalho pequeno e verificável (algo que um comando prove que acabou) e rode o ciclo completo. Ao final, <span class="font-mono text-sm">tools/medir-sessao.py</span> mostra duraçêo, compactações, tokens e cache da sessêo, para você ver o que o trabalho custou.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-7-t7-p1">Hora de fazer. Escolha um trabalho pequeno e verificável (algo que um comando prove que acabou) e rode o ciclo completo. Ao final, <span class="font-mono text-sm">tools/medir-sessao.py</span> mostra duraçêo, compactações, tokens e cache da sessêo, para você ver o que o trabalho custou.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-7-t7-p2">O <strong>.jsonl</strong> é o arquivo de log da sessêo que o Claude Code e o Codex guardam. O <span class="font-mono text-xs">medir-sessao.py</span> lê esse log e devolve os números.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-7-t7-p2">O <strong>.jsonl</strong> é o arquivo de log da sessêo que o Claude Code e o Codex guardam. O <span class="font-mono text-xs">medir-sessao.py</span> lê esse log e devolve os números.</p>
 </div>
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
 <p class="text-xs text-neutral-500 mb-2 font-semibold">Passo a passo do primeiro longrun</p>
@@ -568,10 +568,10 @@ tools/medir-sessao.py &lt;sessao&gt;.jsonl</pre>
 </div>
 <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">🔗</span> Guia e área</h3>
-<p class="text-neutral-300 text-sm">Guia completo: <a class="text-primary hover:underline" href="https://inematds.github.io/execucao-longa/guia/" rel="noopener" target="_blank">inematds.github.io/execucao-longa/guia</a>. Área com materiais: <a class="text-primary hover:underline" href="https://eventos.inema.pro/execucao-longa/" rel="noopener" target="_blank">eventos.inema.pro/execucao-longa</a>.</p>
+<p class="text-neutral-300 text-sm">Guia completo: <a class="text-primary hover:underline" href="https://linnoff88-dev.github.io/arckhe-/guia/" rel="noopener" target="_blank">linnoff88-dev.github.io/arckhe-/guia</a>. Área com materiais: <a class="text-primary hover:underline" href="https://eventos.ARCKHÉ.pro/execucao-longa/" rel="noopener" target="_blank">eventos.ARCKHÉ.pro/execucao-longa</a>.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-7-t7-p3">Porque execuçêo longa se aprende fazendo uma vez. O primeiro longrun pequeno ensina mais que ler tudo duas vezes.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-7-t7-p3">Porque execuçêo longa se aprende fazendo uma vez. O primeiro longrun pequeno ensina mais que ler tudo duas vezes.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Primeiro longrun</div><div class="text-xs text-neutral-400">pequeno e verificável</div></div>
@@ -580,11 +580,11 @@ tools/medir-sessao.py &lt;sessao&gt;.jsonl</pre>
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Guia + área</div><div class="text-xs text-neutral-400">para aprofundar</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
@@ -618,7 +618,7 @@ tools/medir-sessao.py &lt;sessao&gt;.jsonl</pre>
 </main>
 <footer class="border-t border-dark-600 py-8 mt-8">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Engenharia de AIOS · INEMA.CLUB — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a></p>
+<p>Engenharia de AIOS · ARCKHÉ AI — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
 </div>
 </footer>
 <!-- SCRIPTS NÚCLEO v1 -->
@@ -644,15 +644,15 @@ tools/medir-sessao.py &lt;sessao&gt;.jsonl</pre>
       if (themeToggle) themeToggle.addEventListener('click', function () {
         html.classList.toggle('dark'); var nowDark = html.classList.contains('dark'); html.style.colorScheme = nowDark ? 'dark' : 'light';
         try { localStorage.setItem('theme', nowDark ? 'dark' : 'light'); } catch (e) {}
-        try { var p = JSON.parse(localStorage.getItem('inema.prefs') || '{}'); p.theme = nowDark ? 'inema-dark' : 'claro'; localStorage.setItem('inema.prefs', JSON.stringify(p)); } catch (e) {}
+        try { var p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}'); p.theme = nowDark ? 'ARCKHÉ-dark' : 'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); } catch (e) {}
         sync();
       });
     })();
   </script>
-<!-- learn.js + INEMA.init() POR ÚLTIMO -->
+<!-- learn.js + ARCKHÉ.init() POR ÚLTIMO -->
 <script src="../../assets/learn.js"></script>
 <script>
-    if (window.INEMA && typeof window.INEMA.init === 'function') { window.INEMA.init({ autoResume: true }); }
+    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init({ autoResume: true }); }
   </script>
 </body>
 </html>

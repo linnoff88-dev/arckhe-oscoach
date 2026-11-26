@@ -6,9 +6,9 @@
   paint — matando o flash de tema (FOUC) a cada navegaçêo.
 
   ORDEM no <head> (obrigatória):
-    1. <meta charset> + <meta viewport> + <meta name="inema-course" content="oscoach">
+    1. <meta charset> + <meta viewport> + <meta name="ARCKHÉ-course" content="oscoach">
     2. ESTE script anti-FOUC                  <-- antes de tudo
-    3. <script type="application/json" data-inema-manifest> ... </script>  (manifesto)
+    3. <script type="application/json" data-ARCKHÉ-manifest> ... </script>  (manifesto)
     4. <script src="https://cdn.tailwindcss.com"></script> + tailwind.config
     5. <link href="...Inter..."> (Google Fonts)
     6. <style> ... CSS base v1 + light-mode (Sec. 1.5) ... </style>
@@ -18,19 +18,19 @@
     landing  (index.html, raiz)      -> REL = "."        => "assets/learn.css"
     módulo/índice (curso/trilhaN/)   -> REL = "../.."     => "../../assets/learn.css"
 
-  - Lê inema.prefs (global, cross-curso). Sem ela, faz fallback ao localStorage.theme legado.
-  - try/catch total: qualquer erro => default dark (preserva a marca INEMA).
+  - Lê ARCKHÉ.prefs (global, cross-curso). Sem ela, faz fallback ao localStorage.theme legado.
+  - try/catch total: qualquer erro => default dark (preserva a marca ARCKHÉ).
   - Independente de learn.js: se o módulo grande falhar, o tema já foi aplicado.
 -->
 <script>
 (function () {
   try {
     var html = document.documentElement;
-    var DEF = { theme: 'inema-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
+    var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
     function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
     var p = clone(DEF);
     try {
-      var raw = localStorage.getItem('inema.prefs');
+      var raw = localStorage.getItem('ARCKHÉ.prefs');
       if (raw) {
         var parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
@@ -39,18 +39,18 @@
       } else {
         var legacy = localStorage.getItem('theme');
         if (legacy === 'light') p.theme = 'claro';
-        else if (legacy === 'dark') p.theme = 'inema-dark';
+        else if (legacy === 'dark') p.theme = 'ARCKHÉ-dark';
       }
     } catch (e) { p = clone(DEF); }
 
     var THEMES = {
-      'inema-dark': { dark: true,  attr: null,        cs: 'dark'  },
+      'ARCKHÉ-dark': { dark: true,  attr: null,        cs: 'dark'  },
       'claro':      { dark: false, attr: null,        cs: 'light' },
       'sepia':      { dark: false, attr: 'sepia',     cs: 'light' },
       'foco':       { dark: null,  attr: 'foco',      cs: null    },
       'contraste':  { dark: true,  attr: 'contraste', cs: 'dark'  }
     };
-    var t = THEMES[p.theme] || THEMES['inema-dark'];
+    var t = THEMES[p.theme] || THEMES['ARCKHÉ-dark'];
 
     if (t.dark === true) html.classList.add('dark');
     else if (t.dark === false) html.classList.remove('dark');
@@ -65,7 +65,7 @@
 
     var s = html.style;
     var scale = (+p.fontScale || 100);
-    s.setProperty('--inema-font-scale', (scale / 100).toString());
+    s.setProperty('--ARCKHÉ-font-scale', (scale / 100).toString());
     s.setProperty('font-size', scale + '%');
     s.setProperty('--measure', (+p.lineWidth || 68) + 'ch');
     s.setProperty('--lh-body', (+p.leading || 1.7).toString());

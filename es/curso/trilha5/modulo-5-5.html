@@ -4,29 +4,29 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="oscoach" name="inema-course"/>
+<meta content="oscoach" name="ARCKHÉ-course"/>
 <title>Módulo 5.5 · Consulting OS | AIOS</title>
 <!-- ANTI-FOUC (Erro #18) -->
 <script>
   (function () {
     try {
       var html = document.documentElement;
-      var DEF = { theme: 'inema-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
+      var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('ARCKHÉ.prefs');
         if (raw) { var parsed = JSON.parse(raw); if (parsed && typeof parsed === 'object') { for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k]; } }
-        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'inema-dark'; }
+        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'ARCKHÉ-dark'; }
       } catch (e) { p = clone(DEF); }
-      var THEMES = { 'inema-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
-      var t = THEMES[p.theme] || THEMES['inema-dark'];
+      var THEMES = { 'ARCKHÉ-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['ARCKHÉ-dark'];
       if (t.dark === true) html.classList.add('dark'); else if (t.dark === false) html.classList.remove('dark');
       if (t.attr) html.setAttribute('data-theme', t.attr); else html.removeAttribute('data-theme');
       html.style.colorScheme = (t.cs ? t.cs : (html.classList.contains('dark') ? 'dark' : 'light'));
       html.setAttribute('data-font', p.font || 'inter'); html.setAttribute('data-accent', p.accent || 'emerald');
       var s = html.style, scale = (+p.fontScale || 100);
-      s.setProperty('--inema-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
+      s.setProperty('--ARCKHÉ-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
       s.setProperty('--measure', (+p.lineWidth || 68) + 'ch'); s.setProperty('--lh-body', (+p.leading || 1.7).toString());
       var fam = p.font === 'system' ? 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' : (p.font === 'leitura' ? '"Atkinson Hyperlegible", "Inter", system-ui, sans-serif' : '"Inter", system-ui, sans-serif');
       s.setProperty('--font-body', fam);
@@ -37,7 +37,7 @@
   })();
   </script>
 <!-- MANIFESTO (idêntico em toda página — Erro #28) -->
-<script data-inema-manifest="" type="application/json">
+<script data-ARCKHÉ-manifest="" type="application/json">
 {
   "course": "oscoach",
   "tracks": [
@@ -282,8 +282,8 @@
     }
   </style>
 <link href="../../../assets/learn.css" rel="stylesheet"/>
-<link href="https://inematds.github.io/oscoach/curso/trilha5/modulo-5-5.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/oscoach/en/curso/trilha5/modulo-5-5.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/oscoach/es/curso/trilha5/modulo-5-5.html" hreflang="es" rel="alternate"/><link href="https://inematds.github.io/oscoach/curso/trilha5/modulo-5-5.html" hreflang="x-default" rel="alternate"/><link href="https://inematds.github.io/oscoach/es/curso/trilha5/modulo-5-5.html" rel="canonical"/></head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha5/modulo-5-5.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha5/modulo-5-5.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-5-5.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
+<link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha5/modulo-5-5.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/en/curso/trilha5/modulo-5-5.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha5/modulo-5-5.html" hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha5/modulo-5-5.html" hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha5/modulo-5-5.html" rel="canonical"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha5/modulo-5-5.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha5/modulo-5-5.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-5-5.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
 <a class="skip" href="#conteudo">Saltar al contenido</a>
 <!-- NAV (curso/trilhaN/ — T5 ATIVA) -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -294,7 +294,7 @@
 <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">AIOS</span>
 </a>
 <span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a>
 </div>
 <div class="flex items-center gap-1 sm:gap-1.5">
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors whitespace-nowrap" href="../trilha1/index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentos</span></a>
@@ -303,39 +303,39 @@
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors whitespace-nowrap" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Paso a paso</span></a>
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10 whitespace-nowrap" href="index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Avanzado</span></a>
 <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
-<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-inema-journey-open="" type="button">
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
 <span aria-hidden="true">◷</span><span class="hidden md:inline">Mi recorrido</span>
-<span class="inema-journey-badge" data-count="0" data-inema-journey-badge=""></span>
+<span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
 </button>
 <div class="relative">
-<button aria-expanded="false" class="inema-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-inema-appearance-toggle="#inema-appearance-panel" type="button">
+<button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-ARCKHÉ-appearance-toggle="#ARCKHÉ-appearance-panel" type="button">
 <span aria-hidden="true">◑</span><span class="hidden md:inline">Apariencia</span>
 </button>
-<div class="inema-appearance-pop right-0" data-inema-appearance="" id="inema-appearance-panel">
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tema</span>
-<div class="inema-segment"><button data-inema-set-theme="inema-dark" type="button">Oscuro</button><button data-inema-set-theme="claro" type="button">Claro</button><button data-inema-set-theme="sepia" type="button">Sepia</button></div>
-<div class="inema-segment"><button data-inema-set-theme="foco" type="button">Enfoque</button><button data-inema-set-theme="contraste" type="button">Alto contraste</button></div>
+<div class="ARCKHÉ-appearance-pop right-0" data-ARCKHÉ-appearance="" id="ARCKHÉ-appearance-panel">
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Oscuro</button><button data-ARCKHÉ-set-theme="claro" type="button">Claro</button><button data-ARCKHÉ-set-theme="sepia" type="button">Sepia</button></div>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="foco" type="button">Enfoque</button><button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Fuente</span>
-<div class="inema-segment"><button data-inema-set-font="inter" type="button">Inter</button><button data-inema-set-font="system" type="button">Sistema</button><button data-inema-set-font="leitura" type="button">Lectura</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fuente</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-font="inter" type="button">Inter</button><button data-ARCKHÉ-set-font="system" type="button">Sistema</button><button data-ARCKHÉ-set-font="leitura" type="button">Lectura</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tamaño</span>
-<div class="inema-segment"><button data-inema-set-fontscale="100" type="button">A</button><button data-inema-set-fontscale="112" type="button">A+</button><button data-inema-set-fontscale="125" type="button">A++</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamaño</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-fontscale="100" type="button">A</button><button data-ARCKHÉ-set-fontscale="112" type="button">A+</button><button data-ARCKHÉ-set-fontscale="125" type="button">A++</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Ancho</span>
-<div class="inema-segment"><button data-inema-set-linewidth="60" type="button">Estrecho</button><button data-inema-set-linewidth="68" type="button">Medio</button><button data-inema-set-linewidth="75" type="button">Amplio</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Ancho</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-linewidth="60" type="button">Estrecho</button><button data-ARCKHÉ-set-linewidth="68" type="button">Medio</button><button data-ARCKHÉ-set-linewidth="75" type="button">Amplio</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Entre líneas</span>
-<div class="inema-segment"><button data-inema-set-leading="1.45" type="button">Compacto</button><button data-inema-set-leading="1.7" type="button">Cómodo</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entre líneas</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button><button data-ARCKHÉ-set-leading="1.7" type="button">Cómodo</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Acento</span>
-<div class="inema-accent-grid">
-<button aria-label="Acento esmeralda" data-inema-set-accent="emerald" type="button"></button>
-<button aria-label="Acento azul" data-inema-set-accent="blue" type="button"></button>
-<button aria-label="Acento morado" data-inema-set-accent="purple" type="button"></button>
-<button aria-label="Acento ámbar" data-inema-set-accent="amber" type="button"></button>
-<button aria-label="Acento teal" data-inema-set-accent="teal" type="button"></button>
-<button aria-label="Acento rosa" data-inema-set-accent="rose" type="button"></button>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span>
+<div class="ARCKHÉ-accent-grid">
+<button aria-label="Acento esmeralda" data-ARCKHÉ-set-accent="emerald" type="button"></button>
+<button aria-label="Acento azul" data-ARCKHÉ-set-accent="blue" type="button"></button>
+<button aria-label="Acento morado" data-ARCKHÉ-set-accent="purple" type="button"></button>
+<button aria-label="Acento ámbar" data-ARCKHÉ-set-accent="amber" type="button"></button>
+<button aria-label="Acento teal" data-ARCKHÉ-set-accent="teal" type="button"></button>
+<button aria-label="Acento rosa" data-ARCKHÉ-set-accent="rose" type="button"></button>
 </div>
 </div>
 </div>
@@ -348,7 +348,7 @@
 </div>
 </div>
 </nav>
-<main data-inema-module="5-5" data-inema-track="5" id="conteudo">
+<main data-ARCKHÉ-module="5-5" data-ARCKHÉ-track="5" id="conteudo">
 <!-- BREADCRUMB -->
 <nav aria-label="Ruta de navegación" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
 <div class="flex items-center space-x-2 text-sm text-neutral-400">
@@ -370,8 +370,8 @@
 <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Práctico</div><div class="text-xs text-neutral-400">Tipo</div></div>
 </div>
 <div class="flex items-center gap-3 mt-8">
-<div aria-label="Progreso del módulo 5.5" class="inema-ring" data-inema-meter="modulo:5-5"><span class="inema-ring__value" data-inema-meter-pct="">0%</span></div>
-<div class="inema-meter-label" data-inema-meter="modulo:5-5"><strong data-inema-meter-frac="">0 de 0</strong> temas leídos · <span data-inema-section-counter="">Sección 1 de 7</span></div>
+<div aria-label="Progreso del módulo 5.5" class="ARCKHÉ-ring" data-ARCKHÉ-meter="modulo:5-5"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
+<div class="ARCKHÉ-meter-label" data-ARCKHÉ-meter="modulo:5-5"><strong data-ARCKHÉ-meter-frac="">0 de 0</strong> temas leídos · <span data-ARCKHÉ-section-counter="">Sección 1 de 7</span></div>
 </div>
 </div>
 </header>
@@ -379,33 +379,33 @@
 <div class="lg:flex lg:gap-10">
 <!-- TOC sticky + scrollspy -->
 <aside class="hidden lg:block lg:w-56 flex-shrink-0">
-<nav aria-label="Índice de la página" class="sticky top-20 self-start" data-inema-toc="">
+<nav aria-label="Índice de la página" class="sticky top-20 self-start" data-ARCKHÉ-toc="">
 <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">En este módulo</p>
 <ol class="space-y-1 text-sm">
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-1">1. Pizza: las reglas pesan</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-2">2. 1 carpeta por cliente</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-3">3. Playbooks + wiki</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-4">4. Revisor adversarial</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-5">5. Responsable del portafolio</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-6">6. Skills y herramientas</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-7">7. Reglas y lo que está sellado</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-1">1. Pizza: las reglas pesan</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-2">2. 1 carpeta por cliente</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-3">3. Playbooks + wiki</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-4">4. Revisor adversarial</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-5">5. Responsable del portafolio</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-6">6. Skills y herramientas</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-7">7. Reglas y lo que está sellado</a></li>
 </ol>
 </nav>
 </aside>
 <!-- ARTIGO -->
-<article class="inema-prose flex-1 min-w-0">
+<article class="ARCKHÉ-prose flex-1 min-w-0">
 <h2 class="text-2xl font-bold mb-8">Contenido detallado</h2>
 <!-- TÓPICO 1 -->
-<section class="mb-16" data-inema-topic="modulo-5-5#topico-1" id="topico-1" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-5#topico-1" id="topico-1" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">1</span>
 <h2 class="text-2xl font-bold pt-1">🍕 La pizza: las reglas y los ganchos pesan más</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-5-t1-p1">La distribución del Consulting OS está razonablemente equilibrada, con el contexto a la cabeza (la información de los clientes está dispersa y debe agregarse). La diferencia más marcada: <strong class="text-teal-400">las reglas y los ganchos pesan más</strong> de lo normal. En consultoría, lo que sale de tu OS va a un cliente que paga; por eso, los límites (voz de marca, qué está sellado, formato para cada cliente) cobran más importancia.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-5-t1-p1">La distribución del Consulting OS está razonablemente equilibrada, con el contexto a la cabeza (la información de los clientes está dispersa y debe agregarse). La diferencia más marcada: <strong class="text-teal-400">las reglas y los ganchos pesan más</strong> de lo normal. En consultoría, lo que sale de tu OS va a un cliente que paga; por eso, los límites (voz de marca, qué está sellado, formato para cada cliente) cobran más importancia.</p>
 <!-- SVG A: distribuiçêo (Consulting — regras pesadas) -->
 <div class="rounded-2xl border border-teal-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
 <svg aria-label="Distribución de las 6 capas en Consulting OS: Contexto 24 %, Reglas y Ganchos 20 %, Habilidades 16 %, Herramientas 14 %, Agentes 16 % e Identidad 10 % —con las reglas y los ganchos teniendo más peso de lo habitual." class="w-full h-auto" role="img" viewbox="0 0 760 250">
@@ -445,7 +445,7 @@
 <p class="text-neutral-300 text-sm">Cada entregable lleva tu reputación y la relación con un cliente específico. El informe del cliente A no puede tener el tono del cliente C; lo que se marcó como <strong class="text-neutral-100">sellado</strong> nunca puede filtrarse. Las reglas flexibles no bastan para eso; por eso la capa crece.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-5-t1-p2">Porque te enseña a leer la forma de la pizza por dominio. Al ver que la consultoría exige barreras fuertes, priorizas correctamente: no sirve de nada un agente brillante si le envía al cliente A el informe con el formato del cliente B. La distribución es tu mapa de prioridades.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-5-t1-p2">Porque te enseña a leer la forma de la pizza por dominio. Al ver que la consultoría exige barreras fuertes, priorizas correctamente: no sirve de nada un agente brillante si le envía al cliente A el informe con el formato del cliente B. La distribución es tu mapa de prioridades.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Las reglas tienen peso</div><div class="text-xs text-neutral-400">el cliente paga</div></div>
@@ -454,29 +454,29 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Forma por dominio</div><div class="text-xs text-neutral-400">la pizza cambia</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 2 -->
-<section class="mb-16" data-inema-topic="modulo-5-5#topico-2" id="topico-2" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-5#topico-2" id="topico-2" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">2</span>
 <h2 class="text-2xl font-bold pt-1">🗄️ Contexto: 1 carpeta por cliente</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-5-t2-p1">La información de tus clientes está dispersa por todas partes. El primer paso es agregarla y darle sentido: el equivalente, en carpetas, a armar <strong class="text-neutral-100">armarios y estantes</strong>. Cada cliente se convierte en <strong class="text-teal-400">una carpeta</strong>; en el <span class="font-mono text-sm">CLAUDE.md</span> tú dejas la referencia: "cuando menciono a este cliente, me refiero a esta carpeta". El OS pasa a saber exactamente dónde buscar.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-5-t2-p1">La información de tus clientes está dispersa por todas partes. El primer paso es agregarla y darle sentido: el equivalente, en carpetas, a armar <strong class="text-neutral-100">armarios y estantes</strong>. Cada cliente se convierte en <strong class="text-teal-400">una carpeta</strong>; en el <span class="font-mono text-sm">CLAUDE.md</span> tú dejas la referencia: "cuando menciono a este cliente, me refiero a esta carpeta". El OS pasa a saber exactamente dónde buscar.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 ¿Nuevo aquí?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-5-t2-p2">La carpeta <strong>raw/</strong> guarda el material sin procesar (transcripciones de reuniones, correos); la <strong>synthesized/</strong> guarda lo destilado (el resumen que realmente lee el OS). El <strong>CLAUDE.md</strong> es el archivo-alma, que se lee primero; ahí creas los apodos: «Cliente A = clientes/cliente-a/».</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-5-t2-p2">La carpeta <strong>raw/</strong> guarda el material sin procesar (transcripciones de reuniones, correos); la <strong>synthesized/</strong> guarda lo destilado (el resumen que realmente lee el OS). El <strong>CLAUDE.md</strong> es el archivo-alma, que se lee primero; ahí creas los apodos: «Cliente A = clientes/cliente-a/».</p>
 </div>
 <!-- SVG B: anatomia de pastas do Consulting OS -->
 <div class="rounded-2xl border border-teal-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
@@ -501,7 +501,7 @@
 </div>
 <p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-teal-400">Cómo leer:</strong> la estructura es el «armario». Cada cliente tiene su cajón (con material bruto y destilado), los playbooks están a mano y la wiki guarda lo que sirve para todos. Los agentes (en <span class="text-sky-400">cian</span>) leen esta estructura.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-5-t2-p3">Porque sin un armario organizado, todo lo demás se derrumba. Si el OS no sabe qué carpeta corresponde a cada cliente, mezcla contextos, y mezclar clientes en una consultoría es una falla grave. La carpeta por cliente y la referencia en el CLAUDE.md son lo que le dan al OS una memoria confiable de cada cuenta.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-5-t2-p3">Porque sin un armario organizado, todo lo demás se derrumba. Si el OS no sabe qué carpeta corresponde a cada cliente, mezcla contextos, y mezclar clientes en una consultoría es una falla grave. La carpeta por cliente y la referencia en el CLAUDE.md son lo que le dan al OS una memoria confiable de cada cuenta.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">1 carpeta / cliente</div><div class="text-xs text-neutral-400">un cajón por cuenta</div></div>
@@ -510,26 +510,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Armarios y estantes</div><div class="text-xs text-neutral-400">la metáfora de la estructura</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 3 -->
-<section class="mb-16" data-inema-topic="modulo-5-5#topico-3" id="topico-3" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-5#topico-3" id="topico-3" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">3</span>
 <h2 class="text-2xl font-bold pt-1">📚 Playbooks por cliente + wiki global</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-5-t3-p1">Sobre las carpetas vienen los <strong class="text-teal-400">playbooks</strong>: cómo llevas la consultoría en general y cómo la llevas para cada cliente específico. Estos playbooks se agregan a un <strong class="text-neutral-100">playbook global</strong>, una wiki que clasifica todas las reuniones de todos los clientes. Toda empresa tiene patrones; la wiki es donde los registras para enriquecer la próxima reunión y su preparación.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-5-t3-p1">Sobre las carpetas vienen los <strong class="text-teal-400">playbooks</strong>: cómo llevas la consultoría en general y cómo la llevas para cada cliente específico. Estos playbooks se agregan a un <strong class="text-neutral-100">playbook global</strong>, una wiki que clasifica todas las reuniones de todos los clientes. Toda empresa tiene patrones; la wiki es donde los registras para enriquecer la próxima reunión y su preparación.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-4">Cómo cobra vida un playbook</h3>
 <div class="space-y-6 mb-6">
 <div class="flex items-start gap-4">
@@ -572,7 +572,7 @@
 </div>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-5-t3-p2">Porque es lo que convierte la experiencia en un activo. Sin playbooks, cada reunión vuelve a empezar desde cero y el conocimiento vive solo en tu cabeza. Con el dúo por cliente + wiki global, el OS recuerda cómo atiendes cada cuenta y además cruza patrones entre ellas: mejoras con cada cliente.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-5-t3-p2">Porque es lo que convierte la experiencia en un activo. Sin playbooks, cada reunión vuelve a empezar desde cero y el conocimiento vive solo en tu cabeza. Con el dúo por cliente + wiki global, el OS recuerda cómo atiendes cada cuenta y además cruza patrones entre ellas: mejoras con cada cliente.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Playbook por cliente</div><div class="text-xs text-neutral-400">la forma de atender a cada persona</div></div>
@@ -581,29 +581,29 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Preparación enriquecida</div><div class="text-xs text-neutral-400">la próxima reunión, mejor preparada</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 4 (PRÁTICO · copy-run) -->
-<section class="mb-16" data-inema-topic="modulo-5-5#topico-4" id="topico-4" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-5#topico-4" id="topico-4" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">4</span>
 <h2 class="text-2xl font-bold pt-1">🛡️ Review gate adversarial con la voz del cliente</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-5-t4-p1">La pieza distintiva del Consulting OS: antes de que un entregable llegue al cliente, pasa por un <strong class="text-teal-400">revisor adversarial que adopta la voz de ese cliente</strong>. Es un agente al que le pones el nombre del contacto principal de la cuenta, <strong class="text-neutral-100">priorizado por todas las reuniones sintetizadas</strong> — conoce las objeciones recurrentes, lo que la persona valora y su tono. Cuando el stack lo requiere, conviene tener <strong class="text-neutral-100">varios revisores adversariales</strong>, no solo uno.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-5-t4-p1">La pieza distintiva del Consulting OS: antes de que un entregable llegue al cliente, pasa por un <strong class="text-teal-400">revisor adversarial que adopta la voz de ese cliente</strong>. Es un agente al que le pones el nombre del contacto principal de la cuenta, <strong class="text-neutral-100">priorizado por todas las reuniones sintetizadas</strong> — conoce las objeciones recurrentes, lo que la persona valora y su tono. Cuando el stack lo requiere, conviene tener <strong class="text-neutral-100">varios revisores adversariales</strong>, no solo uno.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 ¿Nuevo aquí?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-5-t4-p2">Un <strong>review gate</strong> (puerta de revisión) es un punto obligatorio por el que algo pasa antes de salir. <strong>Adversarial</strong> significa que el revisor juega en contra: su trabajo es encontrar el problema, no elogiar. <strong>Primacía</strong> = precargado con el contexto. <strong>SOW</strong> (statement of work) es el documento que fija el alcance acordado con el cliente.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-5-t4-p2">Un <strong>review gate</strong> (puerta de revisión) es un punto obligatorio por el que algo pasa antes de salir. <strong>Adversarial</strong> significa que el revisor juega en contra: su trabajo es encontrar el problema, no elogiar. <strong>Primacía</strong> = precargado con el contexto. <strong>SOW</strong> (statement of work) es el documento que fija el alcance acordado con el cliente.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3 flex items-center"><span class="mr-2">🎯</span> Objetivo de la copy-run</h3>
 <p class="text-neutral-300 leading-relaxed mb-4 text-sm">Ejecutar un revisor que piense como el cliente sobre un entregable, basado en el resumen real de las reuniones, y obtener sus objeciones + un veredicto de «lo enviaría» o «lo devolvería».</p>
@@ -645,7 +645,7 @@ Si no hay fundamento en synthesized/, escribe «sin fundamento» en vez de inven
 </ul>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-5-t4-p3">Porque es lo que detecta el error antes de que lo detecte el cliente. Un revisor preparado con la voz de la persona anticipa la objeción que solo escucharías en la reunión, cuando ya sería tarde. Es el review gate adversarial en acción: el entregable solo sale después de superar la revisión del crítico más exigente, que es el propio cliente simulado.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-5-t4-p3">Porque es lo que detecta el error antes de que lo detecte el cliente. Un revisor preparado con la voz de la persona anticipa la objeción que solo escucharías en la reunión, cuando ya sería tarde. Es el review gate adversarial en acción: el entregable solo sale después de superar la revisión del crítico más exigente, que es el propio cliente simulado.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Review gate</div><div class="text-xs text-neutral-400">barrera antes del envío</div></div>
@@ -654,29 +654,29 @@ Si no hay fundamento en synthesized/, escribe «sin fundamento» en vez de inven
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Varios revisores</div><div class="text-xs text-neutral-400">cuándo el stack lo requiere</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 5 -->
-<section class="mb-16" data-inema-topic="modulo-5-5#topico-5" id="topico-5" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-5#topico-5" id="topico-5" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">5</span>
 <h2 class="text-2xl font-bold pt-1">👔 Agente: responsable de portafolio</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-5-t5-p1">El segundo agente es el <strong class="text-teal-400">portfolio lead</strong>: un gerente de relaciones con clientes (CRM) <strong class="text-neutral-100">por cliente</strong>. Cada uno está completamente preparado y tiene inyectado en su contexto, <strong class="text-neutral-100">todas las reuniones que ya tuviste</strong> con esa cuenta. Cuando preguntas «¿dónde nos quedamos con el Cliente A?», el portfolio lead de ese cliente responde con la memoria completa de la relación.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-5-t5-p1">El segundo agente es el <strong class="text-teal-400">portfolio lead</strong>: un gerente de relaciones con clientes (CRM) <strong class="text-neutral-100">por cliente</strong>. Cada uno está completamente preparado y tiene inyectado en su contexto, <strong class="text-neutral-100">todas las reuniones que ya tuviste</strong> con esa cuenta. Cuando preguntas «¿dónde nos quedamos con el Cliente A?», el portfolio lead de ese cliente responde con la memoria completa de la relación.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 ¿Nuevo aquí?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-5-t5-p2">Un <strong>CRM</strong> (gestión de relaciones con clientes) es el sistema que guarda el historial de la relación con un cliente. Aquí, el «CRM» no es una app externa: es un agente con las reuniones de ese cliente como contexto inicial: la memoria viva de la cuenta, dentro de tu OS.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-5-t5-p2">Un <strong>CRM</strong> (gestión de relaciones con clientes) es el sistema que guarda el historial de la relación con un cliente. Aquí, el «CRM» no es una app externa: es un agente con las reuniones de ese cliente como contexto inicial: la memoria viva de la cuenta, dentro de tu OS.</p>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><div class="text-2xl mb-2">👔</div><div class="font-semibold mb-1">Portfolio lead</div><p class="text-xs text-neutral-400">Un agente CRM por cliente, con todas las reuniones incorporadas. Recuerda el estado, los próximos pasos y el historial.</p></div>
@@ -687,7 +687,7 @@ Si no hay fundamento en synthesized/, escribe «sin fundamento» en vez de inven
 <p class="text-neutral-300 text-sm">O <strong class="text-neutral-100">portfolio lead</strong> está de tu lado (lo recuerda todo, prepara la reunión). El <strong class="text-neutral-100">review gate</strong> juega en contra (ataca el entregable con la voz del cliente). Ambos leen lo mismo <span class="font-mono text-xs">synthesized/</span> — la misma memoria, usada de dos maneras.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-5-t5-p3">Porque la consultoría se basa en las relaciones, y las relaciones requieren memoria. Tener un portfolio lead por cliente significa que nunca llegas «sin contexto» a una reunión: el agente ya te recordó lo acordado, los pendientes y las sensibilidades de esa cuenta. Permite ampliar la atención sin perder el toque personal.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-5-t5-p3">Porque la consultoría se basa en las relaciones, y las relaciones requieren memoria. Tener un portfolio lead por cliente significa que nunca llegas «sin contexto» a una reunión: el agente ya te recordó lo acordado, los pendientes y las sensibilidades de esa cuenta. Permite ampliar la atención sin perder el toque personal.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Portfolio lead</div><div class="text-xs text-neutral-400">Agente de CRM por cliente</div></div>
@@ -696,29 +696,29 @@ Si no hay fundamento en synthesized/, escribe «sin fundamento» en vez de inven
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Nunca llegar sin preparación</div><div class="text-xs text-neutral-400">preparación automática</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 6 -->
-<section class="mb-16" data-inema-topic="modulo-5-5#topico-6" id="topico-6" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-5#topico-6" id="topico-6" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">6</span>
 <h2 class="text-2xl font-bold pt-1">🧰 Skills y herramientas de la cuenta</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-5-t6-p1">Las skills del Consulting OS son las tareas que más repites por cuenta: <strong class="text-teal-400">preparación antes de la llamada</strong> (preparar la reunión), <strong class="text-teal-400">propuesta/SOW</strong> e <strong class="text-teal-400">auditoría de IA</strong>. Detalle importante: nunca una «skill de auditoría genérica»; toda auditoría tiene matices según el objetivo del cliente. Las herramientas se conectan con el mundo real: QuickBooks y libros contables, <strong class="text-neutral-100">enlaces de Stripe</strong> dentro de las propuestas (en lugar de PandaDoc) y verificación de disponibilidad en el calendario (Calendly/iCal).</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-5-t6-p1">Las skills del Consulting OS son las tareas que más repites por cuenta: <strong class="text-teal-400">preparación antes de la llamada</strong> (preparar la reunión), <strong class="text-teal-400">propuesta/SOW</strong> e <strong class="text-teal-400">auditoría de IA</strong>. Detalle importante: nunca una «skill de auditoría genérica»; toda auditoría tiene matices según el objetivo del cliente. Las herramientas se conectan con el mundo real: QuickBooks y libros contables, <strong class="text-neutral-100">enlaces de Stripe</strong> dentro de las propuestas (en lugar de PandaDoc) y verificación de disponibilidad en el calendario (Calendly/iCal).</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 ¿Nuevo aquí?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-5-t6-p2"><strong>SOW</strong> (statement of work) fija el alcance del trabajo. <strong>Ledger</strong> es el libro mayor de las transacciones. <strong>Stripe</strong> genera enlaces de pago; <strong>PandaDoc</strong> es una alternativa de documentos que aquí se puede omitir. <strong>Margen en la agenda</strong> es el espacio entre reuniones: la herramienta comprueba si hay tiempo libre antes de agendar.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-5-t6-p2"><strong>SOW</strong> (statement of work) fija el alcance del trabajo. <strong>Ledger</strong> es el libro mayor de las transacciones. <strong>Stripe</strong> genera enlaces de pago; <strong>PandaDoc</strong> es una alternativa de documentos que aquí se puede omitir. <strong>Margen en la agenda</strong> es el espacio entre reuniones: la herramienta comprueba si hay tiempo libre antes de agendar.</p>
 </div>
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
 <p class="text-xs text-neutral-500 mb-2 font-semibold">Las skills de la cuenta — repetibles, nunca genéricas</p>
@@ -746,7 +746,7 @@ Si no hay fundamento en synthesized/, escribe «sin fundamento» en vez de inven
 </div>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-5-t6-p3">Porque es donde el "nunca seas genérico" del curso se vuelve concreto. La misma palabra —auditoría— vale oro cuando se basa en el objetivo del cliente y no vale nada cuando es una plantilla. Y ser intencional con las herramientas (Stripe sí, PandaDoc no) evita que cada integración se convierta en una deuda de mantenimiento.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-5-t6-p3">Porque es donde el "nunca seas genérico" del curso se vuelve concreto. La misma palabra —auditoría— vale oro cuando se basa en el objetivo del cliente y no vale nada cuando es una plantilla. Y ser intencional con las herramientas (Stripe sí, PandaDoc no) evita que cada integración se convierta en una deuda de mantenimiento.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Preparación previa a la llamada</div><div class="text-xs text-neutral-400">la reunión preparada</div></div>
@@ -755,26 +755,26 @@ Si no hay fundamento en synthesized/, escribe «sin fundamento» en vez de inven
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Margen en la agenda</div><div class="text-xs text-neutral-400">pausa entre llamadas</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 7 -->
-<section class="mb-16" data-inema-topic="modulo-5-5#topico-7" id="topico-7" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-5#topico-7" id="topico-7" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">7</span>
 <h2 class="text-2xl font-bold pt-1">🚧 Reglas y lo que está sellado</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-5-t7-p1">Volvemos a la capa que más pesa aquí. Las reglas del Consulting OS cubren la <strong class="text-teal-400">voz de marca</strong>, las cosas que hay que evitar y el formato del informe, que puede variar entre el Cliente A y el Cliente C. Y está la identidad: <strong class="text-neutral-100">a quién sirves</strong>, <strong class="text-neutral-100">lo que está sellado</strong> (confidencial, nunca se filtra) y sus valores. En consultoría, filtrar información entre clientes es el error que termina los contratos.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-5-t7-p1">Volvemos a la capa que más pesa aquí. Las reglas del Consulting OS cubren la <strong class="text-teal-400">voz de marca</strong>, las cosas que hay que evitar y el formato del informe, que puede variar entre el Cliente A y el Cliente C. Y está la identidad: <strong class="text-neutral-100">a quién sirves</strong>, <strong class="text-neutral-100">lo que está sellado</strong> (confidencial, nunca se filtra) y sus valores. En consultoría, filtrar información entre clientes es el error que termina los contratos.</p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-teal-900/20 rounded-xl border border-teal-500/30 p-6">
 <h4 class="font-bold text-teal-400 mb-4">✓ Límites de consultoría</h4>
@@ -798,7 +798,7 @@ Si no hay fundamento en synthesized/, escribe «sin fundamento» en vez de inven
 <p class="text-neutral-300 text-sm">Tratar la confidencialidad entre clientes como una «regla flexible». El cruce de datos sensibles entre cuentas debe ser un <strong>gancho determinista</strong>: un reflejo que impide que el material sellado del Cliente A entre en cualquier artefacto de otro cliente. Determinista donde más importa; y en consultoría, una filtración duele para siempre.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-5-t7-p2">Porque es lo que protege tu negocio. La inteligencia del OS no vale nada si mezcla datos entre clientes o habla con la voz equivocada. Definir las reglas —voz, formato por cliente, sellado como gancho— es lo que te permite escalar la atención al cliente sin arriesgar la reputación que sostiene la consultoría.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-5-t7-p2">Porque es lo que protege tu negocio. La inteligencia del OS no vale nada si mezcla datos entre clientes o habla con la voz equivocada. Definir las reglas —voz, formato por cliente, sellado como gancho— es lo que te permite escalar la atención al cliente sin arriesgar la reputación que sostiene la consultoría.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Voz de marca</div><div class="text-xs text-neutral-400">siempre coherente</div></div>
@@ -807,11 +807,11 @@ Si no hay fundamento en synthesized/, escribe «sin fundamento» en vez de inven
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">A quién sirves</div><div class="text-xs text-neutral-400">la identidad de la cuenta</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
@@ -843,7 +843,7 @@ Si no hay fundamento en synthesized/, escribe «sin fundamento» en vez de inven
 </main>
 <footer class="border-t border-dark-600 py-8 mt-8">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Ingeniería de AIOS · INEMA.CLUB — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a></p>
+<p>Ingeniería de AIOS · ARCKHÉ AI — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
 </div>
 </footer>
 <!-- SCRIPTS NÚCLEO v1 -->
@@ -869,15 +869,15 @@ Si no hay fundamento en synthesized/, escribe «sin fundamento» en vez de inven
       if (themeToggle) themeToggle.addEventListener('click', function () {
         html.classList.toggle('dark'); var nowDark = html.classList.contains('dark'); html.style.colorScheme = nowDark ? 'dark' : 'light';
         try { localStorage.setItem('theme', nowDark ? 'dark' : 'light'); } catch (e) {}
-        try { var p = JSON.parse(localStorage.getItem('inema.prefs') || '{}'); p.theme = nowDark ? 'inema-dark' : 'claro'; localStorage.setItem('inema.prefs', JSON.stringify(p)); } catch (e) {}
+        try { var p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}'); p.theme = nowDark ? 'ARCKHÉ-dark' : 'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); } catch (e) {}
         sync();
       });
     })();
   </script>
-<!-- learn.js + INEMA.init() POR ÚLTIMO -->
+<!-- learn.js + ARCKHÉ.init() POR ÚLTIMO -->
 <script src="../../../assets/learn.js"></script>
 <script>
-    if (window.INEMA && typeof window.INEMA.init === 'function') { window.INEMA.init({ autoResume: true }); }
+    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init({ autoResume: true }); }
   </script>
 </body>
 </html>

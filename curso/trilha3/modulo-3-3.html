@@ -4,29 +4,29 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="oscoach" name="inema-course"/>
+<meta content="oscoach" name="ARCKHÉ-course"/>
 <title>Módulo 3.3 · Agentes — papéis com julgamento | AIOS</title>
 <!-- ANTI-FOUC (Erro #18) -->
 <script>
   (function () {
     try {
       var html = document.documentElement;
-      var DEF = { theme: 'inema-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
+      var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('ARCKHÉ.prefs');
         if (raw) { var parsed = JSON.parse(raw); if (parsed && typeof parsed === 'object') { for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k]; } }
-        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'inema-dark'; }
+        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'ARCKHÉ-dark'; }
       } catch (e) { p = clone(DEF); }
-      var THEMES = { 'inema-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
-      var t = THEMES[p.theme] || THEMES['inema-dark'];
+      var THEMES = { 'ARCKHÉ-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['ARCKHÉ-dark'];
       if (t.dark === true) html.classList.add('dark'); else if (t.dark === false) html.classList.remove('dark');
       if (t.attr) html.setAttribute('data-theme', t.attr); else html.removeAttribute('data-theme');
       html.style.colorScheme = (t.cs ? t.cs : (html.classList.contains('dark') ? 'dark' : 'light'));
       html.setAttribute('data-font', p.font || 'inter'); html.setAttribute('data-accent', p.accent || 'emerald');
       var s = html.style, scale = (+p.fontScale || 100);
-      s.setProperty('--inema-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
+      s.setProperty('--ARCKHÉ-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
       s.setProperty('--measure', (+p.lineWidth || 68) + 'ch'); s.setProperty('--lh-body', (+p.leading || 1.7).toString());
       var fam = p.font === 'system' ? 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' : (p.font === 'leitura' ? '"Atkinson Hyperlegible", "Inter", system-ui, sans-serif' : '"Inter", system-ui, sans-serif');
       s.setProperty('--font-body', fam);
@@ -37,7 +37,7 @@
   })();
   </script>
 <!-- MANIFESTO (idêntico em toda página — Erro #28) -->
-<script data-inema-manifest="" type="application/json">
+<script data-ARCKHÉ-manifest="" type="application/json">
 {
   "course": "oscoach",
   "tracks": [
@@ -153,8 +153,8 @@
     }
   </style>
 <link href="../../assets/learn.css" rel="stylesheet"/>
-<link href="https://inematds.github.io/oscoach/curso/trilha3/modulo-3-3.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/oscoach/en/curso/trilha3/modulo-3-3.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/oscoach/es/curso/trilha3/modulo-3-3.html" hreflang="es" rel="alternate"/><link href="https://inematds.github.io/oscoach/curso/trilha3/modulo-3-3.html" hreflang="x-default" rel="alternate"/><link href="https://inematds.github.io/oscoach/curso/trilha3/modulo-3-3.html" rel="canonical"/></head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-3-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha3/modulo-3-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha3/modulo-3-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha3/modulo-3-3.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/en/curso/trilha3/modulo-3-3.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha3/modulo-3-3.html" hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha3/modulo-3-3.html" hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha3/modulo-3-3.html" rel="canonical"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-3-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha3/modulo-3-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha3/modulo-3-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <!-- NAV (curso/trilhaN/ — T3 ATIVA) -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -165,7 +165,7 @@
 <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">AIOS</span>
 </a>
 <span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a>
 </div>
 <div class="flex items-center gap-1 sm:gap-1.5">
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors whitespace-nowrap" href="../trilha1/index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentos</span></a>
@@ -174,39 +174,39 @@
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors whitespace-nowrap" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Passo a passo</span></a>
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors whitespace-nowrap" href="../trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Avançado</span></a>
 <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
-<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-inema-journey-open="" type="button">
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
 <span aria-hidden="true">◷</span><span class="hidden md:inline">Minha jornada</span>
-<span class="inema-journey-badge" data-count="0" data-inema-journey-badge=""></span>
+<span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
 </button>
 <div class="relative">
-<button aria-expanded="false" class="inema-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-inema-appearance-toggle="#inema-appearance-panel" type="button">
+<button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-ARCKHÉ-appearance-toggle="#ARCKHÉ-appearance-panel" type="button">
 <span aria-hidden="true">◑</span><span class="hidden md:inline">Aparência</span>
 </button>
-<div class="inema-appearance-pop right-0" data-inema-appearance="" id="inema-appearance-panel">
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tema</span>
-<div class="inema-segment"><button data-inema-set-theme="inema-dark" type="button">Escuro</button><button data-inema-set-theme="claro" type="button">Claro</button><button data-inema-set-theme="sepia" type="button">Sépia</button></div>
-<div class="inema-segment"><button data-inema-set-theme="foco" type="button">Foco</button><button data-inema-set-theme="contraste" type="button">Alto contraste</button></div>
+<div class="ARCKHÉ-appearance-pop right-0" data-ARCKHÉ-appearance="" id="ARCKHÉ-appearance-panel">
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Escuro</button><button data-ARCKHÉ-set-theme="claro" type="button">Claro</button><button data-ARCKHÉ-set-theme="sepia" type="button">Sépia</button></div>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="foco" type="button">Foco</button><button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Fonte</span>
-<div class="inema-segment"><button data-inema-set-font="inter" type="button">Inter</button><button data-inema-set-font="system" type="button">Sistema</button><button data-inema-set-font="leitura" type="button">Leitura</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fonte</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-font="inter" type="button">Inter</button><button data-ARCKHÉ-set-font="system" type="button">Sistema</button><button data-ARCKHÉ-set-font="leitura" type="button">Leitura</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tamanho</span>
-<div class="inema-segment"><button data-inema-set-fontscale="100" type="button">A</button><button data-inema-set-fontscale="112" type="button">A+</button><button data-inema-set-fontscale="125" type="button">A++</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamanho</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-fontscale="100" type="button">A</button><button data-ARCKHÉ-set-fontscale="112" type="button">A+</button><button data-ARCKHÉ-set-fontscale="125" type="button">A++</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Largura</span>
-<div class="inema-segment"><button data-inema-set-linewidth="60" type="button">Estreito</button><button data-inema-set-linewidth="68" type="button">Médio</button><button data-inema-set-linewidth="75" type="button">Largo</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Largura</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-linewidth="60" type="button">Estreito</button><button data-ARCKHÉ-set-linewidth="68" type="button">Médio</button><button data-ARCKHÉ-set-linewidth="75" type="button">Largo</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Entrelinha</span>
-<div class="inema-segment"><button data-inema-set-leading="1.45" type="button">Compacto</button><button data-inema-set-leading="1.7" type="button">Confortável</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entrelinha</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button><button data-ARCKHÉ-set-leading="1.7" type="button">Confortável</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Acento</span>
-<div class="inema-accent-grid">
-<button aria-label="Acento esmeralda" data-inema-set-accent="emerald" type="button"></button>
-<button aria-label="Acento azul" data-inema-set-accent="blue" type="button"></button>
-<button aria-label="Acento roxo" data-inema-set-accent="purple" type="button"></button>
-<button aria-label="Acento âmbar" data-inema-set-accent="amber" type="button"></button>
-<button aria-label="Acento teal" data-inema-set-accent="teal" type="button"></button>
-<button aria-label="Acento rosa" data-inema-set-accent="rose" type="button"></button>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span>
+<div class="ARCKHÉ-accent-grid">
+<button aria-label="Acento esmeralda" data-ARCKHÉ-set-accent="emerald" type="button"></button>
+<button aria-label="Acento azul" data-ARCKHÉ-set-accent="blue" type="button"></button>
+<button aria-label="Acento roxo" data-ARCKHÉ-set-accent="purple" type="button"></button>
+<button aria-label="Acento âmbar" data-ARCKHÉ-set-accent="amber" type="button"></button>
+<button aria-label="Acento teal" data-ARCKHÉ-set-accent="teal" type="button"></button>
+<button aria-label="Acento rosa" data-ARCKHÉ-set-accent="rose" type="button"></button>
 </div>
 </div>
 </div>
@@ -219,7 +219,7 @@
 </div>
 </div>
 </nav>
-<main data-inema-module="3-3" data-inema-track="3" id="conteudo">
+<main data-ARCKHÉ-module="3-3" data-ARCKHÉ-track="3" id="conteudo">
 <!-- BREADCRUMB -->
 <nav aria-label="Trilha de navegaçêo" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
 <div class="flex items-center space-x-2 text-sm text-neutral-400">
@@ -242,8 +242,8 @@
 </div>
 <!-- progresso do módulo -->
 <div class="flex items-center gap-3 mt-8">
-<div aria-label="Progresso do módulo 3.3" class="inema-ring" data-inema-meter="modulo:3-3"><span class="inema-ring__value" data-inema-meter-pct="">0%</span></div>
-<div class="inema-meter-label" data-inema-meter="modulo:3-3"><strong data-inema-meter-frac="">0 de 0</strong> tópicos lidos · <span data-inema-section-counter="">Seçêo 1 de 9</span></div>
+<div aria-label="Progresso do módulo 3.3" class="ARCKHÉ-ring" data-ARCKHÉ-meter="modulo:3-3"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
+<div class="ARCKHÉ-meter-label" data-ARCKHÉ-meter="modulo:3-3"><strong data-ARCKHÉ-meter-frac="">0 de 0</strong> tópicos lidos · <span data-ARCKHÉ-section-counter="">Seçêo 1 de 9</span></div>
 </div>
 </div>
 </header>
@@ -251,38 +251,38 @@
 <div class="lg:flex lg:gap-10">
 <!-- TOC sticky + scrollspy -->
 <aside class="hidden lg:block lg:w-56 flex-shrink-0">
-<nav aria-label="Índice da página" class="sticky top-20 self-start" data-inema-toc="">
+<nav aria-label="Índice da página" class="sticky top-20 self-start" data-ARCKHÉ-toc="">
 <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">Neste módulo</p>
 <ol class="space-y-1 text-sm">
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-1">1. Skill vs agente</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-2">2. O portêo de revisêo</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-3">3. Promova só o que já faz à mêo</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-4">4. Agente vs workflow vs sub-agentes</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-5">5. Exemplos</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-6">6. Review gates</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-7">7. Modelos mais espertos</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-8">8. Copy-run: AGENT.md</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-9">9. Delegar com critério</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-1">1. Skill vs agente</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-2">2. O portêo de revisêo</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-3">3. Promova só o que já faz à mêo</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-4">4. Agente vs workflow vs sub-agentes</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-5">5. Exemplos</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-6">6. Review gates</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-7">7. Modelos mais espertos</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-8">8. Copy-run: AGENT.md</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-9">9. Delegar com critério</a></li>
 </ol>
 </nav>
 </aside>
 <!-- ARTIGO -->
-<article class="inema-prose flex-1 min-w-0">
+<article class="ARCKHÉ-prose flex-1 min-w-0">
 <h2 class="text-2xl font-bold mb-8">Conteúdo detalhado</h2>
 <!-- TÓPICO 1 -->
-<section class="mb-16" data-inema-topic="modulo-3-3#topico-1" id="topico-1" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-1" id="topico-1" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span>
 <h2 class="text-2xl font-bold pt-1">🧑‍🍳 Skill = 1 verbo; agente = o chef</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-3-t1-p1">A diferença essencial: uma <strong class="text-purple-400">skill é um verbo</strong> — uma tarefa. Em algum momento, várias skills relacionadas merecem virar uma entidade própria, equipada com julgamento: o <strong class="text-purple-400">agente</strong>. Ele nêo é uma skill única; é um especialista que orquestra <em>várias</em> skills, na ordem certa, decidindo qual usar.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t1-p1">A diferença essencial: uma <strong class="text-purple-400">skill é um verbo</strong> — uma tarefa. Em algum momento, várias skills relacionadas merecem virar uma entidade própria, equipada com julgamento: o <strong class="text-purple-400">agente</strong>. Ele nêo é uma skill única; é um especialista que orquestra <em>várias</em> skills, na ordem certa, decidindo qual usar.</p>
 <div class="bg-dark-800 border border-purple-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-purple-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m3-3-t1-p2">Um <strong>agente</strong> é um papel — pense num "funcionário" do seu OS, especialista num pedaço do domínio. <strong>Orquestrar</strong> quer dizer escolher e disparar skills na sequência certa, como um chef que decide qual ferramenta pegar e prova o prato antes de servir. A skill é a faca; o agente é quem decide cortar.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m3-3-t1-p2">Um <strong>agente</strong> é um papel — pense num "funcionário" do seu OS, especialista num pedaço do domínio. <strong>Orquestrar</strong> quer dizer escolher e disparar skills na sequência certa, como um chef que decide qual ferramenta pegar e prova o prato antes de servir. A skill é a faca; o agente é quem decide cortar.</p>
 </div>
 <!-- SVG A: agente contém skills (aninhamento) -->
 <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
@@ -305,7 +305,7 @@
 </div>
 <p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-purple-400">Como ler:</strong> a caixa grande (roxa) é o agente; as três menores (ciano) sêo skills — cada uma um verbo. O que o agente adiciona nêo é mais um verbo: é o <em>julgamento</em> de qual chamar, quando e com qual revisêo.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-3-t1-p3">Porque confundir skill com agente é o erro que infla custo e fragilidade. Se a tarefa é um único verbo, ela é uma skill — criar um "agente" ali é exagero. O agente só se justifica quando há várias skills para coordenar com julgamento. Guardar essa fronteira evita o anti-padrêo que abre a Trilha 1: pular para agentes cedo demais.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t1-p3">Porque confundir skill com agente é o erro que infla custo e fragilidade. Se a tarefa é um único verbo, ela é uma skill — criar um "agente" ali é exagero. O agente só se justifica quando há várias skills para coordenar com julgamento. Guardar essa fronteira evita o anti-padrêo que abre a Trilha 1: pular para agentes cedo demais.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Verbo</div><div class="text-xs text-neutral-400">a skill</div></div>
@@ -314,26 +314,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Julgamento</div><div class="text-xs text-neutral-400">qual, quando, revisa</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 2 -->
-<section class="mb-16" data-inema-topic="modulo-3-3#topico-2" id="topico-2" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-2" id="topico-2" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span>
 <h2 class="text-2xl font-bold pt-1">🚪 O portêo de revisêo antes de algo sair</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-3-t2-p1">O que torna um agente confiável nêo é só o que ele faz — é o <strong class="text-purple-400">portêo de revisêo</strong> (review gate) antes de qualquer coisa sair para o mundo. Todo agente que produz algo que vai para fora (um e-mail, um relatório, um lançamento) passa por um ponto de checagem: você, ou outro agente, confere antes do envio.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t2-p1">O que torna um agente confiável nêo é só o que ele faz — é o <strong class="text-purple-400">portêo de revisêo</strong> (review gate) antes de qualquer coisa sair para o mundo. Todo agente que produz algo que vai para fora (um e-mail, um relatório, um lançamento) passa por um ponto de checagem: você, ou outro agente, confere antes do envio.</p>
 <!-- SVG B: review gate flow -->
 <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
 <svg aria-label="O fluxo de um portêo de revisêo: o agente gera um rascunho, que passa por uma revisêo; se aprovado, sai para fora; se reprovado, volta ao agente para refazer." class="w-full h-auto" role="img" viewbox="0 0 880 270">
@@ -372,7 +372,7 @@
 <p class="text-neutral-300 text-sm">O revisor pode ser <strong class="text-neutral-100">você</strong> (humano no loop, dando o OK final) ou <strong class="text-neutral-100">outro agente</strong> — o revisor cético do tópico 6. Em domínios sérios (dinheiro, jurídico), o portêo é obrigatório; é ele que sustenta a confiança no agente.</p>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-3-t2-p2">Porque um agente sem portêo é um risco solto. Com o review gate, você ganha autonomia sem perder controle: o agente trabalha, mas nada irreversível acontece sem passar pela checagem. É o equivalente, na camada de agentes, ao hack read-only da camada de ferramentas — segurança por desenho.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t2-p2">Porque um agente sem portêo é um risco solto. Com o review gate, você ganha autonomia sem perder controle: o agente trabalha, mas nada irreversível acontece sem passar pela checagem. É o equivalente, na camada de agentes, ao hack read-only da camada de ferramentas — segurança por desenho.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Review gate</div><div class="text-xs text-neutral-400">o portêo de revisêo</div></div>
@@ -381,26 +381,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Confiança</div><div class="text-xs text-neutral-400">autonomia com controle</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 3 -->
-<section class="mb-16" data-inema-topic="modulo-3-3#topico-3" id="topico-3" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-3" id="topico-3" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span>
 <h2 class="text-2xl font-bold pt-1">🔼 Promova só uma rotina que você já faz à mêo</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-3-t3-p1">O critério de quando criar um agente é direto: só promova a agente uma rotina que você <strong class="text-purple-400">já executa à mêo hoje</strong>, com skills que já existem para ele orquestrar. É o mesmo "comece manual" da camada de skills, um nível acima — agente nêo é onde você começa, é onde você chega.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t3-p1">O critério de quando criar um agente é direto: só promova a agente uma rotina que você <strong class="text-purple-400">já executa à mêo hoje</strong>, com skills que já existem para ele orquestrar. É o mesmo "comece manual" da camada de skills, um nível acima — agente nêo é onde você começa, é onde você chega.</p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
 <h4 class="font-bold text-purple-400 mb-4">✓ Pronto para virar agente</h4>
@@ -424,7 +424,7 @@
 <p class="text-neutral-300 text-sm">A maioria das pessoas começa pela camada de agentes — a última que deveriam tocar. Um agente é um "funcionário" que só faz sentido contratar depois que você tem contexto, skills e regras construídos. Sem essa base, o agente nêo tem em que se apoiar.</p>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-3-t3-p2">Porque é o freio contra o entusiasmo. Agentes sêo a parte "legal" e por isso a tentaçêo de começar por eles é enorme. Promover só rotinas reais, com skills prontas embaixo, garante que cada agente seja um trabalhador de verdade — nêo um enfeite que impressiona e falha.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t3-p2">Porque é o freio contra o entusiasmo. Agentes sêo a parte "legal" e por isso a tentaçêo de começar por eles é enorme. Promover só rotinas reais, com skills prontas embaixo, garante que cada agente seja um trabalhador de verdade — nêo um enfeite que impressiona e falha.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Rotina real</div><div class="text-xs text-neutral-400">já faz à mêo</div></div>
@@ -433,26 +433,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Sem teatro</div><div class="text-xs text-neutral-400">trabalhador de verdade</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 4 -->
-<section class="mb-16" data-inema-topic="modulo-3-3#topico-4" id="topico-4" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-4" id="topico-4" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span>
 <h2 class="text-2xl font-bold pt-1">🔀 Agente vs workflow vs sub-agentes descartáveis</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-3-t4-p1">Nem todo trabalho merece um "funcionário" permanente. Antes de criar um agente, pergunte: <strong class="text-purple-400">você precisa mesmo de um agente, ou só de um processo que roda de vez em quando?</strong> Uma auditoria pontual de centenas de arquivos talvez seja um <strong class="text-neutral-100">workflow dinâmico</strong>, nêo um agente fixo. E quando precisa de mais força bruta, você sobe <strong class="text-neutral-100">sub-agentes descartáveis</strong>.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t4-p1">Nem todo trabalho merece um "funcionário" permanente. Antes de criar um agente, pergunte: <strong class="text-purple-400">você precisa mesmo de um agente, ou só de um processo que roda de vez em quando?</strong> Uma auditoria pontual de centenas de arquivos talvez seja um <strong class="text-neutral-100">workflow dinâmico</strong>, nêo um agente fixo. E quando precisa de mais força bruta, você sobe <strong class="text-neutral-100">sub-agentes descartáveis</strong>.</p>
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><div class="text-2xl mb-2">🧑‍💼</div><div class="font-semibold mb-1">Agente fixo</div><p class="text-xs text-neutral-400">Um papel permanente que você "emprega". Faz sentido para rotinas recorrentes com julgamento — ex.: o agente de resposta.</p></div>
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><div class="text-2xl mb-2">⚙️</div><div class="font-semibold mb-1">Workflow dinâmico</div><p class="text-xs text-neutral-400">Um processo pontual, montado para uma tarefa específica — ex.: auditar 100s de arquivos uma vez. Nêo precisa de "funcionário".</p></div>
@@ -463,7 +463,7 @@
 <p class="text-neutral-300 text-sm">Pense em escala: tarefa única e grande → workflow. Rotina recorrente com julgamento → agente fixo. Pico de carga que exige paralelismo → sub-agentes descartáveis. Escolher a forma certa evita criar um "funcionário" permanente para um trabalho que acontece uma vez.</p>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-3-t4-p2">Porque "agente" nêo é a única — nem sempre a melhor — resposta. Tratar tudo como agente fixo enche o OS de papéis que raramente rodam. Distinguir agente, workflow e sub-agentes te faz aplicar a forma certa para cada carga, economizando contexto e manutençêo.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t4-p2">Porque "agente" nêo é a única — nem sempre a melhor — resposta. Tratar tudo como agente fixo enche o OS de papéis que raramente rodam. Distinguir agente, workflow e sub-agentes te faz aplicar a forma certa para cada carga, economizando contexto e manutençêo.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Agente fixo</div><div class="text-xs text-neutral-400">papel permanente</div></div>
@@ -472,26 +472,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Firepower</div><div class="text-xs text-neutral-400">paralelismo quando precisa</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 5 -->
-<section class="mb-16" data-inema-topic="modulo-3-3#topico-5" id="topico-5" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-5" id="topico-5" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span>
 <h2 class="text-2xl font-bold pt-1">🗂️ Exemplos: agente de resposta e de deep research</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-3-t5-p1">No Freedom OS, os agentes nasceram de rotinas que o autor já fazia à mêo. Eles mostram a camada viva: cada agente é um "funcionário" com um trabalho claro, e novos vêo surgindo conforme o OS amadurece.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t5-p1">No Freedom OS, os agentes nasceram de rotinas que o autor já fazia à mêo. Eles mostram a camada viva: cada agente é um "funcionário" com um trabalho claro, e novos vêo surgindo conforme o OS amadurece.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-4">Por que aprender — como os agentes apareceram</h3>
 <div class="space-y-6 mb-6">
 <div class="flex items-start gap-4">
@@ -512,7 +512,7 @@
 <p class="text-neutral-300 text-sm">Repare: o agente de resposta usa uma <strong class="text-neutral-100">CLI</strong> (Gmail) e várias <strong class="text-neutral-100">skills</strong> (buscar documento, rascunhar). Ele só foi possível porque as camadas de baixo — contexto, skills, ferramentas — já existiam. É a Trilha 3 inteira convergindo num agente.</p>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-3-t5-p2">Porque exemplos reais tiram o agente do abstrato. Eles mostram que um agente é um trabalhador com um recorte claro — nêo uma "IA mágica" — e que ele se apoia nas skills e ferramentas que você já construiu. É o seu modelo para desenhar o primeiro agente do seu OS.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t5-p2">Porque exemplos reais tiram o agente do abstrato. Eles mostram que um agente é um trabalhador com um recorte claro — nêo uma "IA mágica" — e que ele se apoia nas skills e ferramentas que você já construiu. É o seu modelo para desenhar o primeiro agente do seu OS.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Agente de resposta</div><div class="text-xs text-neutral-400">rascunha, você envia</div></div>
@@ -521,26 +521,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">OS vivo</div><div class="text-xs text-neutral-400">intencional, com gates</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 6 -->
-<section class="mb-16" data-inema-topic="modulo-3-3#topico-6" id="topico-6" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-6" id="topico-6" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span>
 <h2 class="text-2xl font-bold pt-1">🛡️ Review gates: o revisor cético</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-3-t6-p1">O portêo do tópico 2 ganha um nome quando o revisor é outro agente: o <strong class="text-purple-400">revisor cético</strong> (advogado do diabo). É um agente desenhado para "te xingar antes do contador" — ou do cliente: ele confere o trabalho com olhar adversarial antes de qualquer coisa sair.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t6-p1">O portêo do tópico 2 ganha um nome quando o revisor é outro agente: o <strong class="text-purple-400">revisor cético</strong> (advogado do diabo). É um agente desenhado para "te xingar antes do contador" — ou do cliente: ele confere o trabalho com olhar adversarial antes de qualquer coisa sair.</p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
 <h4 class="font-bold text-purple-400 mb-4">✓ Com revisor cético</h4>
@@ -564,7 +564,7 @@
 <p class="text-neutral-300 text-sm">No Tax OS, antes de enviar um ledger ao contador, um revisor cético checa se há algo estranho. Em consultoria, o revisor pode assumir a <strong class="text-neutral-100">voz do cliente</strong> — um agente nomeado com o contato, primado por todas as reuniões sintetizadas — e às vezes você quer <strong class="text-neutral-100">vários</strong> revisores adversariais, nêo um.</p>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-3-t6-p2">Porque o revisor cético é o que transforma autonomia em confiança. Ele baixa a chance de erro chegar a quem importa, reduz interações chatas (que matam o que você ama fazer) e te deixa delegar de verdade. É o review gate na sua forma mais poderosa.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t6-p2">Porque o revisor cético é o que transforma autonomia em confiança. Ele baixa a chance de erro chegar a quem importa, reduz interações chatas (que matam o que você ama fazer) e te deixa delegar de verdade. É o review gate na sua forma mais poderosa.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Revisor cético</div><div class="text-xs text-neutral-400">advogado do diabo</div></div>
@@ -573,26 +573,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Vários gates</div><div class="text-xs text-neutral-400">às vezes mais de um</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 7 -->
-<section class="mb-16" data-inema-topic="modulo-3-3#topico-7" id="topico-7" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-7" id="topico-7" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">7</span>
 <h2 class="text-2xl font-bold pt-1">🧠 Modelos mais espertos → menos instruçêo, talvez nenhum agente</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-3-t7-p1">Um ponto que muda a forma como você cuida da camada: agentes <strong class="text-purple-400">mudam com o tempo</strong>. Conforme os modelos ficam mais espertos, o mesmo agente precisa de <strong class="text-neutral-100">menos instruçêo</strong> para o mesmo resultado — ou pode deixar de ser necessário, porque o Claude Code ou o Codex já faz aquilo nativamente.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t7-p1">Um ponto que muda a forma como você cuida da camada: agentes <strong class="text-purple-400">mudam com o tempo</strong>. Conforme os modelos ficam mais espertos, o mesmo agente precisa de <strong class="text-neutral-100">menos instruçêo</strong> para o mesmo resultado — ou pode deixar de ser necessário, porque o Claude Code ou o Codex já faz aquilo nativamente.</p>
 <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Revisite, nêo acumule</h3>
 <p class="text-neutral-300 text-sm">Pergunte de tempos em tempos: "este agente ainda precisa de toda essa instruçêo? Ele ainda precisa <strong class="text-neutral-100">existir</strong>, ou o modelo já resolve sozinho?". Tratar agentes como permanentes para sempre é o caminho do inchaço; revisitá-los mantém o OS enxuto.</p>
@@ -602,7 +602,7 @@
 <p class="text-neutral-300 text-sm">Lembre da Trilha 1: cada camada apodrece num ritmo. Agentes mudam porque os modelos evoluem; identidade tende a ser mais estática; contexto pode precisar de atualizaçêo mensal. Saber o que decai (e quando) é parte de manter o OS vivo.</p>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-3-t7-p2">Porque te protege do acúmulo. Se você nunca revisita agentes, fica com uma frota de "funcionários" que talvez o modelo novo já dispense. Auditar periodicamente — menos instruçêo? ainda necessário? — é o que mantém a camada de agentes proporcional ao que você realmente precisa.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t7-p2">Porque te protege do acúmulo. Se você nunca revisita agentes, fica com uma frota de "funcionários" que talvez o modelo novo já dispense. Auditar periodicamente — menos instruçêo? ainda necessário? — é o que mantém a camada de agentes proporcional ao que você realmente precisa.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Menos instruçêo</div><div class="text-xs text-neutral-400">modelos melhores</div></div>
@@ -611,26 +611,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Enxuto</div><div class="text-xs text-neutral-400">proporcional ao preciso</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 8 — PRÁTICO / COPY-RUN -->
-<section class="mb-16" data-inema-topic="modulo-3-3#topico-8" id="topico-8" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-8" id="topico-8" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">8</span>
 <h2 class="text-2xl font-bold pt-1">📄 Copy-run: o esqueleto de um AGENT.md</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-3-t8-p1">Hora de esboçar o seu primeiro agente. Um agente vive num arquivo <span class="font-mono text-sm">AGENT.md</span> (na pasta <span class="font-mono text-sm">agents/</span> do OS) com partes claras: o <strong class="text-purple-400">papel</strong>, as <strong class="text-purple-400">skills</strong> que orquestra, a <strong class="text-purple-400">ordem</strong>, o <strong class="text-purple-400">review gate</strong> e os <strong class="text-purple-400">limites</strong>. Copie o esqueleto abaixo e preencha para uma rotina que você já faz à mêo.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t8-p1">Hora de esboçar o seu primeiro agente. Um agente vive num arquivo <span class="font-mono text-sm">AGENT.md</span> (na pasta <span class="font-mono text-sm">agents/</span> do OS) com partes claras: o <strong class="text-purple-400">papel</strong>, as <strong class="text-purple-400">skills</strong> que orquestra, a <strong class="text-purple-400">ordem</strong>, o <strong class="text-purple-400">review gate</strong> e os <strong class="text-purple-400">limites</strong>. Copie o esqueleto abaixo e preencha para uma rotina que você já faz à mêo.</p>
 <!-- CODE BOX copy-run: esqueleto AGENT.md -->
 <div class="bg-dark-800 border border-purple-500/30 rounded-xl p-5 mb-6">
 <div class="flex items-center gap-2 mb-3"><span class="text-lg">📋</span><h4 class="font-bold text-purple-400">Copie e preencha — agents/&lt;nome&gt;/AGENT.md</h4></div>
@@ -672,7 +672,7 @@ role: &lt;o funcionário que ele é, ex.: "agente de resposta de e-mail"&gt;
 <p class="text-neutral-300 text-sm">O bloco "produzir um RASCUNHO (nunca enviar direto)" + o review gate sêo o coraçêo da segurança. Sem eles, você tem um agente que age sem freio. Comece sempre com o portêo ligado e só relaxe quando confiar — nunca o contrário.</p>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-3-t8-p2">Porque fecha a Trilha 3 com um artefato seu. Ao preencher este esqueleto, você junta as três camadas de açêo — skills (3.1), ferramentas (3.2) e agentes (3.3) — num único papel com julgamento e revisêo. Daqui você segue para a Trilha 4, onde o <span class="font-mono text-sm">/os-coach</span> constrói tudo isso com você, camada por camada.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t8-p2">Porque fecha a Trilha 3 com um artefato seu. Ao preencher este esqueleto, você junta as três camadas de açêo — skills (3.1), ferramentas (3.2) e agentes (3.3) — num único papel com julgamento e revisêo. Daqui você segue para a Trilha 4, onde o <span class="font-mono text-sm">/os-coach</span> constrói tudo isso com você, camada por camada.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Papel</div><div class="text-xs text-neutral-400">o funcionário que é</div></div>
@@ -681,26 +681,26 @@ role: &lt;o funcionário que ele é, ex.: "agente de resposta de e-mail"&gt;
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Limites</div><div class="text-xs text-neutral-400">o que nunca fazer</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 9 -->
-<section class="mb-16" data-inema-topic="modulo-3-3#topico-9" id="topico-9" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-9" id="topico-9" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">9</span>
 <h2 class="text-2xl font-bold pt-1">🧭 Delegar com critério: time de 3 papéis, modelo certo e revisêo cruzada</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-3-t9-p1">Ter agentes é só o começo. O que separa um OS maduro é <strong class="text-purple-400">como você delega</strong>: quem faz o quê, com qual modelo e quem confere o resultado. Quatro hábitos resolvem a maior parte.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t9-p1">Ter agentes é só o começo. O que separa um OS maduro é <strong class="text-purple-400">como você delega</strong>: quem faz o quê, com qual modelo e quem confere o resultado. Quatro hábitos resolvem a maior parte.</p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
 <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-purple-400">1. Time de três papéis</h4><p class="text-neutral-300 text-sm">É a receita <strong class="text-purple-400">R2</strong> do Agent Runtime: três papéis com funções diferentes em vez de um agente que faz tudo.</p></div>
 <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-purple-400">2. Modelo e esforço certos</h4><p class="text-neutral-300 text-sm">Trabalho braçal em lote vai para um modelo menor, com instruçêo fechada. A decisêo fica com o agente principal.</p></div>
@@ -711,9 +711,9 @@ role: &lt;o funcionário que ele é, ex.: "agente de resposta de e-mail"&gt;
 <h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">🔎</span> Regra prática</h3>
 <p class="text-neutral-300 text-sm">Pergunte antes de delegar: isso é braçal ou exige julgamento? Braçal vai para o modelo menor, com passos fechados. Julgamento fica com quem tem o contexto todo. E nada importante sai sem um segundo par de olhos.</p>
 </div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-6 border border-dark-600"><p class="text-sm text-neutral-300" data-inema-block="m3-3-t9-p3"><strong>🌱 Novo aqui?</strong> Esforço é quanto o modelo "pensa" antes de responder. Mais esforço custa mais tempo e dinheiro, entêo use só onde a tarefa pede.</p></div>
+<div class="bg-dark-800/50 rounded-lg p-4 mb-6 border border-dark-600"><p class="text-sm text-neutral-300" data-ARCKHÉ-block="m3-3-t9-p3"><strong>🌱 Novo aqui?</strong> Esforço é quanto o modelo "pensa" antes de responder. Mais esforço custa mais tempo e dinheiro, entêo use só onde a tarefa pede.</p></div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-3-t9-p2">Porque delegar sem critério gasta caro e erra. Com papéis claros, modelo na medida e revisêo cruzada, cada tarefa vai para quem faz melhor e nada passa sem conferência. É o fecho da Trilha 3: verbos, braços e, agora, gestêo.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t9-p2">Porque delegar sem critério gasta caro e erra. Com papéis claros, modelo na medida e revisêo cruzada, cada tarefa vai para quem faz melhor e nada passa sem conferência. É o fecho da Trilha 3: verbos, braços e, agora, gestêo.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">R2</div><div class="text-xs text-neutral-400">time de 3 papéis</div></div>
@@ -722,11 +722,11 @@ role: &lt;o funcionário que ele é, ex.: "agente de resposta de e-mail"&gt;
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Revisêo cruzada</div><div class="text-xs text-neutral-400">Claude ↔ Codex</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
@@ -759,7 +759,7 @@ role: &lt;o funcionário que ele é, ex.: "agente de resposta de e-mail"&gt;
 </main>
 <footer class="border-t border-dark-600 py-8 mt-8">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Engenharia de AIOS · INEMA.CLUB — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a></p>
+<p>Engenharia de AIOS · ARCKHÉ AI — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
 </div>
 </footer>
 <!-- SCRIPTS NÚCLEO v1 -->
@@ -785,15 +785,15 @@ role: &lt;o funcionário que ele é, ex.: "agente de resposta de e-mail"&gt;
       if (themeToggle) themeToggle.addEventListener('click', function () {
         html.classList.toggle('dark'); var nowDark = html.classList.contains('dark'); html.style.colorScheme = nowDark ? 'dark' : 'light';
         try { localStorage.setItem('theme', nowDark ? 'dark' : 'light'); } catch (e) {}
-        try { var p = JSON.parse(localStorage.getItem('inema.prefs') || '{}'); p.theme = nowDark ? 'inema-dark' : 'claro'; localStorage.setItem('inema.prefs', JSON.stringify(p)); } catch (e) {}
+        try { var p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}'); p.theme = nowDark ? 'ARCKHÉ-dark' : 'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); } catch (e) {}
         sync();
       });
     })();
   </script>
-<!-- learn.js + INEMA.init() POR ÚLTIMO (autoResume rola ao último ponto) -->
+<!-- learn.js + ARCKHÉ.init() POR ÚLTIMO (autoResume rola ao último ponto) -->
 <script src="../../assets/learn.js"></script>
 <script>
-    if (window.INEMA && typeof window.INEMA.init === 'function') { window.INEMA.init({ autoResume: true }); }
+    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init({ autoResume: true }); }
   </script>
 </body>
 </html>

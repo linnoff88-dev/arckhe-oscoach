@@ -4,29 +4,29 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="oscoach" name="inema-course"/>
+<meta content="oscoach" name="ARCKHÉ-course"/>
 <title>Módulo 3.1 · Habilidades — los verbos conquistados | AIOS</title>
 <!-- ANTI-FOUC (Erro #18) -->
 <script>
   (function () {
     try {
       var html = document.documentElement;
-      var DEF = { theme: 'inema-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
+      var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('ARCKHÉ.prefs');
         if (raw) { var parsed = JSON.parse(raw); if (parsed && typeof parsed === 'object') { for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k]; } }
-        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'inema-dark'; }
+        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'ARCKHÉ-dark'; }
       } catch (e) { p = clone(DEF); }
-      var THEMES = { 'inema-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
-      var t = THEMES[p.theme] || THEMES['inema-dark'];
+      var THEMES = { 'ARCKHÉ-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['ARCKHÉ-dark'];
       if (t.dark === true) html.classList.add('dark'); else if (t.dark === false) html.classList.remove('dark');
       if (t.attr) html.setAttribute('data-theme', t.attr); else html.removeAttribute('data-theme');
       html.style.colorScheme = (t.cs ? t.cs : (html.classList.contains('dark') ? 'dark' : 'light'));
       html.setAttribute('data-font', p.font || 'inter'); html.setAttribute('data-accent', p.accent || 'emerald');
       var s = html.style, scale = (+p.fontScale || 100);
-      s.setProperty('--inema-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
+      s.setProperty('--ARCKHÉ-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
       s.setProperty('--measure', (+p.lineWidth || 68) + 'ch'); s.setProperty('--lh-body', (+p.leading || 1.7).toString());
       var fam = p.font === 'system' ? 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' : (p.font === 'leitura' ? '"Atkinson Hyperlegible", "Inter", system-ui, sans-serif' : '"Inter", system-ui, sans-serif');
       s.setProperty('--font-body', fam);
@@ -37,7 +37,7 @@
   })();
   </script>
 <!-- MANIFESTO (idêntico em toda página — Erro #28) -->
-<script data-inema-manifest="" type="application/json">
+<script data-ARCKHÉ-manifest="" type="application/json">
 {
   "course": "oscoach",
   "tracks": [
@@ -283,8 +283,8 @@
     }
   </style>
 <link href="../../../assets/learn.css" rel="stylesheet"/>
-<link href="https://inematds.github.io/oscoach/curso/trilha3/modulo-3-1.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/oscoach/en/curso/trilha3/modulo-3-1.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/oscoach/es/curso/trilha3/modulo-3-1.html" hreflang="es" rel="alternate"/><link href="https://inematds.github.io/oscoach/curso/trilha3/modulo-3-1.html" hreflang="x-default" rel="alternate"/><link href="https://inematds.github.io/oscoach/es/curso/trilha3/modulo-3-1.html" rel="canonical"/></head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha3/modulo-3-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-3-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
+<link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha3/modulo-3-1.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/en/curso/trilha3/modulo-3-1.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha3/modulo-3-1.html" hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha3/modulo-3-1.html" hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha3/modulo-3-1.html" rel="canonical"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha3/modulo-3-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-3-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
 <a class="skip" href="#conteudo">Saltar al contenido</a>
 <!-- NAV (curso/trilhaN/ — T3 ATIVA) -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -295,7 +295,7 @@
 <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">AIOS</span>
 </a>
 <span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a>
 </div>
 <div class="flex items-center gap-1 sm:gap-1.5">
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors whitespace-nowrap" href="../trilha1/index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentos</span></a>
@@ -304,39 +304,39 @@
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors whitespace-nowrap" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Paso a paso</span></a>
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors whitespace-nowrap" href="../trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Avanzado</span></a>
 <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
-<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-inema-journey-open="" type="button">
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
 <span aria-hidden="true">◷</span><span class="hidden md:inline">Mi recorrido</span>
-<span class="inema-journey-badge" data-count="0" data-inema-journey-badge=""></span>
+<span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
 </button>
 <div class="relative">
-<button aria-expanded="false" class="inema-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-inema-appearance-toggle="#inema-appearance-panel" type="button">
+<button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-ARCKHÉ-appearance-toggle="#ARCKHÉ-appearance-panel" type="button">
 <span aria-hidden="true">◑</span><span class="hidden md:inline">Apariencia</span>
 </button>
-<div class="inema-appearance-pop right-0" data-inema-appearance="" id="inema-appearance-panel">
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tema</span>
-<div class="inema-segment"><button data-inema-set-theme="inema-dark" type="button">Oscuro</button><button data-inema-set-theme="claro" type="button">Claro</button><button data-inema-set-theme="sepia" type="button">Sepia</button></div>
-<div class="inema-segment"><button data-inema-set-theme="foco" type="button">Enfoque</button><button data-inema-set-theme="contraste" type="button">Alto contraste</button></div>
+<div class="ARCKHÉ-appearance-pop right-0" data-ARCKHÉ-appearance="" id="ARCKHÉ-appearance-panel">
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Oscuro</button><button data-ARCKHÉ-set-theme="claro" type="button">Claro</button><button data-ARCKHÉ-set-theme="sepia" type="button">Sepia</button></div>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="foco" type="button">Enfoque</button><button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Fuente</span>
-<div class="inema-segment"><button data-inema-set-font="inter" type="button">Inter</button><button data-inema-set-font="system" type="button">Sistema</button><button data-inema-set-font="leitura" type="button">Lectura</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fuente</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-font="inter" type="button">Inter</button><button data-ARCKHÉ-set-font="system" type="button">Sistema</button><button data-ARCKHÉ-set-font="leitura" type="button">Lectura</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tamaño</span>
-<div class="inema-segment"><button data-inema-set-fontscale="100" type="button">A</button><button data-inema-set-fontscale="112" type="button">A+</button><button data-inema-set-fontscale="125" type="button">A++</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamaño</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-fontscale="100" type="button">A</button><button data-ARCKHÉ-set-fontscale="112" type="button">A+</button><button data-ARCKHÉ-set-fontscale="125" type="button">A++</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Ancho</span>
-<div class="inema-segment"><button data-inema-set-linewidth="60" type="button">Estrecho</button><button data-inema-set-linewidth="68" type="button">Medio</button><button data-inema-set-linewidth="75" type="button">Amplio</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Ancho</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-linewidth="60" type="button">Estrecho</button><button data-ARCKHÉ-set-linewidth="68" type="button">Medio</button><button data-ARCKHÉ-set-linewidth="75" type="button">Amplio</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Entre líneas</span>
-<div class="inema-segment"><button data-inema-set-leading="1.45" type="button">Compacto</button><button data-inema-set-leading="1.7" type="button">Cómodo</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entre líneas</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button><button data-ARCKHÉ-set-leading="1.7" type="button">Cómodo</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Acento</span>
-<div class="inema-accent-grid">
-<button aria-label="Acento esmeralda" data-inema-set-accent="emerald" type="button"></button>
-<button aria-label="Acento azul" data-inema-set-accent="blue" type="button"></button>
-<button aria-label="Acento morado" data-inema-set-accent="purple" type="button"></button>
-<button aria-label="Acento ámbar" data-inema-set-accent="amber" type="button"></button>
-<button aria-label="Acento teal" data-inema-set-accent="teal" type="button"></button>
-<button aria-label="Acento rosa" data-inema-set-accent="rose" type="button"></button>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span>
+<div class="ARCKHÉ-accent-grid">
+<button aria-label="Acento esmeralda" data-ARCKHÉ-set-accent="emerald" type="button"></button>
+<button aria-label="Acento azul" data-ARCKHÉ-set-accent="blue" type="button"></button>
+<button aria-label="Acento morado" data-ARCKHÉ-set-accent="purple" type="button"></button>
+<button aria-label="Acento ámbar" data-ARCKHÉ-set-accent="amber" type="button"></button>
+<button aria-label="Acento teal" data-ARCKHÉ-set-accent="teal" type="button"></button>
+<button aria-label="Acento rosa" data-ARCKHÉ-set-accent="rose" type="button"></button>
 </div>
 </div>
 </div>
@@ -349,7 +349,7 @@
 </div>
 </div>
 </nav>
-<main data-inema-module="3-1" data-inema-track="3" id="conteudo">
+<main data-ARCKHÉ-module="3-1" data-ARCKHÉ-track="3" id="conteudo">
 <!-- BREADCRUMB -->
 <nav aria-label="Ruta de navegación" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
 <div class="flex items-center space-x-2 text-sm text-neutral-400">
@@ -372,8 +372,8 @@
 </div>
 <!-- progresso do módulo -->
 <div class="flex items-center gap-3 mt-8">
-<div aria-label="Progreso del módulo 3.1" class="inema-ring" data-inema-meter="modulo:3-1"><span class="inema-ring__value" data-inema-meter-pct="">0%</span></div>
-<div class="inema-meter-label" data-inema-meter="modulo:3-1"><strong data-inema-meter-frac="">0 de 0</strong> temas leídos · <span data-inema-section-counter="">Sección 1 de 9</span></div>
+<div aria-label="Progreso del módulo 3.1" class="ARCKHÉ-ring" data-ARCKHÉ-meter="modulo:3-1"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
+<div class="ARCKHÉ-meter-label" data-ARCKHÉ-meter="modulo:3-1"><strong data-ARCKHÉ-meter-frac="">0 de 0</strong> temas leídos · <span data-ARCKHÉ-section-counter="">Sección 1 de 9</span></div>
 </div>
 </div>
 </header>
@@ -381,38 +381,38 @@
 <div class="lg:flex lg:gap-10">
 <!-- TOC sticky + scrollspy -->
 <aside class="hidden lg:block lg:w-56 flex-shrink-0">
-<nav aria-label="Índice de la página" class="sticky top-20 self-start" data-inema-toc="">
+<nav aria-label="Índice de la página" class="sticky top-20 self-start" data-ARCKHÉ-toc="">
 <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">En este módulo</p>
 <ol class="space-y-1 text-sm">
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-1">1. Empieza manualmente</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-2">2. Meta-prompting inverso</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-3">3. La señal del infinito</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-4">4. Post mortem con rúbrica</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-5">5. Skill vs. job programado</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-6">6. El error común</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-7">7. Copiar y ejecutar: comando slash</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-8">8. Anatomía de un SKILL.md</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-9">9. Skills en 2026</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-1">1. Empieza manualmente</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-2">2. Meta-prompting inverso</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-3">3. La señal del infinito</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-4">4. Post mortem con rúbrica</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-5">5. Skill vs. job programado</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-6">6. El error común</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-7">7. Copiar y ejecutar: comando slash</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-8">8. Anatomía de un SKILL.md</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-9">9. Skills en 2026</a></li>
 </ol>
 </nav>
 </aside>
 <!-- ARTIGO -->
-<article class="inema-prose flex-1 min-w-0">
+<article class="ARCKHÉ-prose flex-1 min-w-0">
 <h2 class="text-2xl font-bold mb-8">Contenido detallado</h2>
 <!-- TÓPICO 1 -->
-<section class="mb-16" data-inema-topic="modulo-3-1#topico-1" id="topico-1" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-1" id="topico-1" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span>
 <h2 class="text-2xl font-bold pt-1">🖐️ Empieza manualmente: hazlo a mano y después captura el proceso</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-1-t1-p1">La capa de Habilidades empieza de la manera menos obvia: <strong class="text-purple-400">a mano</strong>. Ejecutas la tarea de verdad por primera vez — a veces escribiendo durante una hora todo tu razonamiento sobre cómo abordar el problema — y solo <strong class="text-neutral-100">después</strong> captura eso en una skill. La meta es simple: al final de esa sesión, no tener que repetir nunca más ese nivel de instrucción.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-1-t1-p1">La capa de Habilidades empieza de la manera menos obvia: <strong class="text-purple-400">a mano</strong>. Ejecutas la tarea de verdad por primera vez — a veces escribiendo durante una hora todo tu razonamiento sobre cómo abordar el problema — y solo <strong class="text-neutral-100">después</strong> captura eso en una skill. La meta es simple: al final de esa sesión, no tener que repetir nunca más ese nivel de instrucción.</p>
 <div class="bg-dark-800 border border-purple-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-purple-400 font-semibold mb-1">🌱 ¿Nuevo aquí?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m3-1-t1-p2">Una <strong>skill</strong> (habilidad) es una tarea empaquetada para ejecutarse igual cada vez; piensa en un <strong>tarjeta de receta</strong>. En Claude Code suele convertirse en un <strong>slash command</strong> (un comando que empieza con una barra, por ejemplo: <span class="font-mono text-xs">/monthly-review</span>), guardado en un archivo <span class="font-mono text-xs">SKILL.md</span> dentro de la carpeta <span class="font-mono text-xs">skills/</span> de tu OS. A veces "cocinas a ojo" y solo entonces escribes la receta.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m3-1-t1-p2">Una <strong>skill</strong> (habilidad) es una tarea empaquetada para ejecutarse igual cada vez; piensa en un <strong>tarjeta de receta</strong>. En Claude Code suele convertirse en un <strong>slash command</strong> (un comando que empieza con una barra, por ejemplo: <span class="font-mono text-xs">/monthly-review</span>), guardado en un archivo <span class="font-mono text-xs">SKILL.md</span> dentro de la carpeta <span class="font-mono text-xs">skills/</span> de tu OS. A veces "cocinas a ojo" y solo entonces escribes la receta.</p>
 </div>
 <!-- SVG A: manual -> captura -> skill -->
 <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
@@ -457,7 +457,7 @@
 </div>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-1-t1-p3">Porque es lo que separa una skill viva de una skill muerta. Hacerlo primero a mano incorpora a tu contexto todos los detalles precisos —excepciones, orden de los pasos, qué verificar— que una skill inventada desde cero no tiene. Capturarlo después convierte ese trabajo en un activo que nunca vuelves a hacer.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-1-t1-p3">Porque es lo que separa una skill viva de una skill muerta. Hacerlo primero a mano incorpora a tu contexto todos los detalles precisos —excepciones, orden de los pasos, qué verificar— que una skill inventada desde cero no tiene. Capturarlo después convierte ese trabajo en un activo que nunca vuelves a hacer.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Primero el manual</div><div class="text-xs text-neutral-400">hazlo antes de empaquetar</div></div>
@@ -466,36 +466,36 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Nunca más</div><div class="text-xs text-neutral-400">no repitas la instrucción</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 2 -->
-<section class="mb-16" data-inema-topic="modulo-3-1#topico-2" id="topico-2" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-2" id="topico-2" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span>
 <h2 class="text-2xl font-bold pt-1">🔁 Reverse meta-prompting</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-1-t2-p1">Después de hacer la tarea a mano, viene la captura. El mecanismo se llama <strong class="text-purple-400">reverse meta-prompting</strong>: en lugar de escribir tú la skill, le pides a la IA que destile la conversación que acaban de tener en un comando reutilizable. Escribir la receta <strong class="text-neutral-100">después</strong> de cocinar, no antes.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-1-t2-p1">Después de hacer la tarea a mano, viene la captura. El mecanismo se llama <strong class="text-purple-400">reverse meta-prompting</strong>: en lugar de escribir tú la skill, le pides a la IA que destile la conversación que acaban de tener en un comando reutilizable. Escribir la receta <strong class="text-neutral-100">después</strong> de cocinar, no antes.</p>
 <div class="bg-dark-800 border border-purple-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-purple-400 font-semibold mb-1">🌱 ¿Nuevo aquí?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m3-1-t2-p2">El "meta-prompting" común consiste en darle instrucciones a la IA. <strong>Reverse</strong> el meta-prompting invierte: la IA observa lo que ustedes ya hicieron juntos y <strong>extrae</strong> las instrucciones —el criterio, el orden, los cuidados— y las materializa en un archivo. Te conviertes en editor de una receta que la IA redactó a partir de tu propia acción.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m3-1-t2-p2">El "meta-prompting" común consiste en darle instrucciones a la IA. <strong>Reverse</strong> el meta-prompting invierte: la IA observa lo que ustedes ya hicieron juntos y <strong>extrae</strong> las instrucciones —el criterio, el orden, los cuidados— y las materializa en un archivo. Te conviertes en editor de una receta que la IA redactó a partir de tu propia acción.</p>
 </div>
 <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> La idea clave</h3>
 <p class="text-neutral-300 text-sm">Pide siempre un <strong class="text-neutral-100">slash command que acepta un argumento</strong>. Este argumento es una frase en lenguaje natural que enriquece lo que hace el comando: así, la misma skill sirve para varios casos sin que tengas que reescribirla. Por debajo, debe tener un SOP (procedimiento operativo estándar): exactamente qué sucede y en qué secuencia.</p>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-1-t2-p3">Porque es el atajo que transforma un esfuerzo único en una capacidad permanente. Sin reverse meta-prompting, cada tarea empieza desde cero. Con él, la primera ejecución manual "paga" por todas las siguientes, y además aprendes a estructurar la solicitud (destilar el criterio → materializar → aceptar el argumento).</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-1-t2-p3">Porque es el atajo que transforma un esfuerzo único en una capacidad permanente. Sin reverse meta-prompting, cada tarea empieza desde cero. Con él, la primera ejecución manual "paga" por todas las siguientes, y además aprendes a estructurar la solicitud (destilar el criterio → materializar → aceptar el argumento).</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Destilar</div><div class="text-xs text-neutral-400">la IA extrae el criterio</div></div>
@@ -504,26 +504,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">SOP</div><div class="text-xs text-neutral-400">la secuencia exacta</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 3 -->
-<section class="mb-16" data-inema-topic="modulo-3-1#topico-3" id="topico-3" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-3" id="topico-3" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span>
 <h2 class="text-2xl font-bold pt-1">♾️ La señal del infinito: una skill nunca se termina</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-1-t3-p1">Cuando tienes una V1 de la skill, la <strong class="text-purple-400">lanza</strong> (ship). Pero la capa de habilidades es la que más confunde: mucha gente cree que una skill «empieza y termina». No. Tiene un <strong class="text-neutral-100">señal de infinito</strong> aquí. El autor mantiene una skill que perfecciona casi todos los días desde hace seis meses.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-1-t3-p1">Cuando tienes una V1 de la skill, la <strong class="text-purple-400">lanza</strong> (ship). Pero la capa de habilidades es la que más confunde: mucha gente cree que una skill «empieza y termina». No. Tiene un <strong class="text-neutral-100">señal de infinito</strong> aquí. El autor mantiene una skill que perfecciona casi todos los días desde hace seis meses.</p>
 <!-- SVG B: o loop infinito da skill -->
 <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
 <svg aria-label="El ciclo vivo de una skill: lanzas la V1, la usas en el día a día, haces una retrospectiva al final de la sesión y ajustas la skill; luego vuelves a usarla, en un ciclo que nunca termina." class="w-full h-auto" role="img" viewbox="0 0 820 260">
@@ -554,7 +554,7 @@
 <p class="text-neutral-300 text-sm">Hay un caso en que la skill «termina»: cuando se activa <strong class="text-neutral-100">100% autónoma</strong>, siempre con la misma entrada y salida. Entonces surge la pregunta correcta: ¿esto todavía debería ser una skill o ya es un script determinístico? (Es el tema 5.)</p>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-1-t3-p2">Porque calibra las expectativas. Quien espera «terminar» una skill la abandona ante la primera dificultad y esta se deteriora. Quien entiende el ∞ vuelve, la ajusta y consigue una skill cada vez mejor: exactamente la mentalidad de «cultivar, no instalar» aplicada a la capa de acción.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-1-t3-p2">Porque calibra las expectativas. Quien espera «terminar» una skill la abandona ante la primera dificultad y esta se deteriora. Quien entiende el ∞ vuelve, la ajusta y consigue una skill cada vez mejor: exactamente la mentalidad de «cultivar, no instalar» aplicada a la capa de acción.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Ship a V1</div><div class="text-xs text-neutral-400">jugada imperfecta</div></div>
@@ -563,26 +563,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Skill viva</div><div class="text-xs text-neutral-400">mejora con el uso</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 4 -->
-<section class="mb-16" data-inema-topic="modulo-3-1#topico-4" id="topico-4" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-4" id="topico-4" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span>
 <h2 class="text-2xl font-bold pt-1">🧪 Post mortem al final de la sesión (con rúbrica)</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-1-t4-p1">¿Cómo haces girar, en la práctica, el ∞ del tema anterior? Con un <strong class="text-purple-400">post-mortem</strong> al final de la sesión. Le preguntas a Claude Code: "con base en cómo fue esta sesión, ¿cómo — si corresponde — deberíamos ajustar la skill?". Y entregas una <strong class="text-neutral-100">rúbrica</strong>: el criterio para decidir cuándo cambiar algo y cuándo dejarlo como está.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-1-t4-p1">¿Cómo haces girar, en la práctica, el ∞ del tema anterior? Con un <strong class="text-purple-400">post-mortem</strong> al final de la sesión. Le preguntas a Claude Code: "con base en cómo fue esta sesión, ¿cómo — si corresponde — deberíamos ajustar la skill?". Y entregas una <strong class="text-neutral-100">rúbrica</strong>: el criterio para decidir cuándo cambiar algo y cuándo dejarlo como está.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-4">Por qué aprender — el post mortem en 4 pasos</h3>
 <div class="space-y-6 mb-6">
 <div class="flex items-start gap-4">
@@ -614,29 +614,29 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Persistir</div><div class="text-xs text-neutral-400">entra en la skill/regla</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 5 -->
-<section class="mb-16" data-inema-topic="modulo-3-1#topico-5" id="topico-5" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-5" id="topico-5" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span>
 <h2 class="text-2xl font-bold pt-1">⏰ Skill vs. tarea programada (cron)</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-1-t5-p1">No todo lo que se repite debe ser una habilidad. Si algo se ejecuta <strong class="text-purple-400">100% autónomo</strong> — misma entrada, misma salida, sin criterio — quizá debería ser un <strong class="text-neutral-100">script determinista</strong> (un Python o JavaScript que la propia IA escribe), posiblemente ejecutado por un cron.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-1-t5-p1">No todo lo que se repite debe ser una habilidad. Si algo se ejecuta <strong class="text-purple-400">100% autónomo</strong> — misma entrada, misma salida, sin criterio — quizá debería ser un <strong class="text-neutral-100">script determinista</strong> (un Python o JavaScript que la propia IA escribe), posiblemente ejecutado por un cron.</p>
 <div class="bg-dark-800 border border-purple-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-purple-400 font-semibold mb-1">🌱 ¿Nuevo aquí?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m3-1-t5-p2">Un <strong>cron</strong> (o «trabajo programado») es un reloj del sistema que ejecuta un comando automáticamente a una hora fija; por ejemplo, todos los lunes a las 8h. <strong>Determinista</strong> significa: dada la misma entrada, siempre la misma salida, sin que la IA "decida". Es lo opuesto a una skill que requiere criterio en cada uso.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m3-1-t5-p2">Un <strong>cron</strong> (o «trabajo programado») es un reloj del sistema que ejecuta un comando automáticamente a una hora fija; por ejemplo, todos los lunes a las 8h. <strong>Determinista</strong> significa: dada la misma entrada, siempre la misma salida, sin que la IA "decida". Es lo opuesto a una skill que requiere criterio en cada uso.</p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
@@ -657,7 +657,7 @@
 </div>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-1-t5-p3">Porque una skill no es la respuesta para todo, y tratar todo como skill encarece el OS. Un proceso 100 % predecible funciona de forma más económica y confiable como script: no consume contexto, no hace falta cargarlo en cada nueva sesión de Claude Code y no corre el riesgo de que la IA "improvise".</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-1-t5-p3">Porque una skill no es la respuesta para todo, y tratar todo como skill encarece el OS. Un proceso 100 % predecible funciona de forma más económica y confiable como script: no consume contexto, no hace falta cargarlo en cada nueva sesión de Claude Code y no corre el riesgo de que la IA "improvise".</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">100% autónoma</div><div class="text-xs text-neutral-400">la señal de que se está convirtiendo en script</div></div>
@@ -666,26 +666,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Economía</div><div class="text-xs text-neutral-400">menos tokens/contexto</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 6 -->
-<section class="mb-16" data-inema-topic="modulo-3-1#topico-6" id="topico-6" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-6" id="topico-6" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span>
 <h2 class="text-2xl font-bold pt-1">⚠️ El error común: 10 skills a la vez / skill nunca utilizada</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-1-t6-p1">La capa de habilidades tiene tres trampas clásicas: gente <strong class="text-red-400">subutiliza</strong> skills, gente <strong class="text-red-400">se acumula</strong> demasiadas skills, y la gente se cree lista y crea <strong class="text-red-400">muchas skills a la vez</strong> — que quedan <em>obsoleto</em> (muertas) sin que nunca se usen. A eso se suma lo peor: escribir una skill sobre algo que tú <strong class="text-neutral-100">nunca lo hizo a mano</strong>.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-1-t6-p1">La capa de habilidades tiene tres trampas clásicas: gente <strong class="text-red-400">subutiliza</strong> skills, gente <strong class="text-red-400">se acumula</strong> demasiadas skills, y la gente se cree lista y crea <strong class="text-red-400">muchas skills a la vez</strong> — que quedan <em>obsoleto</em> (muertas) sin que nunca se usen. A eso se suma lo peor: escribir una skill sobre algo que tú <strong class="text-neutral-100">nunca lo hizo a mano</strong>.</p>
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-red-400 mb-2 flex items-center"><span class="mr-2">⚠️</span> El error que debes evitar</h3>
 <p class="text-neutral-300 text-sm">Sentarse un fin de semana y generar 10 skills «porque parecen útiles». Sin uso real, envejecen, se contradicen y saturan la carpeta <span class="font-mono text-xs">skills/</span>. Empiezas a confiar en recetas que nunca se pusieron a prueba en el fuego.</p>
@@ -709,7 +709,7 @@
 </div>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-1-t6-p2">Porque la tentación de «convertir todo en skill» es fuerte y costosa. Una carpeta concisa de skills activas —cada una nacida de un problema real y mantenida con el uso— vale más que una biblioteca de recetas muertas. Menos es mejor, y siempre se parte de lo que ya haces.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-1-t6-p2">Porque la tentación de «convertir todo en skill» es fuerte y costosa. Una carpeta concisa de skills activas —cada una nacida de un problema real y mantenida con el uso— vale más que una biblioteca de recetas muertas. Menos es mejor, y siempre se parte de lo que ya haces.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Una primero</div><div class="text-xs text-neutral-400">la más repetida</div></div>
@@ -718,26 +718,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Dolor real</div><div class="text-xs text-neutral-400">el disparador para crear</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 7 — PRÁTICO / COPY-RUN -->
-<section class="mb-16" data-inema-topic="modulo-3-1#topico-7" id="topico-7" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-7" id="topico-7" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">7</span>
 <h2 class="text-2xl font-bold pt-1">📝 Copy-run: destila esta conversación en un slash command</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-1-t7-p1">Hora de ponerse manos a la obra. Haz una tarea a mano con Claude Code (cualquiera: clasificar unos archivos, redactar una respuesta estándar). Al terminar, pega el prompt de abajo: aplica el <strong class="text-purple-400">reverse meta-prompting</strong> y materializa tu primera skill: un slash command que acepta un argumento.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-1-t7-p1">Hora de ponerse manos a la obra. Haz una tarea a mano con Claude Code (cualquiera: clasificar unos archivos, redactar una respuesta estándar). Al terminar, pega el prompt de abajo: aplica el <strong class="text-purple-400">reverse meta-prompting</strong> y materializa tu primera skill: un slash command que acepta un argumento.</p>
 <!-- CODE BOX copy-run -->
 <div class="bg-dark-800 border border-purple-500/30 rounded-xl p-5 mb-6">
 <div class="flex items-center gap-2 mb-3"><span class="text-lg">📋</span><h4 class="font-bold text-purple-400">Copia y ejecuta en Claude Code</h4></div>
@@ -765,7 +765,7 @@ Antes de escribir el archivo, muéstrame el SOP en viñetas y espera mi OK.</pre
 <p class="text-neutral-300 text-sm">Observa el "espera mi OK" al final del prompt. Pedir el SOP en viñetas antes de guardar el archivo te permite corregir la receta mientras la conversación aún está fresca: es reverse meta-prompting con una puerta de revisión incorporada.</p>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-1-t7-p2">Porque es la diferencia entre leer sobre skills y <strong class="text-neutral-100">tener</strong> una. Al ejecutar este prompt experimentas el ciclo completo — manual → captura → V1 — y sales del módulo con un artefacto real en la carpeta <span class="font-mono text-sm">skills/</span> de tu OS.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-1-t7-p2">Porque es la diferencia entre leer sobre skills y <strong class="text-neutral-100">tener</strong> una. Al ejecutar este prompt experimentas el ciclo completo — manual → captura → V1 — y sales del módulo con un artefacto real en la carpeta <span class="font-mono text-sm">skills/</span> de tu OS.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Argumento</div><div class="text-xs text-neutral-400">enriquece el comando</div></div>
@@ -774,26 +774,26 @@ Antes de escribir el archivo, muéstrame el SOP en viñetas y espera mi OK.</pre
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Puerta</div><div class="text-xs text-neutral-400">revisa antes de guardar</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 8 -->
-<section class="mb-16" data-inema-topic="modulo-3-1#topico-8" id="topico-8" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-8" id="topico-8" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">8</span>
 <h2 class="text-2xl font-bold pt-1">📄 Anatomía de un SKILL.md</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-1-t8-p1">Para cerrar, veamos la receta por dentro. Un <span class="font-mono text-sm">SKILL.md</span> es solo un archivo de texto (Markdown) con cuatro partes importantes: <strong class="text-purple-400">nombre</strong>, <strong class="text-purple-400">cuándo usar</strong> (el disparador), el <strong class="text-purple-400">paso a paso</strong> (SOP) y <strong class="text-purple-400">cómo verificar</strong>. Conocer esta anatomía te permite leer, depurar y mejorar cualquier skill.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-1-t8-p1">Para cerrar, veamos la receta por dentro. Un <span class="font-mono text-sm">SKILL.md</span> es solo un archivo de texto (Markdown) con cuatro partes importantes: <strong class="text-purple-400">nombre</strong>, <strong class="text-purple-400">cuándo usar</strong> (el disparador), el <strong class="text-purple-400">paso a paso</strong> (SOP) y <strong class="text-purple-400">cómo verificar</strong>. Conocer esta anatomía te permite leer, depurar y mejorar cualquier skill.</p>
 <!-- SVG C: anatomia do SKILL.md -->
 <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
 <svg aria-label="La estructura de un archivo SKILL.md: el encabezado con el nombre y la descripción, la sección «cuándo usar» con el disparador, el paso a paso del procedimiento (SOP) y la comprobación final «done-check»." class="w-full h-auto" role="img" viewbox="0 0 760 300">
@@ -834,7 +834,7 @@ Cuando pida la revisión mensual de gastos o proporcione un extracto nuevo.
 - El resumen enumera los 3 gastos más grandes del mes.</pre>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-1-t8-p2">Porque la anatomía es el lenguaje común de toda la capa. Cuando lees una skill (tuya o de otra persona), buscar estas cuatro partes te indica enseguida si está completa; la ausencia de done-check es el fallo número uno. Con esto, terminas la Trilha 3.1 listo para la siguiente capa: Herramientas.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-1-t8-p2">Porque la anatomía es el lenguaje común de toda la capa. Cuando lees una skill (tuya o de otra persona), buscar estas cuatro partes te indica enseguida si está completa; la ausencia de done-check es el fallo número uno. Con esto, terminas la Trilha 3.1 listo para la siguiente capa: Herramientas.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">name</div><div class="text-xs text-neutral-400">el identificador</div></div>
@@ -843,26 +843,26 @@ Cuando pida la revisión mensual de gastos o proporcione un extracto nuevo.
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Done-check</div><div class="text-xs text-neutral-400">la parte más olvidada</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 9 -->
-<section class="mb-16" data-inema-topic="modulo-3-1#topico-9" id="topico-9" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-9" id="topico-9" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">9</span>
 <h2 class="text-2xl font-bold pt-1">🧰 Skills en 2026: validar, no competir, reserva y perfiles</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-1-t9-p1">Una buena skill tiene <strong class="text-purple-400">un desencadenante claro</strong> y pasa por un <strong class="text-purple-400">validador</strong>, como skill-creator-plus (consulta el área de skills en <a class="text-primary hover:underline" href="https://eventos.inema.pro/skills/" rel="noopener" target="_blank">eventos.inema.pro/skills</a>). Pero, con el tiempo, el catálogo crece y surge un problema nuevo: las skills parecidas compiten por el mismo activador y el agente elige la equivocada. Este tema muestra cómo mantener todo en orden.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-1-t9-p1">Una buena skill tiene <strong class="text-purple-400">un desencadenante claro</strong> y pasa por un <strong class="text-purple-400">validador</strong>, como skill-creator-plus (consulta el área de skills en <a class="text-primary hover:underline" href="https://eventos.ARCKHÉ.pro/skills/" rel="noopener" target="_blank">eventos.ARCKHÉ.pro/skills</a>). Pero, con el tiempo, el catálogo crece y surge un problema nuevo: las skills parecidas compiten por el mismo activador y el agente elige la equivocada. Este tema muestra cómo mantener todo en orden.</p>
 <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">🔎</span> Validar antes de confiar</h3>
 <p class="text-neutral-300 text-sm">Ejecuta el validador en la nueva skill, igual que pruebas una receta antes de servirla. Comprueba que el nombre, el activador, los pasos y la comprobación final estén en su sitio. Si una skill no supera la validación, no entra en el catálogo.</p>
@@ -875,8 +875,8 @@ Cuando pida la revisión mensual de gastos o proporcione un extracto nuevo.
 <h3 class="text-lg font-semibold text-purple-400 mb-2 flex items-center"><span class="mr-2">🗄️</span> Carpeta de reserva</h3>
 <p class="text-neutral-300 text-sm">No hace falta borrar las skills que no se usan. Muévelas a una <strong class="text-neutral-100">carpeta de reserva</strong>: allí solo se cargan si lo pides. El catálogo activo queda reducido y el agente consume menos contexto al leer las descripciones.</p>
 </div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-6 border border-dark-600"><p class="text-sm text-neutral-300" data-inema-block="m3-1-t9-p3"><strong>🌱 ¿Nuevo aquí?</strong> El catálogo es la lista de skills que el agente ve al empezar. Cuanto más larga es la lista, más recursos consume al leerla y más fácil es que se equivoque al elegir. Por eso se depura.</p></div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-1-t9-p4">Para crear un catálogo sin conflictos, <a class="text-primary hover:underline" href="https://inematds.github.io/trio-skills/guia/" rel="noopener" target="_blank">trio-skills</a> reúne las skills de Addy Osmani (agent-skills), Matt Pocock y pstack (Lauren Tan), cataloga <strong class="text-purple-400">97 skills</strong> por etapa del trabajo, muestra los conflictos de nombres e instala según el perfil: <strong class="text-purple-400">ligero</strong>, <strong class="text-purple-400">medio</strong> o <strong class="text-purple-400">pesado</strong>. Empieza por el ligero y sube solo si falta algo.</p>
+<div class="bg-dark-800/50 rounded-lg p-4 mb-6 border border-dark-600"><p class="text-sm text-neutral-300" data-ARCKHÉ-block="m3-1-t9-p3"><strong>🌱 ¿Nuevo aquí?</strong> El catálogo es la lista de skills que el agente ve al empezar. Cuanto más larga es la lista, más recursos consume al leerla y más fácil es que se equivoque al elegir. Por eso se depura.</p></div>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-1-t9-p4">Para crear un catálogo sin conflictos, <a class="text-primary hover:underline" href="https://linnoff88-dev.github.io/arckhe-/guia/" rel="noopener" target="_blank">trio-skills</a> reúne las skills de Addy Osmani (agent-skills), Matt Pocock y pstack (Lauren Tan), cataloga <strong class="text-purple-400">97 skills</strong> por etapa del trabajo, muestra los conflictos de nombres e instala según el perfil: <strong class="text-purple-400">ligero</strong>, <strong class="text-purple-400">medio</strong> o <strong class="text-purple-400">pesado</strong>. Empieza por el ligero y sube solo si falta algo.</p>
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
 <p class="text-xs text-neutral-500 mb-2 font-semibold">Dónde están las skills (dos casas, una fuente)</p>
 <pre class="font-mono text-xs sm:text-sm text-neutral-300 overflow-x-auto leading-relaxed whitespace-pre-wrap">~/.agents/skills   → lido pelo Codex
@@ -886,7 +886,7 @@ Dica: mantenha UMA fonte e use symlinks (ou a polyskill)
 para as duas casas nêo divergirem.</pre>
 </div>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m3-1-t9-p2">Porque demasiadas skills estorban más de lo que ayudan. Validar, resolver los conflictos de activadores y guardar lo que no se usa mantiene el OS rápido y predecible; el mismo conjunto sirve para Claude Code y Codex.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-1-t9-p2">Porque demasiadas skills estorban más de lo que ayudan. Validar, resolver los conflictos de activadores y guardar lo que no se usa mantiene el OS rápido y predecible; el mismo conjunto sirve para Claude Code y Codex.</p>
 <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Validador</div><div class="text-xs text-neutral-400">prueba antes de añadir</div></div>
@@ -895,11 +895,11 @@ para as duas casas nêo divergirem.</pre>
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Perfiles</div><div class="text-xs text-neutral-400">ligero · medio · pesado</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
@@ -932,7 +932,7 @@ para as duas casas nêo divergirem.</pre>
 </main>
 <footer class="border-t border-dark-600 py-8 mt-8">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Ingeniería de AIOS · INEMA.CLUB — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a></p>
+<p>Ingeniería de AIOS · ARCKHÉ AI — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
 </div>
 </footer>
 <!-- SCRIPTS NÚCLEO v1 -->
@@ -958,15 +958,15 @@ para as duas casas nêo divergirem.</pre>
       if (themeToggle) themeToggle.addEventListener('click', function () {
         html.classList.toggle('dark'); var nowDark = html.classList.contains('dark'); html.style.colorScheme = nowDark ? 'dark' : 'light';
         try { localStorage.setItem('theme', nowDark ? 'dark' : 'light'); } catch (e) {}
-        try { var p = JSON.parse(localStorage.getItem('inema.prefs') || '{}'); p.theme = nowDark ? 'inema-dark' : 'claro'; localStorage.setItem('inema.prefs', JSON.stringify(p)); } catch (e) {}
+        try { var p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}'); p.theme = nowDark ? 'ARCKHÉ-dark' : 'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); } catch (e) {}
         sync();
       });
     })();
   </script>
-<!-- learn.js + INEMA.init() POR ÚLTIMO (autoResume rola ao último ponto) -->
+<!-- learn.js + ARCKHÉ.init() POR ÚLTIMO (autoResume rola ao último ponto) -->
 <script src="../../../assets/learn.js"></script>
 <script>
-    if (window.INEMA && typeof window.INEMA.init === 'function') { window.INEMA.init({ autoResume: true }); }
+    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init({ autoResume: true }); }
   </script>
 </body>
 </html>

@@ -5,7 +5,7 @@ Uso: python3 scripts/render-locales.py"""
 from localization import *
 from bs4 import NavigableString
 import os,posixpath
-BASE='https://inematds.github.io/oscoach/'
+BASE='https://linnoff88-dev.github.io/arckhe-/'
 LANGS={'pt':'pt-BR','en':'en','es':'es'}
 COURSE_PAGES={p.relative_to(ROOT).as_posix() for p in pages()}
 SEL_STYLE='position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)'
@@ -14,14 +14,14 @@ A_OFF='padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee'
 
 def url_rel(rel):return '' if rel=='index.html' else rel
 def lang_ui(soup,rel,lang):
- for old in soup.select('.inema-lang,link[rel="canonical"],link[rel="alternate"][hreflang]'):old.decompose()
+ for old in soup.select('.ARCKHÉ-lang,link[rel="canonical"],link[rel="alternate"][hreflang]'):old.decompose()
  pre='' if lang=='pt' else lang+'/'
  for code,loc in LANGS.items():
   p='' if code=='pt' else code+'/'
   soup.head.append(soup.new_tag('link',rel='alternate',hreflang=loc,href=BASE+p+url_rel(rel)))
  soup.head.append(soup.new_tag('link',rel='alternate',hreflang='x-default',href=BASE+url_rel(rel)))
  soup.head.append(soup.new_tag('link',rel='canonical',href=BASE+pre+url_rel(rel)))
- div=soup.new_tag('div',attrs={'class':'inema-lang','style':SEL_STYLE,'translate':'no'})
+ div=soup.new_tag('div',attrs={'class':'ARCKHÉ-lang','style':SEL_STYLE,'translate':'no'})
  here=posixpath.dirname(pre+rel)
  for code,loc in LANGS.items():
   tgt=('' if code=='pt' else code+'/')+rel
@@ -61,7 +61,7 @@ def render(lang):
     if tag.get(a):tag[a]=tr(tag[a]).strip()
   for t in meta_targets(soup):t['content']=tr(t['content']).strip()
   soup.html['lang']=LANGS[lang]
-  m=soup.select_one('[data-inema-manifest]')
+  m=soup.select_one('[data-ARCKHÉ-manifest]')
   if m:
    man=json.loads(m.string)
    for t in man['tracks']:

@@ -4,29 +4,29 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="oscoach" name="inema-course"/>
+<meta content="oscoach" name="ARCKHÉ-course"/>
 <title>Módulo 4.6 · audit — pontuar contra o objetivo | AIOS</title>
 <!-- ANTI-FOUC (Erro #18) -->
 <script>
   (function () {
     try {
       var html = document.documentElement;
-      var DEF = { theme: 'inema-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
+      var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('ARCKHÉ.prefs');
         if (raw) { var parsed = JSON.parse(raw); if (parsed && typeof parsed === 'object') { for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k]; } }
-        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'inema-dark'; }
+        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'ARCKHÉ-dark'; }
       } catch (e) { p = clone(DEF); }
-      var THEMES = { 'inema-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
-      var t = THEMES[p.theme] || THEMES['inema-dark'];
+      var THEMES = { 'ARCKHÉ-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['ARCKHÉ-dark'];
       if (t.dark === true) html.classList.add('dark'); else if (t.dark === false) html.classList.remove('dark');
       if (t.attr) html.setAttribute('data-theme', t.attr); else html.removeAttribute('data-theme');
       html.style.colorScheme = (t.cs ? t.cs : (html.classList.contains('dark') ? 'dark' : 'light'));
       html.setAttribute('data-font', p.font || 'inter'); html.setAttribute('data-accent', p.accent || 'emerald');
       var s = html.style, scale = (+p.fontScale || 100);
-      s.setProperty('--inema-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
+      s.setProperty('--ARCKHÉ-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
       s.setProperty('--measure', (+p.lineWidth || 68) + 'ch'); s.setProperty('--lh-body', (+p.leading || 1.7).toString());
       var fam = p.font === 'system' ? 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' : (p.font === 'leitura' ? '"Atkinson Hyperlegible", "Inter", system-ui, sans-serif' : '"Inter", system-ui, sans-serif');
       s.setProperty('--font-body', fam);
@@ -37,7 +37,7 @@
   })();
   </script>
 <!-- MANIFESTO (idêntico em toda página — Erro #28) -->
-<script data-inema-manifest="" type="application/json">
+<script data-ARCKHÉ-manifest="" type="application/json">
 {
   "course": "oscoach",
   "tracks": [
@@ -156,8 +156,8 @@
     }
   </style>
 <link href="../../assets/learn.css" rel="stylesheet"/>
-<link href="https://inematds.github.io/oscoach/curso/trilha4/modulo-4-6.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/oscoach/en/curso/trilha4/modulo-4-6.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/oscoach/es/curso/trilha4/modulo-4-6.html" hreflang="es" rel="alternate"/><link href="https://inematds.github.io/oscoach/curso/trilha4/modulo-4-6.html" hreflang="x-default" rel="alternate"/><link href="https://inematds.github.io/oscoach/curso/trilha4/modulo-4-6.html" rel="canonical"/></head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-4-6.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha4/modulo-4-6.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha4/modulo-4-6.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha4/modulo-4-6.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/en/curso/trilha4/modulo-4-6.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha4/modulo-4-6.html" hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha4/modulo-4-6.html" hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha4/modulo-4-6.html" rel="canonical"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-4-6.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha4/modulo-4-6.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha4/modulo-4-6.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <!-- NAV (curso/trilhaN/ — T4 ATIVA) -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -168,7 +168,7 @@
 <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">AIOS</span>
 </a>
 <span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a>
 </div>
 <div class="flex items-center gap-1 sm:gap-1.5">
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors whitespace-nowrap" href="../trilha1/index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentos</span></a>
@@ -177,39 +177,39 @@
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10 whitespace-nowrap" href="index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Passo a passo</span></a>
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors whitespace-nowrap" href="../trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Avançado</span></a>
 <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
-<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-inema-journey-open="" type="button">
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
 <span aria-hidden="true">◷</span><span class="hidden md:inline">Minha jornada</span>
-<span class="inema-journey-badge" data-count="0" data-inema-journey-badge=""></span>
+<span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
 </button>
 <div class="relative">
-<button aria-expanded="false" class="inema-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-inema-appearance-toggle="#inema-appearance-panel" type="button">
+<button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-ARCKHÉ-appearance-toggle="#ARCKHÉ-appearance-panel" type="button">
 <span aria-hidden="true">◑</span><span class="hidden md:inline">Aparência</span>
 </button>
-<div class="inema-appearance-pop right-0" data-inema-appearance="" id="inema-appearance-panel">
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tema</span>
-<div class="inema-segment"><button data-inema-set-theme="inema-dark" type="button">Escuro</button><button data-inema-set-theme="claro" type="button">Claro</button><button data-inema-set-theme="sepia" type="button">Sépia</button></div>
-<div class="inema-segment"><button data-inema-set-theme="foco" type="button">Foco</button><button data-inema-set-theme="contraste" type="button">Alto contraste</button></div>
+<div class="ARCKHÉ-appearance-pop right-0" data-ARCKHÉ-appearance="" id="ARCKHÉ-appearance-panel">
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Escuro</button><button data-ARCKHÉ-set-theme="claro" type="button">Claro</button><button data-ARCKHÉ-set-theme="sepia" type="button">Sépia</button></div>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="foco" type="button">Foco</button><button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Fonte</span>
-<div class="inema-segment"><button data-inema-set-font="inter" type="button">Inter</button><button data-inema-set-font="system" type="button">Sistema</button><button data-inema-set-font="leitura" type="button">Leitura</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fonte</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-font="inter" type="button">Inter</button><button data-ARCKHÉ-set-font="system" type="button">Sistema</button><button data-ARCKHÉ-set-font="leitura" type="button">Leitura</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tamanho</span>
-<div class="inema-segment"><button data-inema-set-fontscale="100" type="button">A</button><button data-inema-set-fontscale="112" type="button">A+</button><button data-inema-set-fontscale="125" type="button">A++</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamanho</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-fontscale="100" type="button">A</button><button data-ARCKHÉ-set-fontscale="112" type="button">A+</button><button data-ARCKHÉ-set-fontscale="125" type="button">A++</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Largura</span>
-<div class="inema-segment"><button data-inema-set-linewidth="60" type="button">Estreito</button><button data-inema-set-linewidth="68" type="button">Médio</button><button data-inema-set-linewidth="75" type="button">Largo</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Largura</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-linewidth="60" type="button">Estreito</button><button data-ARCKHÉ-set-linewidth="68" type="button">Médio</button><button data-ARCKHÉ-set-linewidth="75" type="button">Largo</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Entrelinha</span>
-<div class="inema-segment"><button data-inema-set-leading="1.45" type="button">Compacto</button><button data-inema-set-leading="1.7" type="button">Confortável</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entrelinha</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button><button data-ARCKHÉ-set-leading="1.7" type="button">Confortável</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Acento</span>
-<div class="inema-accent-grid">
-<button aria-label="Acento esmeralda" data-inema-set-accent="emerald" type="button"></button>
-<button aria-label="Acento azul" data-inema-set-accent="blue" type="button"></button>
-<button aria-label="Acento roxo" data-inema-set-accent="purple" type="button"></button>
-<button aria-label="Acento âmbar" data-inema-set-accent="amber" type="button"></button>
-<button aria-label="Acento teal" data-inema-set-accent="teal" type="button"></button>
-<button aria-label="Acento rosa" data-inema-set-accent="rose" type="button"></button>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span>
+<div class="ARCKHÉ-accent-grid">
+<button aria-label="Acento esmeralda" data-ARCKHÉ-set-accent="emerald" type="button"></button>
+<button aria-label="Acento azul" data-ARCKHÉ-set-accent="blue" type="button"></button>
+<button aria-label="Acento roxo" data-ARCKHÉ-set-accent="purple" type="button"></button>
+<button aria-label="Acento âmbar" data-ARCKHÉ-set-accent="amber" type="button"></button>
+<button aria-label="Acento teal" data-ARCKHÉ-set-accent="teal" type="button"></button>
+<button aria-label="Acento rosa" data-ARCKHÉ-set-accent="rose" type="button"></button>
 </div>
 </div>
 </div>
@@ -222,7 +222,7 @@
 </div>
 </div>
 </nav>
-<main data-inema-module="4-6" data-inema-track="4" id="conteudo">
+<main data-ARCKHÉ-module="4-6" data-ARCKHÉ-track="4" id="conteudo">
 <!-- BREADCRUMB -->
 <nav aria-label="Trilha de navegaçêo" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
 <div class="flex items-center space-x-2 text-sm text-neutral-400">
@@ -245,8 +245,8 @@
 </div>
 <!-- progresso do módulo -->
 <div class="flex items-center gap-3 mt-8">
-<div aria-label="Progresso do módulo 4.6" class="inema-ring" data-inema-meter="modulo:4-6"><span class="inema-ring__value" data-inema-meter-pct="">0%</span></div>
-<div class="inema-meter-label" data-inema-meter="modulo:4-6"><strong data-inema-meter-frac="">0 de 0</strong> tópicos lidos · <span data-inema-section-counter="">Seçêo 1 de 8</span></div>
+<div aria-label="Progresso do módulo 4.6" class="ARCKHÉ-ring" data-ARCKHÉ-meter="modulo:4-6"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
+<div class="ARCKHÉ-meter-label" data-ARCKHÉ-meter="modulo:4-6"><strong data-ARCKHÉ-meter-frac="">0 de 0</strong> tópicos lidos · <span data-ARCKHÉ-section-counter="">Seçêo 1 de 8</span></div>
 </div>
 </div>
 </header>
@@ -254,37 +254,37 @@
 <div class="lg:flex lg:gap-10">
 <!-- TOC sticky + scrollspy -->
 <aside class="hidden lg:block lg:w-56 flex-shrink-0">
-<nav aria-label="Índice da página" class="sticky top-20 self-start" data-inema-toc="">
+<nav aria-label="Índice da página" class="sticky top-20 self-start" data-ARCKHÉ-toc="">
 <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">Neste módulo</p>
 <ol class="space-y-1 text-sm">
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-amber-400" href="#topico-1">1. O que o audit faz</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-amber-400" href="#topico-2">2. A escala de 4 níveis</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-amber-400" href="#topico-3">3. O teste do nêo-genérico</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-amber-400" href="#topico-4">4. Os 3 movimentos</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-amber-400" href="#topico-5">5. Fotógrafo · start + Identidade</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-amber-400" href="#topico-6">6. Fotógrafo · next + Substrato</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-amber-400" href="#topico-7">7. Fotógrafo · audit + scorecard</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-amber-400" href="#topico-8">8. Feedback no loop + copy-run</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-amber-400" href="#topico-1">1. O que o audit faz</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-amber-400" href="#topico-2">2. A escala de 4 níveis</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-amber-400" href="#topico-3">3. O teste do nêo-genérico</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-amber-400" href="#topico-4">4. Os 3 movimentos</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-amber-400" href="#topico-5">5. Fotógrafo · start + Identidade</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-amber-400" href="#topico-6">6. Fotógrafo · next + Substrato</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-amber-400" href="#topico-7">7. Fotógrafo · audit + scorecard</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-amber-400" href="#topico-8">8. Feedback no loop + copy-run</a></li>
 </ol>
 </nav>
 </aside>
 <!-- ARTIGO -->
-<article class="inema-prose flex-1 min-w-0">
+<article class="ARCKHÉ-prose flex-1 min-w-0">
 <h2 class="text-2xl font-bold mb-8">Conteúdo detalhado</h2>
 <!-- TÓPICO 1 -->
-<section class="mb-16" data-inema-topic="modulo-4-6#topico-1" id="topico-1" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-4-6#topico-1" id="topico-1" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">1</span>
 <h2 class="text-2xl font-bold pt-1">📊 O que o audit faz</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m4-6-t1-p1">O <span class="font-mono text-sm">/os-coach audit</span> é o comando que você roda <strong class="text-amber-400">a qualquer momento</strong> para pressionar o seu OS contra a realidade. Ele relê o seu objetivo no <span class="font-mono text-sm">memory.md</span>, <strong class="text-neutral-100">abre a pasta de verdade</strong> (nêo o que a memória diz que tem) e pontua as seis camadas contra aquele objetivo específico. Depois entrega os três próximos movimentos de maior alavancagem e salva o relatório em <span class="font-mono text-sm">OS-AUDIT.md</span>.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m4-6-t1-p1">O <span class="font-mono text-sm">/os-coach audit</span> é o comando que você roda <strong class="text-amber-400">a qualquer momento</strong> para pressionar o seu OS contra a realidade. Ele relê o seu objetivo no <span class="font-mono text-sm">memory.md</span>, <strong class="text-neutral-100">abre a pasta de verdade</strong> (nêo o que a memória diz que tem) e pontua as seis camadas contra aquele objetivo específico. Depois entrega os três próximos movimentos de maior alavancagem e salva o relatório em <span class="font-mono text-sm">OS-AUDIT.md</span>.</p>
 <div class="bg-dark-800 border border-amber-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-amber-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m4-6-t1-p2"><strong>Auditar</strong> aqui é só "dar uma nota honesta a cada parte". <strong>Scorecard</strong> é o boletim: uma tabela com a nota de cada camada e o porquê. <strong>Alavancagem</strong> (leverage) é "o quanto um movimento empurra você em direçêo ao objetivo" — o audit ordena os próximos passos do que rende mais para o que rende menos.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m4-6-t1-p2"><strong>Auditar</strong> aqui é só "dar uma nota honesta a cada parte". <strong>Scorecard</strong> é o boletim: uma tabela com a nota de cada camada e o porquê. <strong>Alavancagem</strong> (leverage) é "o quanto um movimento empurra você em direçêo ao objetivo" — o audit ordena os próximos passos do que rende mais para o que rende menos.</p>
 </div>
 <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-amber-400 mb-3 flex items-center"><span class="mr-2">📊</span> O que é</h3>
@@ -296,7 +296,7 @@
 </ul>
 </div>
 <h3 class="text-lg font-semibold text-amber-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m4-6-t1-p3">Porque construir é só metade. Sem auditar, você acumula camadas sem saber se elas atacam o objetivo — e o OS apodrece em silêncio (Módulo 1.1: cultive, nêo instale). O audit é o que transforma "fiz um monte de arquivos" em "estou de fato mais perto de nunca mais perder um prazo".</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m4-6-t1-p3">Porque construir é só metade. Sem auditar, você acumula camadas sem saber se elas atacam o objetivo — e o OS apodrece em silêncio (Módulo 1.1: cultive, nêo instale). O audit é o que transforma "fiz um monte de arquivos" em "estou de fato mais perto de nunca mais perder um prazo".</p>
 <h3 class="text-lg font-semibold text-amber-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-amber-400 font-semibold text-sm">Contra o objetivo</div><div class="text-xs text-neutral-400">nêo "em geral"</div></div>
@@ -305,26 +305,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-amber-400 font-semibold text-sm">OS-AUDIT.md</div><div class="text-xs text-neutral-400">boletim guardável</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 2 -->
-<section class="mb-16" data-inema-topic="modulo-4-6#topico-2" id="topico-2" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-4-6#topico-2" id="topico-2" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">2</span>
 <h2 class="text-2xl font-bold pt-1">🏅 A escala de 4 níveis</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m4-6-t2-p1">Cada camada recebe um de quatro níveis. Seja honesto: a maioria dos OS no começo está quase toda em <strong class="text-amber-400">Missing</strong> ou <strong class="text-amber-400">Started</strong>, e isso é normal. A escala mostra a direçêo, nêo dá nota pra te envergonhar.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m4-6-t2-p1">Cada camada recebe um de quatro níveis. Seja honesto: a maioria dos OS no começo está quase toda em <strong class="text-amber-400">Missing</strong> ou <strong class="text-amber-400">Started</strong>, e isso é normal. A escala mostra a direçêo, nêo dá nota pra te envergonhar.</p>
 <!-- SVG A: escada de 4 degraus -->
 <div class="rounded-2xl border border-amber-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
 <svg aria-label="A maturidade de cada camada sobe em quatro degraus: Missing (vazio), Started (existe mas é fino), Solid (passa o done-check completo) e Compounding (sólido e ainda melhora sozinho com o tempo)." class="w-full h-auto" role="img" viewbox="0 0 900 300">
@@ -356,7 +356,7 @@
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-4 flex items-start gap-3"><span class="flex-shrink-0 px-2 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">Compounding</span><p class="text-neutral-300 text-sm">Sólida E melhora sozinha com o tempo (o substrato cresce, as skills sêo versionadas, os audits realimentam).</p></div>
 </div>
 <h3 class="text-lg font-semibold text-amber-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m4-6-t2-p2">Porque a escala te dá vocabulário pra ver progresso real. "Started" nêo é fracasso: é o sinal de que falta uma parte específica — e o audit te diz qual. Saber a diferença entre Started e Solid é o que evita confundir "tem um arquivo" com "resolve o problema".</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m4-6-t2-p2">Porque a escala te dá vocabulário pra ver progresso real. "Started" nêo é fracasso: é o sinal de que falta uma parte específica — e o audit te diz qual. Saber a diferença entre Started e Solid é o que evita confundir "tem um arquivo" com "resolve o problema".</p>
 <h3 class="text-lg font-semibold text-amber-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-amber-400 font-semibold text-sm">Missing</div><div class="text-xs text-neutral-400">vazio</div></div>
@@ -365,26 +365,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-amber-400 font-semibold text-sm">Compounding</div><div class="text-xs text-neutral-400">melhora sozinha</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 3 -->
-<section class="mb-16" data-inema-topic="modulo-4-6#topico-3" id="topico-3" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-4-6#topico-3" id="topico-3" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">3</span>
 <h2 class="text-2xl font-bold pt-1">🎯 O teste do nêo-genérico</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m4-6-t3-p1">A regra que mantém o audit útil: <strong class="text-amber-400">toda linha tem que falhar se colada na auditoria de um estranho</strong>. Se uma frase serviria pra qualquer OS, ela é genérica e está banida — reescreva com os seus arquivos, seus nomes e o seu objetivo reais. Uma auditoria genérica é uma auditoria fracassada.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m4-6-t3-p1">A regra que mantém o audit útil: <strong class="text-amber-400">toda linha tem que falhar se colada na auditoria de um estranho</strong>. Se uma frase serviria pra qualquer OS, ela é genérica e está banida — reescreva com os seus arquivos, seus nomes e o seu objetivo reais. Uma auditoria genérica é uma auditoria fracassada.</p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
 <h4 class="font-bold text-red-400 mb-4">✗ Genérico (banido)</h4>
@@ -401,7 +401,7 @@
 <p class="text-neutral-300 text-sm">Cada recomendaçêo cita um <strong class="text-neutral-100">nome de arquivo real</strong>, uma <strong class="text-neutral-100">lacuna real</strong> e o <strong class="text-neutral-100">objetivo real</strong>. Se você consegue trocar o seu OS pelo de outra pessoa sem mudar a frase, ela nêo vale.</p>
 </div>
 <h3 class="text-lg font-semibold text-amber-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m4-6-t3-p2">Porque é exatamente o que torna o OS Coach diferente de um conselho de internet. Conselho genérico você já tem de sobra; o que move a agulha é "no SEU arquivo X falta Y pra atingir Z". Esse é também o teste que você usa pra saber se um audit foi bem feito — o seu ou o de qualquer ferramenta.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m4-6-t3-p2">Porque é exatamente o que torna o OS Coach diferente de um conselho de internet. Conselho genérico você já tem de sobra; o que move a agulha é "no SEU arquivo X falta Y pra atingir Z". Esse é também o teste que você usa pra saber se um audit foi bem feito — o seu ou o de qualquer ferramenta.</p>
 <h3 class="text-lg font-semibold text-amber-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-amber-400 font-semibold text-sm">Falha em estranho</div><div class="text-xs text-neutral-400">o teste central</div></div>
@@ -410,26 +410,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-amber-400 font-semibold text-sm">Genérico = falha</div><div class="text-xs text-neutral-400">reescreva</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 4 -->
-<section class="mb-16" data-inema-topic="modulo-4-6#topico-4" id="topico-4" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-4-6#topico-4" id="topico-4" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">4</span>
 <h2 class="text-2xl font-bold pt-1">🥇 Os 3 movimentos de maior alavancagem</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m4-6-t4-p1">O audit nêo te dá uma lista infinita. Ele te dá <strong class="text-amber-400">três movimentos, em ordem de alavancagem</strong> — nêo em ordem de camada. A prioridade segue uma lógica clara, em que a regra de cima vence quando duas competem:</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m4-6-t4-p1">O audit nêo te dá uma lista infinita. Ele te dá <strong class="text-amber-400">três movimentos, em ordem de alavancagem</strong> — nêo em ordem de camada. A prioridade segue uma lógica clara, em que a regra de cima vence quando duas competem:</p>
 <!-- SVG B: árvore de decisêo da prioridade -->
 <div class="rounded-2xl border border-amber-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
 <svg aria-label="Lógica de prioridade do audit: uma regra dura faltante é o movimento número 1 apenas se o pior erro for iminente ou irreversível; senêo, lacunas de substrato vencem; skills só importam depois que o substrato as alimenta; agentes vêm por último." class="w-full h-auto" role="img" viewbox="0 0 860 300">
@@ -491,7 +491,7 @@
 </div>
 </div>
 <h3 class="text-lg font-semibold text-amber-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m4-6-t4-p2">Porque ordenar por alavancagem é o que te faz avançar com pouco esforço. Sem essa lógica, você gasta energia polindo a camada errada (um agente bonito sobre um substrato vazio). Com ela, cada hora investida ataca o gargalo de verdade do seu objetivo.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m4-6-t4-p2">Porque ordenar por alavancagem é o que te faz avançar com pouco esforço. Sem essa lógica, você gasta energia polindo a camada errada (um agente bonito sobre um substrato vazio). Com ela, cada hora investida ataca o gargalo de verdade do seu objetivo.</p>
 <h3 class="text-lg font-semibold text-amber-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-amber-400 font-semibold text-sm">Por leverage</div><div class="text-xs text-neutral-400">nêo por camada</div></div>
@@ -500,32 +500,32 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-amber-400 font-semibold text-sm">Agentes por último</div><div class="text-xs text-neutral-400">só com skills</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 5 -->
-<section class="mb-16" data-inema-topic="modulo-4-6#topico-5" id="topico-5" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-4-6#topico-5" id="topico-5" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">5</span>
 <h2 class="text-2xl font-bold pt-1">📷 Exemplo guiado · start + Identidade</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m4-6-t5-p1">Vamos ver um caso real, condensado (do README do OS Coach). Uma <strong class="text-amber-400">fotógrafa de casamento solo</strong> quer parar de perder prazos. Os clientes aparecem como <strong class="text-neutral-100">Casal A</strong>, <strong class="text-neutral-100">Casal B</strong> porque ela marcou os nomes como sensíveis — entêo o coach guarda <em>handles</em> nêo-identificadores no lugar dos nomes reais.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m4-6-t5-p1">Vamos ver um caso real, condensado (do README do OS Coach). Uma <strong class="text-amber-400">fotógrafa de casamento solo</strong> quer parar de perder prazos. Os clientes aparecem como <strong class="text-neutral-100">Casal A</strong>, <strong class="text-neutral-100">Casal B</strong> porque ela marcou os nomes como sensíveis — entêo o coach guarda <em>handles</em> nêo-identificadores no lugar dos nomes reais.</p>
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
 <p class="text-xs text-neutral-500 mb-2 font-semibold">Você digita:</p>
 <pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed bg-dark-900/60 rounded-lg p-3">/os-coach start vivo perdendo prazos de cliente e quero nunca mais
             perder uma data de entrega</pre>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m4-6-t5-p2">O coach confirma o objetivo, prepara a pasta e faz três perguntas curtas: <strong class="text-neutral-100">pra quem é</strong>, a <strong class="text-neutral-100">única pergunta que você gostaria de só poder fazer a ele</strong>, e <strong class="text-neutral-100">uma coisa que ele deve sempre fazer + uma que nunca</strong>. Você responde: só pra mim; "o que vence nos próximos 10 dias e do que eu já estou atrasada"; sempre me avisar dentro de 3 dias de uma data contratada; nunca mandar mensagem a um cliente sem minha aprovaçêo. Ele entêo escreve a Identidade:</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m4-6-t5-p2">O coach confirma o objetivo, prepara a pasta e faz três perguntas curtas: <strong class="text-neutral-100">pra quem é</strong>, a <strong class="text-neutral-100">única pergunta que você gostaria de só poder fazer a ele</strong>, e <strong class="text-neutral-100">uma coisa que ele deve sempre fazer + uma que nunca</strong>. Você responde: só pra mim; "o que vence nos próximos 10 dias e do que eu já estou atrasada"; sempre me avisar dentro de 3 dias de uma data contratada; nunca mandar mensagem a um cliente sem minha aprovaçêo. Ele entêo escreve a Identidade:</p>
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
 <p class="text-xs text-neutral-500 mb-2 font-semibold">CLAUDE.md (gerado)</p>
 <pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed"><span class="text-amber-400"># Quem eu sou</span>
@@ -538,7 +538,7 @@ Existo para que nenhuma entrega de cliente atrase jamais.
   eu trago à tona, alto e claro.</pre>
 </div>
 <h3 class="text-lg font-semibold text-amber-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m4-6-t5-p3">Porque mostra a camada de Identidade nascendo das suas próprias palavras: o objetivo vira a missêo, e o "sempre/nunca" vira recusas concretas. Repare que os handles ("Casal A") já entram em cena na partida — proteger o dado sensível nêo é um passo separado, é o jeito padrêo do coach trabalhar.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m4-6-t5-p3">Porque mostra a camada de Identidade nascendo das suas próprias palavras: o objetivo vira a missêo, e o "sempre/nunca" vira recusas concretas. Repare que os handles ("Casal A") já entram em cena na partida — proteger o dado sensível nêo é um passo separado, é o jeito padrêo do coach trabalhar.</p>
 <h3 class="text-lg font-semibold text-amber-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-amber-400 font-semibold text-sm">start &lt;objetivo&gt;</div><div class="text-xs text-neutral-400">abre o OS</div></div>
@@ -547,26 +547,26 @@ Existo para que nenhuma entrega de cliente atrase jamais.
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-amber-400 font-semibold text-sm">CLAUDE.md</div><div class="text-xs text-neutral-400">missêo + recusas</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 6 -->
-<section class="mb-16" data-inema-topic="modulo-4-6#topico-6" id="topico-6" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-4-6#topico-6" id="topico-6" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">6</span>
 <h2 class="text-2xl font-bold pt-1">🗂️ Exemplo guiado · next + Substrato</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m4-6-t6-p1">A fotógrafa digita <span class="font-mono text-sm">/os-coach next</span>. Isso abre o <strong class="text-amber-400">Substrato</strong>: o coach pergunta onde ficam as reservas e o que é sensível, e entêo constrói um tracker que <strong class="text-neutral-100">calcula os dois prazos a partir da data de cada casamento</strong> (prévia = casamento + 1 semana; galeria completa = casamento + 6 semanas) e já responde a pergunta na hora:</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m4-6-t6-p1">A fotógrafa digita <span class="font-mono text-sm">/os-coach next</span>. Isso abre o <strong class="text-amber-400">Substrato</strong>: o coach pergunta onde ficam as reservas e o que é sensível, e entêo constrói um tracker que <strong class="text-neutral-100">calcula os dois prazos a partir da data de cada casamento</strong> (prévia = casamento + 1 semana; galeria completa = casamento + 6 semanas) e já responde a pergunta na hora:</p>
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
 <p class="text-xs text-neutral-500 mb-2 font-semibold">Resposta do coach (na hora)</p>
 <pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed">Dentro de 3 dias, sua linha de "sempre avisar" disparou:
@@ -580,7 +580,7 @@ A vencer dentro de 10 dias:
 <p class="text-neutral-300 text-sm">O tracker responde "o que vence em breve" — mas <strong class="text-neutral-100">ainda nêo</strong> responde "do que já estou atrasada", porque ela nêo marcou o que já foi entregue. Guarde isso: é exatamente o que vai segurar o Substrato em <strong>Started</strong> no audit do próximo tópico.</p>
 </div>
 <h3 class="text-lg font-semibold text-amber-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m4-6-t6-p2">Porque mostra um Substrato que já gera valor real (responde "vence em breve") mas ainda é parcial. Essa nuance — responder metade da pergunta difícil — é o coraçêo da diferença entre Started e Solid. O OS é útil desde cedo, e o audit aponta com precisêo o que falta pra ficar inteiro.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m4-6-t6-p2">Porque mostra um Substrato que já gera valor real (responde "vence em breve") mas ainda é parcial. Essa nuance — responder metade da pergunta difícil — é o coraçêo da diferença entre Started e Solid. O OS é útil desde cedo, e o audit aponta com precisêo o que falta pra ficar inteiro.</p>
 <h3 class="text-lg font-semibold text-amber-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-amber-400 font-semibold text-sm">next → Substrato</div><div class="text-xs text-neutral-400">camada 2</div></div>
@@ -589,26 +589,26 @@ A vencer dentro de 10 dias:
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-amber-400 font-semibold text-sm">Parcial</div><div class="text-xs text-neutral-400">falta "já atrasada?"</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 7 -->
-<section class="mb-16" data-inema-topic="modulo-4-6#topico-7" id="topico-7" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-4-6#topico-7" id="topico-7" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">7</span>
 <h2 class="text-2xl font-bold pt-1">🧮 Exemplo guiado · audit + scorecard</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m4-6-t7-p1">A fotógrafa digita <span class="font-mono text-sm">/os-coach audit</span>. O coach lê os arquivos de verdade e produz o boletim. Veja como cada nível aparece amarrado ao caso dela — sem nenhuma frase genérica:</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m4-6-t7-p1">A fotógrafa digita <span class="font-mono text-sm">/os-coach audit</span>. O coach lê os arquivos de verdade e produz o boletim. Veja como cada nível aparece amarrado ao caso dela — sem nenhuma frase genérica:</p>
 <!-- SCORECARD -->
 <div class="bg-dark-800 border border-amber-500/30 rounded-xl p-5 mb-6 overflow-x-auto">
 <p class="text-sm font-semibold text-amber-400 mb-4">Scorecard</p>
@@ -651,7 +651,7 @@ A vencer dentro de 10 dias:
 <h3 class="text-lg font-semibold text-red-400 mb-2 flex items-center"><span class="mr-2">⚠️</span> Por que a regra furou a fila</h3>
 <p class="text-neutral-300 text-sm">Substrate normalmente vem antes de Rules. Mas aqui o pior caso é <strong class="text-neutral-100">iminente e irreversível</strong>: os handles estêo na pasta, sem nada barrando um backup público, e há uma entrega em 3 dias. Pela lógica de prioridade do Tópico 4, isso joga a regra dura faltante para o movimento nº 1.</p>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-4" data-inema-block="m4-6-t7-p2">Depois do audit, a pasta dela fica assim:</p>
+<p class="text-neutral-300 leading-relaxed mb-4" data-ARCKHÉ-block="m4-6-t7-p2">Depois do audit, a pasta dela fica assim:</p>
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
 <p class="text-xs text-neutral-500 mb-2 font-semibold">A pasta do OS (handles, nunca nomes reais)</p>
 <pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed"><span class="text-amber-400">photo-os/</span>
@@ -663,7 +663,7 @@ A vencer dentro de 10 dias:
 └── OS-AUDIT.md        <span class="text-neutral-500"># o scorecard mais recente</span></pre>
 </div>
 <h3 class="text-lg font-semibold text-amber-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m4-6-t7-p3">Porque este é o audit inteiro num caso só: notas honestas amarradas aos arquivos dela, a regra dura furando a fila por ser irreversível e iminente, e três movimentos concretos em ordem. Cada arquivo é real, ancorado no objetivo dela e dela para guardar — exatamente o resultado que você quer do seu próprio <span class="font-mono text-sm">audit</span>.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m4-6-t7-p3">Porque este é o audit inteiro num caso só: notas honestas amarradas aos arquivos dela, a regra dura furando a fila por ser irreversível e iminente, e três movimentos concretos em ordem. Cada arquivo é real, ancorado no objetivo dela e dela para guardar — exatamente o resultado que você quer do seu próprio <span class="font-mono text-sm">audit</span>.</p>
 <h3 class="text-lg font-semibold text-amber-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-amber-400 font-semibold text-sm">Identity Solid</div><div class="text-xs text-neutral-400">missêo + 2 recusas</div></div>
@@ -672,26 +672,26 @@ A vencer dentro de 10 dias:
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-amber-400 font-semibold text-sm">Pasta = OS</div><div class="text-xs text-neutral-400">arquivos reais, seus</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 8 -->
-<section class="mb-16" data-inema-topic="modulo-4-6#topico-8" id="topico-8" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-4-6#topico-8" id="topico-8" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">8</span>
 <h2 class="text-2xl font-bold pt-1">🔁 Feedback no loop + copy-run</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m4-6-t8-p1">O audit nêo é um beco sem saída: ele <strong class="text-amber-400">realimenta o loop</strong>. Depois de pontuar, o coach atualiza o <span class="font-mono text-sm">memory.md</span> — anexa a manchete datada ao <span class="font-mono text-sm">audit_log</span>, re-carimba a data e reescreve o bloco de status das camadas a partir das notas. E salva o relatório completo em <span class="font-mono text-sm">OS-AUDIT.md</span> pra você guardar. Os três movimentos viram o seu próximo <span class="font-mono text-sm">next</span>.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m4-6-t8-p1">O audit nêo é um beco sem saída: ele <strong class="text-amber-400">realimenta o loop</strong>. Depois de pontuar, o coach atualiza o <span class="font-mono text-sm">memory.md</span> — anexa a manchete datada ao <span class="font-mono text-sm">audit_log</span>, re-carimba a data e reescreve o bloco de status das camadas a partir das notas. E salva o relatório completo em <span class="font-mono text-sm">OS-AUDIT.md</span> pra você guardar. Os três movimentos viram o seu próximo <span class="font-mono text-sm">next</span>.</p>
 <h3 class="text-lg font-semibold text-amber-400 mb-4">O ciclo fechado</h3>
 <div class="space-y-6 mb-6">
 <div class="flex items-start gap-4">
@@ -713,7 +713,7 @@ A vencer dentro de 10 dias:
 </div>
 <div class="bg-dark-800 border border-amber-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-amber-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m4-6-t8-p2">Você <strong>pode e deve</strong> editar à mêo o que o coach cria — os arquivos sêo seus. O fluxo recomendado: edite, depois rode <span class="font-mono text-xs">/os-coach audit</span> de novo pra ver como suas mudanças pontuam contra o objetivo. O write-back garante que a próxima sessêo já saiba da última nota.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m4-6-t8-p2">Você <strong>pode e deve</strong> editar à mêo o que o coach cria — os arquivos sêo seus. O fluxo recomendado: edite, depois rode <span class="font-mono text-xs">/os-coach audit</span> de novo pra ver como suas mudanças pontuam contra o objetivo. O write-back garante que a próxima sessêo já saiba da última nota.</p>
 </div>
 <!-- COPY-RUN -->
 <div class="bg-dark-800 border border-amber-500/30 rounded-xl p-5 mb-6">
@@ -726,7 +726,7 @@ A vencer dentro de 10 dias:
 <p class="text-sm text-neutral-400"><strong class="text-neutral-200">Como verificar:</strong> abra <span class="font-mono text-xs">OS-AUDIT.md</span> e aplique o teste do nêo-genérico — cada linha deveria citar um <strong>arquivo seu</strong> e o <strong>seu objetivo</strong>. Se alguma frase serviria pra qualquer OS, peça pra reescrever. Depois ataque só o <strong>movimento nº 1</strong> e rode <span class="font-mono text-xs">/os-coach audit</span> de novo pra ver a nota daquela camada subir.</p>
 </div>
 <h3 class="text-lg font-semibold text-amber-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m4-6-t8-p3">Porque é aqui que a Trilha 4 vira hábito, nêo evento. Construir uma vez é fácil; auditar, atacar o nº 1 e re-auditar é o que mantém o OS vivo e cada vez mais perto do objetivo — exatamente a mentalidade de "cultivo" da Trilha 1. Com isso você está pronto para a Trilha 5, onde aplica tudo a domínios reais.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m4-6-t8-p3">Porque é aqui que a Trilha 4 vira hábito, nêo evento. Construir uma vez é fácil; auditar, atacar o nº 1 e re-auditar é o que mantém o OS vivo e cada vez mais perto do objetivo — exatamente a mentalidade de "cultivo" da Trilha 1. Com isso você está pronto para a Trilha 5, onde aplica tudo a domínios reais.</p>
 <h3 class="text-lg font-semibold text-amber-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-amber-400 font-semibold text-sm">Write-back</div><div class="text-xs text-neutral-400">atualiza memory.md</div></div>
@@ -735,11 +735,11 @@ A vencer dentro de 10 dias:
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-amber-400 font-semibold text-sm">Loop infinito</div><div class="text-xs text-neutral-400">cultive, nêo instale</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
@@ -771,7 +771,7 @@ A vencer dentro de 10 dias:
 </main>
 <footer class="border-t border-dark-600 py-8 mt-8">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Engenharia de AIOS · INEMA.CLUB — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a></p>
+<p>Engenharia de AIOS · ARCKHÉ AI — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
 </div>
 </footer>
 <!-- SCRIPTS NÚCLEO v1 -->
@@ -797,15 +797,15 @@ A vencer dentro de 10 dias:
       if (themeToggle) themeToggle.addEventListener('click', function () {
         html.classList.toggle('dark'); var nowDark = html.classList.contains('dark'); html.style.colorScheme = nowDark ? 'dark' : 'light';
         try { localStorage.setItem('theme', nowDark ? 'dark' : 'light'); } catch (e) {}
-        try { var p = JSON.parse(localStorage.getItem('inema.prefs') || '{}'); p.theme = nowDark ? 'inema-dark' : 'claro'; localStorage.setItem('inema.prefs', JSON.stringify(p)); } catch (e) {}
+        try { var p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}'); p.theme = nowDark ? 'ARCKHÉ-dark' : 'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); } catch (e) {}
         sync();
       });
     })();
   </script>
-<!-- learn.js + INEMA.init() POR ÚLTIMO (autoResume rola ao último ponto) -->
+<!-- learn.js + ARCKHÉ.init() POR ÚLTIMO (autoResume rola ao último ponto) -->
 <script src="../../assets/learn.js"></script>
 <script>
-    if (window.INEMA && typeof window.INEMA.init === 'function') { window.INEMA.init({ autoResume: true }); }
+    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init({ autoResume: true }); }
   </script>
 </body>
 </html>

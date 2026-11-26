@@ -10,12 +10,12 @@ const total=manifest.tracks.reduce((a,t)=>a+t.modules.reduce((b,m)=>b+m.topics,0
  const page=await browser.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(page.url()+' '+e.message));
  await page.goto(base);await page.waitForTimeout(300);
- assert.equal(await page.evaluate(()=>INEMA.progress('curso').total),total,'total de tópicos');
+ assert.equal(await page.evaluate(()=>ARCKHÉ.progress('curso').total),total,'total de tópicos');
  const urls=[''];
  for(const t of manifest.tracks){urls.push(`curso/trilha${t.n}/index.html`);for(const m of t.modules){
   await page.goto(base+m.href);
-  const n=await page.locator('[data-inema-topic]').count();assert.equal(n,m.topics,`tópicos ${m.id}`);
-  const toc=await page.locator('[data-inema-toc] a').count();assert.equal(toc,m.topics,`TOC ${m.id}`);
+  const n=await page.locator('[data-ARCKHÉ-topic]').count();assert.equal(n,m.topics,`tópicos ${m.id}`);
+  const toc=await page.locator('[data-ARCKHÉ-toc] a').count();assert.equal(toc,m.topics,`TOC ${m.id}`);
  }}
  for(const u of urls){await page.goto(base+u);}
  await page.setViewportSize({width:390,height:844});

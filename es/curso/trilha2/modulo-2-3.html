@@ -4,29 +4,29 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="oscoach" name="inema-course"/>
+<meta content="oscoach" name="ARCKHÉ-course"/>
 <title>Módulo 2.3 · Reglas y Hooks — las cercas | AIOS</title>
 <!-- ANTI-FOUC (Erro #18) -->
 <script>
   (function () {
     try {
       var html = document.documentElement;
-      var DEF = { theme: 'inema-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
+      var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('ARCKHÉ.prefs');
         if (raw) { var parsed = JSON.parse(raw); if (parsed && typeof parsed === 'object') { for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k]; } }
-        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'inema-dark'; }
+        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'ARCKHÉ-dark'; }
       } catch (e) { p = clone(DEF); }
-      var THEMES = { 'inema-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
-      var t = THEMES[p.theme] || THEMES['inema-dark'];
+      var THEMES = { 'ARCKHÉ-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['ARCKHÉ-dark'];
       if (t.dark === true) html.classList.add('dark'); else if (t.dark === false) html.classList.remove('dark');
       if (t.attr) html.setAttribute('data-theme', t.attr); else html.removeAttribute('data-theme');
       html.style.colorScheme = (t.cs ? t.cs : (html.classList.contains('dark') ? 'dark' : 'light'));
       html.setAttribute('data-font', p.font || 'inter'); html.setAttribute('data-accent', p.accent || 'emerald');
       var s = html.style, scale = (+p.fontScale || 100);
-      s.setProperty('--inema-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
+      s.setProperty('--ARCKHÉ-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
       s.setProperty('--measure', (+p.lineWidth || 68) + 'ch'); s.setProperty('--lh-body', (+p.leading || 1.7).toString());
       var fam = p.font === 'system' ? 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' : (p.font === 'leitura' ? '"Atkinson Hyperlegible", "Inter", system-ui, sans-serif' : '"Inter", system-ui, sans-serif');
       s.setProperty('--font-body', fam);
@@ -37,7 +37,7 @@
   })();
   </script>
 <!-- MANIFESTO (idêntico em toda página — Erro #28) -->
-<script data-inema-manifest="" type="application/json">
+<script data-ARCKHÉ-manifest="" type="application/json">
 {
   "course": "oscoach",
   "tracks": [
@@ -286,8 +286,8 @@
     }
   </style>
 <link href="../../../assets/learn.css" rel="stylesheet"/>
-<link href="https://inematds.github.io/oscoach/curso/trilha2/modulo-2-3.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/oscoach/en/curso/trilha2/modulo-2-3.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/oscoach/es/curso/trilha2/modulo-2-3.html" hreflang="es" rel="alternate"/><link href="https://inematds.github.io/oscoach/curso/trilha2/modulo-2-3.html" hreflang="x-default" rel="alternate"/><link href="https://inematds.github.io/oscoach/es/curso/trilha2/modulo-2-3.html" rel="canonical"/></head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha2/modulo-2-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha2/modulo-2-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-2-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
+<link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha2/modulo-2-3.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/en/curso/trilha2/modulo-2-3.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha2/modulo-2-3.html" hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha2/modulo-2-3.html" hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha2/modulo-2-3.html" rel="canonical"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha2/modulo-2-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha2/modulo-2-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-2-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
 <a class="skip" href="#conteudo">Saltar al contenido</a>
 <!-- NAV (curso/trilhaN/ — T2 ATIVA) -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -298,7 +298,7 @@
 <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">AIOS</span>
 </a>
 <span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a>
 </div>
 <div class="flex items-center gap-1 sm:gap-1.5">
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors whitespace-nowrap" href="../trilha1/index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentos</span></a>
@@ -307,39 +307,39 @@
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors whitespace-nowrap" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Paso a paso</span></a>
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors whitespace-nowrap" href="../trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Avanzado</span></a>
 <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
-<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-inema-journey-open="" type="button">
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
 <span aria-hidden="true">◷</span><span class="hidden md:inline">Mi recorrido</span>
-<span class="inema-journey-badge" data-count="0" data-inema-journey-badge=""></span>
+<span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
 </button>
 <div class="relative">
-<button aria-expanded="false" class="inema-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-inema-appearance-toggle="#inema-appearance-panel" type="button">
+<button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-ARCKHÉ-appearance-toggle="#ARCKHÉ-appearance-panel" type="button">
 <span aria-hidden="true">◑</span><span class="hidden md:inline">Apariencia</span>
 </button>
-<div class="inema-appearance-pop right-0" data-inema-appearance="" id="inema-appearance-panel">
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tema</span>
-<div class="inema-segment"><button data-inema-set-theme="inema-dark" type="button">Oscuro</button><button data-inema-set-theme="claro" type="button">Claro</button><button data-inema-set-theme="sepia" type="button">Sepia</button></div>
-<div class="inema-segment"><button data-inema-set-theme="foco" type="button">Enfoque</button><button data-inema-set-theme="contraste" type="button">Alto contraste</button></div>
+<div class="ARCKHÉ-appearance-pop right-0" data-ARCKHÉ-appearance="" id="ARCKHÉ-appearance-panel">
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Oscuro</button><button data-ARCKHÉ-set-theme="claro" type="button">Claro</button><button data-ARCKHÉ-set-theme="sepia" type="button">Sepia</button></div>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="foco" type="button">Enfoque</button><button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Fuente</span>
-<div class="inema-segment"><button data-inema-set-font="inter" type="button">Inter</button><button data-inema-set-font="system" type="button">Sistema</button><button data-inema-set-font="leitura" type="button">Lectura</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fuente</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-font="inter" type="button">Inter</button><button data-ARCKHÉ-set-font="system" type="button">Sistema</button><button data-ARCKHÉ-set-font="leitura" type="button">Lectura</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tamaño</span>
-<div class="inema-segment"><button data-inema-set-fontscale="100" type="button">A</button><button data-inema-set-fontscale="112" type="button">A+</button><button data-inema-set-fontscale="125" type="button">A++</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamaño</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-fontscale="100" type="button">A</button><button data-ARCKHÉ-set-fontscale="112" type="button">A+</button><button data-ARCKHÉ-set-fontscale="125" type="button">A++</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Ancho</span>
-<div class="inema-segment"><button data-inema-set-linewidth="60" type="button">Estrecho</button><button data-inema-set-linewidth="68" type="button">Medio</button><button data-inema-set-linewidth="75" type="button">Amplio</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Ancho</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-linewidth="60" type="button">Estrecho</button><button data-ARCKHÉ-set-linewidth="68" type="button">Medio</button><button data-ARCKHÉ-set-linewidth="75" type="button">Amplio</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Entre líneas</span>
-<div class="inema-segment"><button data-inema-set-leading="1.45" type="button">Compacto</button><button data-inema-set-leading="1.7" type="button">Cómodo</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entre líneas</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button><button data-ARCKHÉ-set-leading="1.7" type="button">Cómodo</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Acento</span>
-<div class="inema-accent-grid">
-<button aria-label="Acento esmeralda" data-inema-set-accent="emerald" type="button"></button>
-<button aria-label="Acento azul" data-inema-set-accent="blue" type="button"></button>
-<button aria-label="Acento morado" data-inema-set-accent="purple" type="button"></button>
-<button aria-label="Acento ámbar" data-inema-set-accent="amber" type="button"></button>
-<button aria-label="Acento teal" data-inema-set-accent="teal" type="button"></button>
-<button aria-label="Acento rosa" data-inema-set-accent="rose" type="button"></button>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span>
+<div class="ARCKHÉ-accent-grid">
+<button aria-label="Acento esmeralda" data-ARCKHÉ-set-accent="emerald" type="button"></button>
+<button aria-label="Acento azul" data-ARCKHÉ-set-accent="blue" type="button"></button>
+<button aria-label="Acento morado" data-ARCKHÉ-set-accent="purple" type="button"></button>
+<button aria-label="Acento ámbar" data-ARCKHÉ-set-accent="amber" type="button"></button>
+<button aria-label="Acento teal" data-ARCKHÉ-set-accent="teal" type="button"></button>
+<button aria-label="Acento rosa" data-ARCKHÉ-set-accent="rose" type="button"></button>
 </div>
 </div>
 </div>
@@ -352,7 +352,7 @@
 </div>
 </div>
 </nav>
-<main data-inema-module="2-3" data-inema-track="2" id="conteudo">
+<main data-ARCKHÉ-module="2-3" data-ARCKHÉ-track="2" id="conteudo">
 <!-- BREADCRUMB -->
 <nav aria-label="Ruta de navegación" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
 <div class="flex items-center space-x-2 text-sm text-neutral-400">
@@ -375,8 +375,8 @@
 </div>
 <!-- progresso do módulo -->
 <div class="flex items-center gap-3 mt-8">
-<div aria-label="Progreso del módulo 2.3" class="inema-ring" data-inema-meter="modulo:2-3"><span class="inema-ring__value" data-inema-meter-pct="">0%</span></div>
-<div class="inema-meter-label" data-inema-meter="modulo:2-3"><strong data-inema-meter-frac="">0 de 0</strong> temas leídos · <span data-inema-section-counter="">Sección 1 de 9</span></div>
+<div aria-label="Progreso del módulo 2.3" class="ARCKHÉ-ring" data-ARCKHÉ-meter="modulo:2-3"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
+<div class="ARCKHÉ-meter-label" data-ARCKHÉ-meter="modulo:2-3"><strong data-ARCKHÉ-meter-frac="">0 de 0</strong> temas leídos · <span data-ARCKHÉ-section-counter="">Sección 1 de 9</span></div>
 </div>
 </div>
 </header>
@@ -384,45 +384,45 @@
 <div class="lg:flex lg:gap-10">
 <!-- TOC sticky + scrollspy -->
 <aside class="hidden lg:block lg:w-56 flex-shrink-0">
-<nav aria-label="Índice de la página" class="sticky top-20 self-start" data-inema-toc="">
+<nav aria-label="Índice de la página" class="sticky top-20 self-start" data-ARCKHÉ-toc="">
 <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">En este módulo</p>
 <ol class="space-y-1 text-sm">
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-1">1. Regla = sugerencia fuerte</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-2">2. Gancho = determinístico</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-3">3. Graduar para rules/</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-4">4. Reflex hooks</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-5">5. settings.json: prohibir escritura</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-6">6. Verificación de PII antes del commit</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-7">7. Verificación de finalización: el peor error</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-8">8. Práctico: settings.json</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-9">9. Cercas que aprenden</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-1">1. Regla = sugerencia fuerte</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-2">2. Gancho = determinístico</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-3">3. Graduar para rules/</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-4">4. Reflex hooks</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-5">5. settings.json: prohibir escritura</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-6">6. Verificación de PII antes del commit</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-7">7. Verificación de finalización: el peor error</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-8">8. Práctico: settings.json</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-9">9. Cercas que aprenden</a></li>
 </ol>
 </nav>
 </aside>
 <!-- ARTIGO -->
-<article class="inema-prose flex-1 min-w-0">
+<article class="ARCKHÉ-prose flex-1 min-w-0">
 <h2 class="text-2xl font-bold mb-8">Contenido detallado</h2>
 <!-- TÓPICO 1 -->
-<section class="mb-16" data-inema-topic="modulo-2-3#topico-1" id="topico-1" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-2-3#topico-1" id="topico-1" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span>
 <h2 class="text-2xl font-bold pt-1">🪧 Regla = sugerencia firme (no determinista)</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m2-3-t1-p1">Una <strong class="text-blue-400">regla</strong> es una <strong class="text-neutral-100">sugerencia firme</strong> al modelo: no es una garantía. Es el letrero de «no entrar» al borde de la carretera: la mayoría lo respeta, pero nada impide físicamente que alguien decida entrar. Las reglas son <strong class="text-neutral-100">no determinísticas</strong>: el modelo las sigue la mayor parte del tiempo, pero puede desviarse, sobre todo al final de una conversación larga.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-3-t1-p1">Una <strong class="text-blue-400">regla</strong> es una <strong class="text-neutral-100">sugerencia firme</strong> al modelo: no es una garantía. Es el letrero de «no entrar» al borde de la carretera: la mayoría lo respeta, pero nada impide físicamente que alguien decida entrar. Las reglas son <strong class="text-neutral-100">no determinísticas</strong>: el modelo las sigue la mayor parte del tiempo, pero puede desviarse, sobre todo al final de una conversación larga.</p>
 <div class="bg-dark-800 border border-blue-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-blue-400 font-semibold mb-1">🌱 ¿Nuevo aquí?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m2-3-t1-p2"><strong>Determinista</strong> = siempre ocurre igual, sin depender del criterio. <strong>No determinístico</strong> = depende de que el modelo "decida" en el momento, así que varía. Una regla escrita en el <span class="font-mono text-xs">CLAUDE.md</span> es no determinista: es texto que influye, no código que obliga.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m2-3-t1-p2"><strong>Determinista</strong> = siempre ocurre igual, sin depender del criterio. <strong>No determinístico</strong> = depende de que el modelo "decida" en el momento, así que varía. Una regla escrita en el <span class="font-mono text-xs">CLAUDE.md</span> es no determinista: es texto que influye, no código que obliga.</p>
 </div>
 <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Cuando basta con una regla</h3>
 <p class="text-neutral-300 text-sm">Para preferencias y sentido común — «prefiere tablas a párrafos», «usa siempre un tono formal con los clientes» — la regla es perfecta: económica, flexible y fácil de ajustar. El problema es confiar en ella cuando un error cuesta caro.</p>
 </div>
 <h3 class="text-lg font-semibold text-blue-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m2-3-t1-p3">Porque saber que una regla es "flexible" te ayuda a calibrar la confianza adecuada. Dejas de tratar todos los límites como irrompibles y reservas la artillería pesada (hooks) para lo que realmente no puede fallar. Entender esta distinción es el corazón de la capa de límites.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-3-t1-p3">Porque saber que una regla es "flexible" te ayuda a calibrar la confianza adecuada. Dejas de tratar todos los límites como irrompibles y reservas la artillería pesada (hooks) para lo que realmente no puede fallar. Entender esta distinción es el corazón de la capa de límites.</p>
 <h3 class="text-lg font-semibold text-blue-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Regla</div><div class="text-xs text-neutral-400">sugerencia firme</div></div>
@@ -431,26 +431,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Buena para preferencias</div><div class="text-xs text-neutral-400">donde un desliz sale barato</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 2 -->
-<section class="mb-16" data-inema-topic="modulo-2-3#topico-2" id="topico-2" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-2-3#topico-2" id="topico-2" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span>
 <h2 class="text-2xl font-bold pt-1">🔒 Hook = determinístico (siempre/nunca)</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m2-3-t2-p1">Un <strong class="text-blue-400">gancho</strong> (hook) es <strong class="text-neutral-100">determinista</strong>: él <em>siempre</em> hace o <em>nunca</em> deja hacerlo, sin depender del juicio del modelo. Es la puerta cerrada: no importa qué tan avanzada esté la conversación del OS, el hook se activa igual. "Nunca me dejes enviar un correo con mi certificado de nacimiento adjunto" se convierte en un hook, no en una regla.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-3-t2-p1">Un <strong class="text-blue-400">gancho</strong> (hook) es <strong class="text-neutral-100">determinista</strong>: él <em>siempre</em> hace o <em>nunca</em> deja hacerlo, sin depender del juicio del modelo. Es la puerta cerrada: no importa qué tan avanzada esté la conversación del OS, el hook se activa igual. "Nunca me dejes enviar un correo con mi certificado de nacimiento adjunto" se convierte en un hook, no en una regla.</p>
 <!-- SVG A: regra (placa, mole) vs gancho (porta trancada) -->
 <div class="rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
 <svg aria-label="Regla frente a gancho: a la izquierda, una regla es una cerca punteada con un letrero que dice «no pasar»: una acción arriesgada puede pasar; a la derecha, un gancho es una puerta sólida con llave: la misma acción queda bloqueada de forma determinista." class="w-full h-auto" role="img" viewbox="0 0 760 320">
@@ -483,7 +483,7 @@
 </div>
 <p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-blue-400">Cómo leer:</strong> la misma acción riesgosa (flecha roja) choca con ambas barreras. Con la regla (barrera discontinua) puede filtrarse; con el gancho (puerta sólida cerrada con llave) queda bloqueada cada vez. Por eso lo que realmente duele se convierte en gancho.</p>
 <h3 class="text-lg font-semibold text-blue-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m2-3-t2-p2">Porque la diferencia entre regla y gancho es la decisión de seguridad más importante del OS. La PII, el dinero y la escritura en una base de datos no pueden depender de que el modelo «recuerde»: necesitan un mecanismo que se active siempre. Saber traducir un límite en un gancho es lo que hace que el OS sea lo bastante seguro para usarlo de verdad.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-3-t2-p2">Porque la diferencia entre regla y gancho es la decisión de seguridad más importante del OS. La PII, el dinero y la escritura en una base de datos no pueden depender de que el modelo «recuerde»: necesitan un mecanismo que se active siempre. Saber traducir un límite en un gancho es lo que hace que el OS sea lo bastante seguro para usarlo de verdad.</p>
 <h3 class="text-lg font-semibold text-blue-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Gancho (hook)</div><div class="text-xs text-neutral-400">determinista</div></div>
@@ -492,26 +492,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Dónde duele</div><div class="text-xs text-neutral-400">PII, dinero, operaciones bancarias</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 3 -->
-<section class="mb-16" data-inema-topic="modulo-2-3#topico-3" id="topico-3" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-2-3#topico-3" id="topico-3" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span>
 <h2 class="text-2xl font-bold pt-1">📑 Graduar el CLAUDE.md inflado a rules/</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m2-3-t3-p1">Recuerda la disciplina del Módulo 2.1: mantener el <span class="font-mono text-sm">CLAUDE.md</span> ¿conciso? Cuando empieza a llenarse de «haz siempre X / nunca hagas Y», es hora de <strong class="text-blue-400">graduar</strong> estas líneas en una carpeta <span class="font-mono text-sm">rules/</span> dedicada. La identidad queda breve; las reglas encuentran un hogar organizado en <span class="font-mono text-sm">rules/always.md</span> e <span class="font-mono text-sm">rules/never.md</span>.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-3-t3-p1">Recuerda la disciplina del Módulo 2.1: mantener el <span class="font-mono text-sm">CLAUDE.md</span> ¿conciso? Cuando empieza a llenarse de «haz siempre X / nunca hagas Y», es hora de <strong class="text-blue-400">graduar</strong> estas líneas en una carpeta <span class="font-mono text-sm">rules/</span> dedicada. La identidad queda breve; las reglas encuentran un hogar organizado en <span class="font-mono text-sm">rules/always.md</span> e <span class="font-mono text-sm">rules/never.md</span>.</p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
 <h4 class="font-bold text-blue-400 mb-4">📗 rules/always.md</h4>
@@ -535,7 +535,7 @@
 <p class="text-neutral-300 text-sm">Al mover una regla a <span class="font-mono text-xs">rules/</span>, <strong class="text-neutral-100">quítala</strong> del <span class="font-mono text-xs">CLAUDE.md</span> y deja ahí solo una referencia («consulta rules/"). Duplicar es la forma más rápida de crear reglas contradictorias.</p>
 </div>
 <h3 class="text-lg font-semibold text-blue-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m2-3-t3-p2">Porque así es como crece la base sin convertirse en un desorden: la identidad se mantiene concisa y las reglas se convierten en un conjunto auditable. Separar <span class="font-mono text-sm">siempre</span> de <span class="font-mono text-sm">never</span> también deja explícito qué es «siempre»: candidato a convertirse en un gancho determinista.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-3-t3-p2">Porque así es como crece la base sin convertirse en un desorden: la identidad se mantiene concisa y las reglas se convierten en un conjunto auditable. Separar <span class="font-mono text-sm">siempre</span> de <span class="font-mono text-sm">never</span> también deja explícito qué es «siempre»: candidato a convertirse en un gancho determinista.</p>
 <h3 class="text-lg font-semibold text-blue-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Graduar</div><div class="text-xs text-neutral-400">mover a rules/</div></div>
@@ -544,36 +544,36 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Mover &gt; duplicar</div><div class="text-xs text-neutral-400">evita contradicciones</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 4 -->
-<section class="mb-16" data-inema-topic="modulo-2-3#topico-4" id="topico-4" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-2-3#topico-4" id="topico-4" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span>
 <h2 class="text-2xl font-bold pt-1">⚡ Reflex hooks: bloquear PII en el push</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m2-3-t4-p1">El caso más clásico de gancho es el <strong class="text-blue-400">reflex hook</strong> (gancho de reflejo): un mecanismo que activa <strong class="text-neutral-100">en el momento</strong> ante un disparador peligroso. El ejemplo del autor: si intentas <strong class="text-neutral-100">subir algo a GitHub con PII</strong> — número de identidad (SIN), tarjeta de crédito: el reflejo <strong class="text-neutral-100">bloquea de inmediato</strong> y ves "acción bloqueada".</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-3-t4-p1">El caso más clásico de gancho es el <strong class="text-blue-400">reflex hook</strong> (gancho de reflejo): un mecanismo que activa <strong class="text-neutral-100">en el momento</strong> ante un disparador peligroso. El ejemplo del autor: si intentas <strong class="text-neutral-100">subir algo a GitHub con PII</strong> — número de identidad (SIN), tarjeta de crédito: el reflejo <strong class="text-neutral-100">bloquea de inmediato</strong> y ves "acción bloqueada".</p>
 <div class="bg-dark-800 border border-blue-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-blue-400 font-semibold mb-1">🌱 ¿Nuevo aquí?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m2-3-t4-p2"><strong>PII</strong> (<em>Información de identificación personal</em>) es cualquier dato que te identifica: CPF/SIN, número de tarjeta, certificados. <strong>Push a GitHub</strong> = enviar tus archivos a un repositorio remoto en la nube. Juntando ambas cosas: un push con PII puede filtrar datos sensibles públicamente; exactamente lo que el reflex hook impide.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m2-3-t4-p2"><strong>PII</strong> (<em>Información de identificación personal</em>) es cualquier dato que te identifica: CPF/SIN, número de tarjeta, certificados. <strong>Push a GitHub</strong> = enviar tus archivos a un repositorio remoto en la nube. Juntando ambas cosas: un push con PII puede filtrar datos sensibles públicamente; exactamente lo que el reflex hook impide.</p>
 </div>
 <div class="bg-sky-900/20 rounded-xl border border-sky-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-sky-400 mb-2 flex items-center"><span class="mr-2">🛟</span> Reflejos, no memoria</h3>
 <p class="text-neutral-300 text-sm">La gracia del reflejo es no depender de que el modelo recuerde. Aunque el OS "olvide" la regla en el fondo de una sesión larga, el gancho sigue vigilando. Es la diferencia entre <em>pedir</em> cuidado y <em>garantizar</em> cuidado.</p>
 </div>
 <h3 class="text-lg font-semibold text-blue-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m2-3-t4-p3">Porque los errores más costosos son los silenciosos, como una filtración de PII que solo descubres después. Un hook reflexivo convierte "espero que no pase" en "no puede pasar". Es la capa que permite que el OS sea seguro para tareas reales con datos sensibles.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-3-t4-p3">Porque los errores más costosos son los silenciosos, como una filtración de PII que solo descubres después. Un hook reflexivo convierte "espero que no pase" en "no puede pasar". Es la capa que permite que el OS sea seguro para tareas reales con datos sensibles.</p>
 <h3 class="text-lg font-semibold text-blue-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Reflex hook</div><div class="text-xs text-neutral-400">se activa de inmediato</div></div>
@@ -582,29 +582,29 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Reflejo &gt; memoria</div><div class="text-xs text-neutral-400">no depende del modelo</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 5 -->
-<section class="mb-16" data-inema-topic="modulo-2-3#topico-5" id="topico-5" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-2-3#topico-5" id="topico-5" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span>
 <h2 class="text-2xl font-bold pt-1">⚙️ settings.json: prohibir comandos de escritura</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m2-3-t5-p1">El harness incluye de fábrica un archivo <span class="font-mono text-sm">settings.json</span>. Ahí creas ganchos de permiso: pídele a Claude Code que <strong class="text-blue-400">prohibir comandos de escritura</strong> — por ejemplo, <strong class="text-neutral-100">nunca escribir en una tabla específica de la base de datos</strong> — <strong class="text-neutral-100">salvo override explícito</strong>. Añade esos comandos a una lista de bloqueo de Bash y listo: la escritura peligrosa queda prohibida por defecto.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-3-t5-p1">El harness incluye de fábrica un archivo <span class="font-mono text-sm">settings.json</span>. Ahí creas ganchos de permiso: pídele a Claude Code que <strong class="text-blue-400">prohibir comandos de escritura</strong> — por ejemplo, <strong class="text-neutral-100">nunca escribir en una tabla específica de la base de datos</strong> — <strong class="text-neutral-100">salvo override explícito</strong>. Añade esos comandos a una lista de bloqueo de Bash y listo: la escritura peligrosa queda prohibida por defecto.</p>
 <div class="bg-dark-800 border border-blue-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-blue-400 font-semibold mb-1">🌱 ¿Nuevo aquí?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m2-3-t5-p2">O <strong>Bash</strong> es la terminal desde la que el OS ejecuta comandos en tu computadora. El <span class="font-mono text-xs">settings.json</span> tiene una sección <span class="font-mono text-xs">permissions.deny</span> que <strong>rechaza</strong> ciertos comandos antes de que se ejecuten. <strong>Sobrescribir</strong> = una excepción que solo tú autorizas a propósito. Así, el valor predeterminado es seguro y el riesgo solo existe cuando tú lo decides.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m2-3-t5-p2">O <strong>Bash</strong> es la terminal desde la que el OS ejecuta comandos en tu computadora. El <span class="font-mono text-xs">settings.json</span> tiene una sección <span class="font-mono text-xs">permissions.deny</span> que <strong>rechaza</strong> ciertos comandos antes de que se ejecuten. <strong>Sobrescribir</strong> = una excepción que solo tú autorizas a propósito. Así, el valor predeterminado es seguro y el riesgo solo existe cuando tú lo decides.</p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
@@ -625,7 +625,7 @@
 </div>
 </div>
 <h3 class="text-lg font-semibold text-blue-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m2-3-t5-p3">Porque el <span class="font-mono text-sm">settings.json</span> es donde «nunca escribas aquí» deja de ser texto persuasivo y se convierte en una regla de máquina. Es el gancho más fácil de instalar y uno de los que más rinden: protege tus datos de un solo comando descuidado.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-3-t5-p3">Porque el <span class="font-mono text-sm">settings.json</span> es donde «nunca escribas aquí» deja de ser texto persuasivo y se convierte en una regla de máquina. Es el gancho más fácil de instalar y uno de los que más rinden: protege tus datos de un solo comando descuidado.</p>
 <h3 class="text-lg font-semibold text-blue-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">settings.json</div><div class="text-xs text-neutral-400">viene de fábrica</div></div>
@@ -634,26 +634,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Override guardado</div><div class="text-xs text-neutral-400">excepción tuya</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 6 -->
-<section class="mb-16" data-inema-topic="modulo-2-3#topico-6" id="topico-6" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-2-3#topico-6" id="topico-6" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span>
 <h2 class="text-2xl font-bold pt-1">🔍 Hook pre-commit de PII</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m2-3-t6-p1">Un hermano del reflex hook es el <strong class="text-blue-400">pre-commit hook</strong>: un verificador que se ejecuta <strong class="text-neutral-100">antes de cada commit</strong> y le da una última revisión. El uso del autor: cada vez que algo se va a enviar a GitHub, el pre-commit <strong class="text-neutral-100">lo verifica dos veces</strong> si ese contenido no tiene nada específico de esa persona —PII—. Si lo hay, se bloquea el commit.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-3-t6-p1">Un hermano del reflex hook es el <strong class="text-blue-400">pre-commit hook</strong>: un verificador que se ejecuta <strong class="text-neutral-100">antes de cada commit</strong> y le da una última revisión. El uso del autor: cada vez que algo se va a enviar a GitHub, el pre-commit <strong class="text-neutral-100">lo verifica dos veces</strong> si ese contenido no tiene nada específico de esa persona —PII—. Si lo hay, se bloquea el commit.</p>
 <!-- SVG B: pre-commit barra PII no caminho do GitHub -->
 <div class="rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
 <svg aria-label="El hook pre-commit en el flujo de GitHub: el commit pasa por un verificador; un archivo limpio sigue a GitHub, mientras que un archivo con PII se bloquea y se devuelve con el aviso de acción bloqueada." class="w-full h-auto" role="img" viewbox="0 0 820 220">
@@ -684,7 +684,7 @@
 </div>
 <p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-blue-400">Cómo leer:</strong> cada commit pasa por el verificador (cian). El archivo limpio sigue a GitHub (verde); el archivo con PII se bloquea (rojo) y se devuelve. Se realiza la copia de seguridad, pero solo de lo que es seguro.</p>
 <h3 class="text-lg font-semibold text-blue-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m2-3-t6-p2">Porque querrás versionar y respaldar el OS en GitHub (Trilha 5), y un respaldo sin protección es una puerta para las filtraciones. El pre-commit de PII es el gancho que te permite respaldar con tranquilidad: garantiza que lo sensible nunca cruce la frontera, en combinación con el <span class="font-mono text-sm">.gitignore</span> de lo que es privado.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-3-t6-p2">Porque querrás versionar y respaldar el OS en GitHub (Trilha 5), y un respaldo sin protección es una puerta para las filtraciones. El pre-commit de PII es el gancho que te permite respaldar con tranquilidad: garantiza que lo sensible nunca cruce la frontera, en combinación con el <span class="font-mono text-sm">.gitignore</span> de lo que es privado.</p>
 <h3 class="text-lg font-semibold text-blue-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Pre-commit</div><div class="text-xs text-neutral-400">ejecuta antes de enviar</div></div>
@@ -693,26 +693,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">+ .gitignore</div><div class="text-xs text-neutral-400">doble cerco</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 7 -->
-<section class="mb-16" data-inema-topic="modulo-2-3#topico-7" id="topico-7" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-2-3#topico-7" id="topico-7" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">7</span>
 <h2 class="text-2xl font-bold pt-1">🧪 Done-check: el peor error → never-rule + 1 reflejo</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m2-3-t7-p1">El criterio para dar por terminada esta capa es simple y poderoso: piensa en el <strong class="text-blue-400">peor error posible</strong> de tu dominio y asegúrate de que esté escrito como una <strong class="text-neutral-100">regla de nunca clara</strong> en <span class="font-mono text-sm">rules/never.md</span> — y que hayas identificado <strong class="text-neutral-100">al menos 1 reflejo automático</strong> (gancho) para lo que más duele.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-3-t7-p1">El criterio para dar por terminada esta capa es simple y poderoso: piensa en el <strong class="text-blue-400">peor error posible</strong> de tu dominio y asegúrate de que esté escrito como una <strong class="text-neutral-100">regla de nunca clara</strong> en <span class="font-mono text-sm">rules/never.md</span> — y que hayas identificado <strong class="text-neutral-100">al menos 1 reflejo automático</strong> (gancho) para lo que más duele.</p>
 <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">✅</span> El done-check en 3 pasos</h3>
 <div class="space-y-4">
@@ -735,7 +735,7 @@
 <p class="text-neutral-300 text-sm">Escribir la never-rule y creer que terminaste es la trampa. Una regla es una sugerencia; si el peor error es irreversible, <strong class="text-neutral-100">necesita</strong> de un reflejo determinista encima. Regla + reflejo = la doble barrera que realmente protege.</p>
 </div>
 <h3 class="text-lg font-semibold text-blue-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m2-3-t7-p2">Porque es un criterio aplicable que puedes usar en cualquier ámbito en 5 minutos. Te obliga a hacer la pregunta correcta ("¿qué no puede fallar?") y a dar la respuesta en la medida justa (texto para lo demás, gancho para lo irreversible). Es exactamente el done-check que el <span class="font-mono text-sm">/os-coach</span> te lo cobra en la Trilha 4.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-3-t7-p2">Porque es un criterio aplicable que puedes usar en cualquier ámbito en 5 minutos. Te obliga a hacer la pregunta correcta ("¿qué no puede fallar?") y a dar la respuesta en la medida justa (texto para lo demás, gancho para lo irreversible). Es exactamente el done-check que el <span class="font-mono text-sm">/os-coach</span> te lo cobra en la Trilha 4.</p>
 <h3 class="text-lg font-semibold text-blue-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Peor error</div><div class="text-xs text-neutral-400">lo irreversible</div></div>
@@ -744,26 +744,26 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Doble barrera</div><div class="text-xs text-neutral-400">regla + reflejo</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 8 (PRÁTICO — copy-run) -->
-<section class="mb-16" data-inema-topic="modulo-2-3#topico-8" id="topico-8" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-2-3#topico-8" id="topico-8" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">8</span>
 <h2 class="text-2xl font-bold pt-1">⚡ Práctico: settings.json con deny de escritura</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m2-3-t8-p1">Hora de instalar una puerta con llave de verdad. Abajo hay un <span class="font-mono text-sm">.claude/settings.json</span> <strong class="text-blue-400">copy-run</strong>: él <strong class="text-neutral-100">niega</strong> comandos de escritura/destructivos de Bash (gancho de permisos) y agrega un <strong class="text-neutral-100">PreToolUse hook</strong> que bloquea las escrituras en la base de datos salvo que se indique lo contrario. Cambia solo los fragmentos entre <span class="font-mono text-xs text-blue-400">&lt;corchetes&gt;</span>.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-3-t8-p1">Hora de instalar una puerta con llave de verdad. Abajo hay un <span class="font-mono text-sm">.claude/settings.json</span> <strong class="text-blue-400">copy-run</strong>: él <strong class="text-neutral-100">niega</strong> comandos de escritura/destructivos de Bash (gancho de permisos) y agrega un <strong class="text-neutral-100">PreToolUse hook</strong> que bloquea las escrituras en la base de datos salvo que se indique lo contrario. Cambia solo los fragmentos entre <span class="font-mono text-xs text-blue-400">&lt;corchetes&gt;</span>.</p>
 <div class="bg-dark-800 border border-blue-500/30 rounded-xl p-5 mb-4">
 <p class="text-sm font-semibold text-blue-400 mb-1">🎯 Objetivo</p>
 <p class="text-sm text-neutral-300">Terminar esta sección con un gancho determinístico real: el OS rechaza físicamente los comandos de escritura peligrosos, sin depender de «recordar» la regla.</p>
@@ -813,7 +813,7 @@
 <p class="text-neutral-300 text-sm">Nada de esto depende de que el modelo "decida" obedecer: el <span class="font-mono text-xs">deny</span> e o <span class="font-mono text-xs">exit 2</span> del hook es código que se ejecuta <strong class="text-neutral-100">antes</strong> del comando en ejecución. Es la puerta cerrada del Tema 2, ahora en un archivo. <em>Ejemplo ilustrativo: ajusta los comandos y el patrón a tu harness y base de datos.</em></p>
 </div>
 <h3 class="text-lg font-semibold text-blue-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m2-3-t8-p2">Porque transforma toda la teoría de las barreras en protección real, en minutos. Con este archivo ya tienes el "1 reflejo" del done-check del Tema 7, y la base lista para los OS de producción de Trilha 5, donde el dinero y los datos sensibles hacen que esto sea obligatorio.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-3-t8-p2">Porque transforma toda la teoría de las barreras en protección real, en minutos. Con este archivo ya tienes el "1 reflejo" del done-check del Tema 7, y la base lista para los OS de producción de Trilha 5, donde el dinero y los datos sensibles hacen que esto sea obligatorio.</p>
 <h3 class="text-lg font-semibold text-blue-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">permissions.deny</div><div class="text-xs text-neutral-400">rechaza comandos</div></div>
@@ -822,32 +822,32 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Sobrescribir</div><div class="text-xs text-neutral-400">solo cuando quieres</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
 </section>
-<section class="mb-16" data-inema-topic="modulo-2-3#topico-9" id="topico-9" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-2-3#topico-9" id="topico-9" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">9</span>
 <h2 class="text-2xl font-bold pt-1">🧱 Cercas que aprenden: mods, niveles N0–N4, FALHAS y LIMITES</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m2-3-t9-p1">Las reglas y los hooks pueden <strong class="text-blue-400">aprender</strong>. Un hook real avisa en las franjas de contexto y pide el handoff. Los <strong class="text-neutral-100">mods</strong> de Claude Code son accesorios que puedes activar y desactivar: el kit <a class="text-primary hover:underline" href="https://inematds.github.io/inema-mods/guia/" rel="noopener" target="_blank">inema-mods</a> tiene 18 mods en portugués (protecciones contra daños, panel de contexto, recibo de lo que se creó). Consulta también la sección <a class="text-primary hover:underline" href="https://eventos.inema.pro/mods/" rel="noopener" target="_blank">eventos.inema.pro/mods</a>.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-3-t9-p1">Las reglas y los hooks pueden <strong class="text-blue-400">aprender</strong>. Un hook real avisa en las franjas de contexto y pide el handoff. Los <strong class="text-neutral-100">mods</strong> de Claude Code son accesorios que puedes activar y desactivar: el kit <a class="text-primary hover:underline" href="https://linnoff88-dev.github.io/arckhe-/guia/" rel="noopener" target="_blank">ARCKHÉ-mods</a> tiene 18 mods en portugués (protecciones contra daños, panel de contexto, recibo de lo que se creó). Consulta también la sección <a class="text-primary hover:underline" href="https://eventos.ARCKHÉ.pro/mods/" rel="noopener" target="_blank">eventos.ARCKHÉ.pro/mods</a>.</p>
 <div class="bg-dark-800 border border-blue-500/30 rounded-xl p-5 mb-4">
 <p class="text-sm font-semibold text-blue-400 mb-1">🎯 Objetivo</p>
 <p class="text-sm text-neutral-300">Hooks y mods que protegen, niveles de permiso N0–N4 y dos registros (FALHAS.md y LIMITES.md) que convierten tropiezos en barreras.</p>
 </div>
 <div class="bg-dark-800 border border-blue-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-blue-400 font-semibold mb-1">🌱 ¿Nuevo aquí?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m2-3-t9-p2">Los niveles son como la llave de la casa. N0: la persona visitante solo conversa. N4: la persona de confianza entra, resuelve y ni siquiera avisa. Cuanto más a la derecha, más necesitas confiar. El INEMA Agent Runtime (<a class="text-primary hover:underline" href="https://inematds.github.io/inema-agent-runtime/guia/" rel="noopener" target="_blank">guía</a>) asigna un nivel por acción.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m2-3-t9-p2">Los niveles son como la llave de la casa. N0: la persona visitante solo conversa. N4: la persona de confianza entra, resuelve y ni siquiera avisa. Cuanto más a la derecha, más necesitas confiar. El ARCKHÉ Agent Runtime (<a class="text-primary hover:underline" href="https://linnoff88-dev.github.io/arckhe-/guia/" rel="noopener" target="_blank">guía</a>) asigna un nivel por acción.</p>
 </div>
 <div class="overflow-x-auto mb-4"><table class="w-full text-sm text-neutral-300 border border-dark-600 rounded-lg">
 <thead><tr class="bg-dark-700/50 text-blue-400"><th class="text-left p-2">Nivel</th><th class="text-left p-2">Qué hace el agente</th></tr></thead>
@@ -870,7 +870,7 @@ LIMITES.md (lo que bloqueó la herramienta)
 | fecha | qué intenté | qué lo bloqueó | alternativa | estado |</pre>
 </div>
 <h3 class="text-lg font-semibold text-blue-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m2-3-t9-p3">Porque un error registrado deja de ser cuestión de suerte. <span class="font-mono text-sm">FALHAS.md</span> guarda <strong class="text-neutral-100">una línea por fallo</strong>; después de unas 10 líneas, el patrón aparece y aplicas la protección adecuada en vez de reconstruirlo todo. <span class="font-mono text-sm">LIMITES.md</span> guarda lo que bloquearon la herramienta, el permiso o la cuota, con la alternativa y el estado. Y se aplica la regla de oro: <strong class="text-neutral-100">ninguna API sin autorización explícita; tener una clave no es tener permiso</strong>.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-3-t9-p3">Porque un error registrado deja de ser cuestión de suerte. <span class="font-mono text-sm">FALHAS.md</span> guarda <strong class="text-neutral-100">una línea por fallo</strong>; después de unas 10 líneas, el patrón aparece y aplicas la protección adecuada en vez de reconstruirlo todo. <span class="font-mono text-sm">LIMITES.md</span> guarda lo que bloquearon la herramienta, el permiso o la cuota, con la alternativa y el estado. Y se aplica la regla de oro: <strong class="text-neutral-100">ninguna API sin autorización explícita; tener una clave no es tener permiso</strong>.</p>
 <h3 class="text-lg font-semibold text-blue-400 mb-3">Conceptos clave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Mods</div><div class="text-xs text-neutral-400">activar y desactivar</div></div>
@@ -879,11 +879,11 @@ LIMITES.md (lo que bloqueó la herramienta)
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">LIMITES.md</div><div class="text-xs text-neutral-400">qué lo bloqueó</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como leído</span>
-<span class="inema-label-done">Leído</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como leído</span>
+<span class="ARCKHÉ-label-done">Leído</span>
 </button>
 </div>
 </div>
@@ -916,7 +916,7 @@ LIMITES.md (lo que bloqueó la herramienta)
 </main>
 <footer class="border-t border-dark-600 py-8 mt-8">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Ingeniería de AIOS · INEMA.CLUB — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a></p>
+<p>Ingeniería de AIOS · ARCKHÉ AI — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
 </div>
 </footer>
 <!-- SCRIPTS NÚCLEO v1 -->
@@ -942,15 +942,15 @@ LIMITES.md (lo que bloqueó la herramienta)
       if (themeToggle) themeToggle.addEventListener('click', function () {
         html.classList.toggle('dark'); var nowDark = html.classList.contains('dark'); html.style.colorScheme = nowDark ? 'dark' : 'light';
         try { localStorage.setItem('theme', nowDark ? 'dark' : 'light'); } catch (e) {}
-        try { var p = JSON.parse(localStorage.getItem('inema.prefs') || '{}'); p.theme = nowDark ? 'inema-dark' : 'claro'; localStorage.setItem('inema.prefs', JSON.stringify(p)); } catch (e) {}
+        try { var p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}'); p.theme = nowDark ? 'ARCKHÉ-dark' : 'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); } catch (e) {}
         sync();
       });
     })();
   </script>
-<!-- learn.js + INEMA.init() POR ÚLTIMO (autoResume rola ao último ponto) -->
+<!-- learn.js + ARCKHÉ.init() POR ÚLTIMO (autoResume rola ao último ponto) -->
 <script src="../../../assets/learn.js"></script>
 <script>
-    if (window.INEMA && typeof window.INEMA.init === 'function') { window.INEMA.init({ autoResume: true }); }
+    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init({ autoResume: true }); }
   </script>
 </body>
 </html>

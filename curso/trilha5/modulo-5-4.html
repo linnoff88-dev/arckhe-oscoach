@@ -4,29 +4,29 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="oscoach" name="inema-course"/>
+<meta content="oscoach" name="ARCKHÉ-course"/>
 <title>Módulo 5.4 · Content OS | AIOS</title>
 <!-- ANTI-FOUC (Erro #18) -->
 <script>
   (function () {
     try {
       var html = document.documentElement;
-      var DEF = { theme: 'inema-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
+      var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('ARCKHÉ.prefs');
         if (raw) { var parsed = JSON.parse(raw); if (parsed && typeof parsed === 'object') { for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k]; } }
-        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'inema-dark'; }
+        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'ARCKHÉ-dark'; }
       } catch (e) { p = clone(DEF); }
-      var THEMES = { 'inema-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
-      var t = THEMES[p.theme] || THEMES['inema-dark'];
+      var THEMES = { 'ARCKHÉ-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['ARCKHÉ-dark'];
       if (t.dark === true) html.classList.add('dark'); else if (t.dark === false) html.classList.remove('dark');
       if (t.attr) html.setAttribute('data-theme', t.attr); else html.removeAttribute('data-theme');
       html.style.colorScheme = (t.cs ? t.cs : (html.classList.contains('dark') ? 'dark' : 'light'));
       html.setAttribute('data-font', p.font || 'inter'); html.setAttribute('data-accent', p.accent || 'emerald');
       var s = html.style, scale = (+p.fontScale || 100);
-      s.setProperty('--inema-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
+      s.setProperty('--ARCKHÉ-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
       s.setProperty('--measure', (+p.lineWidth || 68) + 'ch'); s.setProperty('--lh-body', (+p.leading || 1.7).toString());
       var fam = p.font === 'system' ? 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' : (p.font === 'leitura' ? '"Atkinson Hyperlegible", "Inter", system-ui, sans-serif' : '"Inter", system-ui, sans-serif');
       s.setProperty('--font-body', fam);
@@ -37,7 +37,7 @@
   })();
   </script>
 <!-- MANIFESTO (idêntico em toda página — Erro #28) -->
-<script data-inema-manifest="" type="application/json">
+<script data-ARCKHÉ-manifest="" type="application/json">
 {
   "course": "oscoach",
   "tracks": [
@@ -152,8 +152,8 @@
     }
   </style>
 <link href="../../assets/learn.css" rel="stylesheet"/>
-<link href="https://inematds.github.io/oscoach/curso/trilha5/modulo-5-4.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/oscoach/en/curso/trilha5/modulo-5-4.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/oscoach/es/curso/trilha5/modulo-5-4.html" hreflang="es" rel="alternate"/><link href="https://inematds.github.io/oscoach/curso/trilha5/modulo-5-4.html" hreflang="x-default" rel="alternate"/><link href="https://inematds.github.io/oscoach/curso/trilha5/modulo-5-4.html" rel="canonical"/></head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha5/modulo-5-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha5/modulo-5-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha5/modulo-5-4.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/en/curso/trilha5/modulo-5-4.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha5/modulo-5-4.html" hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha5/modulo-5-4.html" hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha5/modulo-5-4.html" rel="canonical"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-4.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha5/modulo-5-4.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha5/modulo-5-4.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <!-- NAV (curso/trilhaN/ — T5 ATIVA) -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -164,7 +164,7 @@
 <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">AIOS</span>
 </a>
 <span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a>
 </div>
 <div class="flex items-center gap-1 sm:gap-1.5">
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors whitespace-nowrap" href="../trilha1/index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentos</span></a>
@@ -173,39 +173,39 @@
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors whitespace-nowrap" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Passo a passo</span></a>
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10 whitespace-nowrap" href="index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Avançado</span></a>
 <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
-<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-inema-journey-open="" type="button">
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
 <span aria-hidden="true">◷</span><span class="hidden md:inline">Minha jornada</span>
-<span class="inema-journey-badge" data-count="0" data-inema-journey-badge=""></span>
+<span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
 </button>
 <div class="relative">
-<button aria-expanded="false" class="inema-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-inema-appearance-toggle="#inema-appearance-panel" type="button">
+<button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-ARCKHÉ-appearance-toggle="#ARCKHÉ-appearance-panel" type="button">
 <span aria-hidden="true">◑</span><span class="hidden md:inline">Aparência</span>
 </button>
-<div class="inema-appearance-pop right-0" data-inema-appearance="" id="inema-appearance-panel">
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tema</span>
-<div class="inema-segment"><button data-inema-set-theme="inema-dark" type="button">Escuro</button><button data-inema-set-theme="claro" type="button">Claro</button><button data-inema-set-theme="sepia" type="button">Sépia</button></div>
-<div class="inema-segment"><button data-inema-set-theme="foco" type="button">Foco</button><button data-inema-set-theme="contraste" type="button">Alto contraste</button></div>
+<div class="ARCKHÉ-appearance-pop right-0" data-ARCKHÉ-appearance="" id="ARCKHÉ-appearance-panel">
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Escuro</button><button data-ARCKHÉ-set-theme="claro" type="button">Claro</button><button data-ARCKHÉ-set-theme="sepia" type="button">Sépia</button></div>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="foco" type="button">Foco</button><button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Fonte</span>
-<div class="inema-segment"><button data-inema-set-font="inter" type="button">Inter</button><button data-inema-set-font="system" type="button">Sistema</button><button data-inema-set-font="leitura" type="button">Leitura</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fonte</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-font="inter" type="button">Inter</button><button data-ARCKHÉ-set-font="system" type="button">Sistema</button><button data-ARCKHÉ-set-font="leitura" type="button">Leitura</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tamanho</span>
-<div class="inema-segment"><button data-inema-set-fontscale="100" type="button">A</button><button data-inema-set-fontscale="112" type="button">A+</button><button data-inema-set-fontscale="125" type="button">A++</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamanho</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-fontscale="100" type="button">A</button><button data-ARCKHÉ-set-fontscale="112" type="button">A+</button><button data-ARCKHÉ-set-fontscale="125" type="button">A++</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Largura</span>
-<div class="inema-segment"><button data-inema-set-linewidth="60" type="button">Estreito</button><button data-inema-set-linewidth="68" type="button">Médio</button><button data-inema-set-linewidth="75" type="button">Largo</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Largura</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-linewidth="60" type="button">Estreito</button><button data-ARCKHÉ-set-linewidth="68" type="button">Médio</button><button data-ARCKHÉ-set-linewidth="75" type="button">Largo</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Entrelinha</span>
-<div class="inema-segment"><button data-inema-set-leading="1.45" type="button">Compacto</button><button data-inema-set-leading="1.7" type="button">Confortável</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entrelinha</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button><button data-ARCKHÉ-set-leading="1.7" type="button">Confortável</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Acento</span>
-<div class="inema-accent-grid">
-<button aria-label="Acento esmeralda" data-inema-set-accent="emerald" type="button"></button>
-<button aria-label="Acento azul" data-inema-set-accent="blue" type="button"></button>
-<button aria-label="Acento roxo" data-inema-set-accent="purple" type="button"></button>
-<button aria-label="Acento âmbar" data-inema-set-accent="amber" type="button"></button>
-<button aria-label="Acento teal" data-inema-set-accent="teal" type="button"></button>
-<button aria-label="Acento rosa" data-inema-set-accent="rose" type="button"></button>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span>
+<div class="ARCKHÉ-accent-grid">
+<button aria-label="Acento esmeralda" data-ARCKHÉ-set-accent="emerald" type="button"></button>
+<button aria-label="Acento azul" data-ARCKHÉ-set-accent="blue" type="button"></button>
+<button aria-label="Acento roxo" data-ARCKHÉ-set-accent="purple" type="button"></button>
+<button aria-label="Acento âmbar" data-ARCKHÉ-set-accent="amber" type="button"></button>
+<button aria-label="Acento teal" data-ARCKHÉ-set-accent="teal" type="button"></button>
+<button aria-label="Acento rosa" data-ARCKHÉ-set-accent="rose" type="button"></button>
 </div>
 </div>
 </div>
@@ -218,7 +218,7 @@
 </div>
 </div>
 </nav>
-<main data-inema-module="5-4" data-inema-track="5" id="conteudo">
+<main data-ARCKHÉ-module="5-4" data-ARCKHÉ-track="5" id="conteudo">
 <!-- BREADCRUMB -->
 <nav aria-label="Trilha de navegaçêo" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
 <div class="flex items-center space-x-2 text-sm text-neutral-400">
@@ -240,8 +240,8 @@
 <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Prático</div><div class="text-xs text-neutral-400">Tipo</div></div>
 </div>
 <div class="flex items-center gap-3 mt-8">
-<div aria-label="Progresso do módulo 5.4" class="inema-ring" data-inema-meter="modulo:5-4"><span class="inema-ring__value" data-inema-meter-pct="">0%</span></div>
-<div class="inema-meter-label" data-inema-meter="modulo:5-4"><strong data-inema-meter-frac="">0 de 0</strong> tópicos lidos · <span data-inema-section-counter="">Seçêo 1 de 7</span></div>
+<div aria-label="Progresso do módulo 5.4" class="ARCKHÉ-ring" data-ARCKHÉ-meter="modulo:5-4"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
+<div class="ARCKHÉ-meter-label" data-ARCKHÉ-meter="modulo:5-4"><strong data-ARCKHÉ-meter-frac="">0 de 0</strong> tópicos lidos · <span data-ARCKHÉ-section-counter="">Seçêo 1 de 7</span></div>
 </div>
 </div>
 </header>
@@ -249,33 +249,33 @@
 <div class="lg:flex lg:gap-10">
 <!-- TOC sticky + scrollspy -->
 <aside class="hidden lg:block lg:w-56 flex-shrink-0">
-<nav aria-label="Índice da página" class="sticky top-20 self-start" data-inema-toc="">
+<nav aria-label="Índice da página" class="sticky top-20 self-start" data-ARCKHÉ-toc="">
 <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">Neste módulo</p>
 <ol class="space-y-1 text-sm">
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-1">1. A pizza equilibrada</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-2">2. Engenharia reversa</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-3">3. Fábrica de títulos</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-4">4. Briefs de thumbnail</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-5">5. Repurpose</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-6">6. Produtor + orquestrador</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-7">7. Regras no-hype</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-1">1. A pizza equilibrada</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-2">2. Engenharia reversa</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-3">3. Fábrica de títulos</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-4">4. Briefs de thumbnail</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-5">5. Repurpose</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-6">6. Produtor + orquestrador</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-7">7. Regras no-hype</a></li>
 </ol>
 </nav>
 </aside>
 <!-- ARTIGO -->
-<article class="inema-prose flex-1 min-w-0">
+<article class="ARCKHÉ-prose flex-1 min-w-0">
 <h2 class="text-2xl font-bold mb-8">Conteúdo detalhado</h2>
 <!-- TÓPICO 1 -->
-<section class="mb-16" data-inema-topic="modulo-5-4#topico-1" id="topico-1" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-4#topico-1" id="topico-1" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">1</span>
 <h2 class="text-2xl font-bold pt-1">🍕 A pizza do Content OS: equilibrada</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-4-t1-p1">No Tax OS o contexto pesava ~34%; no Sales OS, ferramentas e skills mandavam. No <strong class="text-teal-400">Content OS a pizza fica equilibrada</strong>: nenhuma camada domina sozinha. Contexto e habilidades carregam o peso, agentes orquestram, e as regras &amp; ganchos — que costumam vir por último — entram para proteger a <strong class="text-neutral-100">sua voz</strong> do hype automático.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-4-t1-p1">No Tax OS o contexto pesava ~34%; no Sales OS, ferramentas e skills mandavam. No <strong class="text-teal-400">Content OS a pizza fica equilibrada</strong>: nenhuma camada domina sozinha. Contexto e habilidades carregam o peso, agentes orquestram, e as regras &amp; ganchos — que costumam vir por último — entram para proteger a <strong class="text-neutral-100">sua voz</strong> do hype automático.</p>
 <!-- SVG A: distribuiçêo equilibrada (barra das 6 camadas) -->
 <div class="rounded-2xl border border-teal-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
 <svg aria-label="Distribuiçêo das 6 camadas no Content OS: Contexto 22%, Habilidades 22%, Agentes 16%, Ferramentas 14%, Regras 14% e Identidade 12% — uma pizza equilibrada, sem uma camada dominante." class="w-full h-auto" role="img" viewbox="0 0 760 250">
@@ -317,7 +317,7 @@
 <p class="text-neutral-300 text-sm">Como em todo OS: <strong class="text-neutral-100">qual camada importa mais aqui?</strong> e <strong class="text-neutral-100">o que apodrece mais rápido?</strong>. No conteúdo, o que apodrece rápido é o <strong>contexto de tendências</strong> (o que está em alta muda toda semana); o que é estável é a <strong>sua voz</strong> — por isso ela vira regra, nêo dado a re-coletar.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-4-t1-p2">Porque o equilíbrio te avisa que aqui nêo há atalho por uma única camada. Quem só empilha skills de geraçêo sem contexto de concorrentes produz conteúdo genérico; quem só pesquisa e nunca empacota nada vira analista, nêo criador. O Content OS rende quando as duas metades giram juntas.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-4-t1-p2">Porque o equilíbrio te avisa que aqui nêo há atalho por uma única camada. Quem só empilha skills de geraçêo sem contexto de concorrentes produz conteúdo genérico; quem só pesquisa e nunca empacota nada vira analista, nêo criador. O Content OS rende quando as duas metades giram juntas.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Equilíbrio</div><div class="text-xs text-neutral-400">nenhuma camada manda</div></div>
@@ -326,29 +326,29 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Duas metades</div><div class="text-xs text-neutral-400">pesquisa + produçêo</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 2 -->
-<section class="mb-16" data-inema-topic="modulo-5-4#topico-2" id="topico-2" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-4#topico-2" id="topico-2" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">2</span>
 <h2 class="text-2xl font-bold pt-1">🔬 Engenharia reversa dos concorrentes</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-4-t2-p1">O contexto do Content OS começa olhando para fora. Puxe os <strong class="text-teal-400">top 10 vídeos</strong> de cada concorrente do seu nicho e faça engenharia reversa: o <strong class="text-neutral-100">ritmo</strong>, o <strong class="text-neutral-100">ângulo</strong>, o <strong class="text-neutral-100">padrêo</strong> e a forma como eles <strong class="text-neutral-100">contam a história</strong> do vídeo. Some a isso uma varredura do que está em alta. Isso prepara o seu contexto e vira o compêndio que o OS lê na hora de criar.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-4-t2-p1">O contexto do Content OS começa olhando para fora. Puxe os <strong class="text-teal-400">top 10 vídeos</strong> de cada concorrente do seu nicho e faça engenharia reversa: o <strong class="text-neutral-100">ritmo</strong>, o <strong class="text-neutral-100">ângulo</strong>, o <strong class="text-neutral-100">padrêo</strong> e a forma como eles <strong class="text-neutral-100">contam a história</strong> do vídeo. Some a isso uma varredura do que está em alta. Isso prepara o seu contexto e vira o compêndio que o OS lê na hora de criar.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-4-t2-p2">Um <strong>compêndio</strong> (<span class="font-mono text-xs">substrate/compendium.md</span>) é a referência destilada que o OS realmente lê — nêo os dados brutos. Você varre dezenas de vídeos (o <strong>raw</strong>), e um modelo barato resume isso em <strong>nuggets</strong>: as poucas frases que valem. O harness lê o compêndio, nêo a montanha de transcrições.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-4-t2-p2">Um <strong>compêndio</strong> (<span class="font-mono text-xs">substrate/compendium.md</span>) é a referência destilada que o OS realmente lê — nêo os dados brutos. Você varre dezenas de vídeos (o <strong>raw</strong>), e um modelo barato resume isso em <strong>nuggets</strong>: as poucas frases que valem. O harness lê o compêndio, nêo a montanha de transcrições.</p>
 </div>
 <!-- SVG B: engenharia reversa -> compêndio -->
 <div class="rounded-2xl border border-teal-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
@@ -402,7 +402,7 @@
 </div>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-4-t2-p3">Porque é o que tira o seu conteúdo do achismo. Ao mapear o que funciona no nicho — e por quê — você decide com dado, nêo com inveja. E como tudo vira compêndio destilado, a próxima ideia já nasce com contexto, em vez de começar da folha em branco.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-4-t2-p3">Porque é o que tira o seu conteúdo do achismo. Ao mapear o que funciona no nicho — e por quê — você decide com dado, nêo com inveja. E como tudo vira compêndio destilado, a próxima ideia já nasce com contexto, em vez de começar da folha em branco.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Top 10 vídeos</div><div class="text-xs text-neutral-400">a amostra a destrinchar</div></div>
@@ -411,29 +411,29 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Hype vs legítimo</div><div class="text-xs text-neutral-400">qual jogo você joga</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 3 (PRÁTICO · copy-run) -->
-<section class="mb-16" data-inema-topic="modulo-5-4#topico-3" id="topico-3" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-4#topico-3" id="topico-3" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">3</span>
 <h2 class="text-2xl font-bold pt-1">🏭 Fábrica de títulos (com personas)</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-4-t3-p1">Esta é a skill-assinatura do Content OS: uma <strong class="text-teal-400">fábrica de títulos</strong> que gera centenas de candidatos, faz <strong class="text-neutral-100">A/B</strong> entre eles e — o pulo do gato — convoca <strong class="text-neutral-100">times de agentes vestindo as personas</strong> dos avatares mais comuns da sua audiência (por idade, por perfil). Cada persona dá feedback honesto: "está clickbait demais", "você promete demais", "vou abandonar no minuto dois porque você enrola". O resultado é um título testado contra quem de fato vai clicar.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-4-t3-p1">Esta é a skill-assinatura do Content OS: uma <strong class="text-teal-400">fábrica de títulos</strong> que gera centenas de candidatos, faz <strong class="text-neutral-100">A/B</strong> entre eles e — o pulo do gato — convoca <strong class="text-neutral-100">times de agentes vestindo as personas</strong> dos avatares mais comuns da sua audiência (por idade, por perfil). Cada persona dá feedback honesto: "está clickbait demais", "você promete demais", "vou abandonar no minuto dois porque você enrola". O resultado é um título testado contra quem de fato vai clicar.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-4-t3-p2">Uma <strong>persona</strong> aqui é um agente que finge ser um tipo de espectador seu (ex.: "iniciante cético", "dono de negócio sem tempo"). <strong>A/B</strong> é comparar duas opções para ver qual ganha. <strong>Avatar</strong> é o retrato do seguidor típico. Você nêo pergunta "qual título é bom?" no vácuo — pergunta para um júri que pensa como a sua audiência.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-4-t3-p2">Uma <strong>persona</strong> aqui é um agente que finge ser um tipo de espectador seu (ex.: "iniciante cético", "dono de negócio sem tempo"). <strong>A/B</strong> é comparar duas opções para ver qual ganha. <strong>Avatar</strong> é o retrato do seguidor típico. Você nêo pergunta "qual título é bom?" no vácuo — pergunta para um júri que pensa como a sua audiência.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3 flex items-center"><span class="mr-2">🎯</span> Objetivo do copy-run</h3>
 <p class="text-neutral-300 leading-relaxed mb-4 text-sm">Gerar dezenas de títulos para um vídeo e submetê-los a um júri de 3 personas da sua audiência, aplicando as suas regras anti-hype, e sair com 2 finalistas prontos para teste A/B.</p>
@@ -474,7 +474,7 @@ Nêo invente métricas de audiência; baseie as notas só nas personas que defin
 </ul>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-4-t3-p3">Porque o título decide se o vídeo é visto. Em vez de você adivinhar sozinho, a fábrica testa dezenas de opções contra um júri que imita a sua audiência real — e ainda filtra o hype antes de você se apaixonar por um título que vai te queimar. É escala com julgamento, nêo geraçêo no escuro.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-4-t3-p3">Porque o título decide se o vídeo é visto. Em vez de você adivinhar sozinho, a fábrica testa dezenas de opções contra um júri que imita a sua audiência real — e ainda filtra o hype antes de você se apaixonar por um título que vai te queimar. É escala com julgamento, nêo geraçêo no escuro.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Fábrica de títulos</div><div class="text-xs text-neutral-400">centenas, nêo 3</div></div>
@@ -483,29 +483,29 @@ Nêo invente métricas de audiência; baseie as notas só nas personas que defin
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Filtro no-hype</div><div class="text-xs text-neutral-400">corta o sensacional</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 4 -->
-<section class="mb-16" data-inema-topic="modulo-5-4#topico-4" id="topico-4" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-4#topico-4" id="topico-4" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">4</span>
 <h2 class="text-2xl font-bold pt-1">🖼️ Briefs de thumbnail</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-4-t4-p1">As thumbnails agora sêo geradas por IA, mas a parte que importa nêo é gerar — é o <strong class="text-teal-400">brief</strong>. O autor passa por dezenas de variações até achar a que combina título e imagem, <strong class="text-neutral-100">funciona no mobile</strong>, comunica o "TL;DR" do vídeo e — idealmente — mostra o <strong class="text-neutral-100">resultado/transformaçêo</strong> antes mesmo de o vídeo abrir. A skill de thumbnail empacota esse brief para você nêo recomeçar do zero a cada capa.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-4-t4-p1">As thumbnails agora sêo geradas por IA, mas a parte que importa nêo é gerar — é o <strong class="text-teal-400">brief</strong>. O autor passa por dezenas de variações até achar a que combina título e imagem, <strong class="text-neutral-100">funciona no mobile</strong>, comunica o "TL;DR" do vídeo e — idealmente — mostra o <strong class="text-neutral-100">resultado/transformaçêo</strong> antes mesmo de o vídeo abrir. A skill de thumbnail empacota esse brief para você nêo recomeçar do zero a cada capa.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-4-t4-p2"><strong>TL;DR</strong> ("too long; didn't read") é o resumo de uma linha: a ideia inteira do vídeo num relance. <strong>Thumbnail</strong> é a capa clicável. Um <strong>brief</strong> é o pedido estruturado que você dá ao gerador de imagem: o que mostrar, a emoçêo, o texto, o enquadramento — para a IA nêo chutar.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-4-t4-p2"><strong>TL;DR</strong> ("too long; didn't read") é o resumo de uma linha: a ideia inteira do vídeo num relance. <strong>Thumbnail</strong> é a capa clicável. Um <strong>brief</strong> é o pedido estruturado que você dá ao gerador de imagem: o que mostrar, a emoçêo, o texto, o enquadramento — para a IA nêo chutar.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-4">O que um bom brief de thumbnail trava</h3>
 <div class="space-y-6 mb-6">
@@ -527,7 +527,7 @@ Nêo invente métricas de audiência; baseie as notas só nas personas que defin
 <p class="text-neutral-300 text-sm">Peça ao OS para gerar o brief <strong class="text-neutral-100">junto</strong> com os títulos finalistas — assim a capa já nasce alinhada ao título que venceu o júri. Capa e título desencontrados é o erro nº1 de quem automatiza só metade.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-4-t4-p3">Porque a capa é o segundo filtro depois do título — e o que mais derruba a taxa de clique. Empacotar o brief numa skill garante que toda thumbnail respeite os mesmos critérios (mobile, TL;DR, transformaçêo), em vez de depender da sua inspiraçêo do dia.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-4-t4-p3">Porque a capa é o segundo filtro depois do título — e o que mais derruba a taxa de clique. Empacotar o brief numa skill garante que toda thumbnail respeite os mesmos critérios (mobile, TL;DR, transformaçêo), em vez de depender da sua inspiraçêo do dia.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Brief &gt; gerar</div><div class="text-xs text-neutral-400">o pedido é o ativo</div></div>
@@ -536,29 +536,29 @@ Nêo invente métricas de audiência; baseie as notas só nas personas que defin
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Transformaçêo</div><div class="text-xs text-neutral-400">o ganho antes do clique</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 5 -->
-<section class="mb-16" data-inema-topic="modulo-5-4#topico-5" id="topico-5" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-4#topico-5" id="topico-5" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">5</span>
 <h2 class="text-2xl font-bold pt-1">♻️ Motores de repurpose</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-4-t5-p1">Um vídeo nêo é um vídeo: é matéria-prima. Os <strong class="text-teal-400">motores de repurpose</strong> pegam o roteiro do YouTube e o transformam em <strong class="text-neutral-100">post de LinkedIn</strong>, e o conteúdo geral em <strong class="text-neutral-100">um recurso no Gumroad</strong>. Cada motor é uma skill que conhece o formato de destino — nêo é "traduzir", é re-embalar para a plataforma certa, mantendo a sua voz.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-4-t5-p1">Um vídeo nêo é um vídeo: é matéria-prima. Os <strong class="text-teal-400">motores de repurpose</strong> pegam o roteiro do YouTube e o transformam em <strong class="text-neutral-100">post de LinkedIn</strong>, e o conteúdo geral em <strong class="text-neutral-100">um recurso no Gumroad</strong>. Cada motor é uma skill que conhece o formato de destino — nêo é "traduzir", é re-embalar para a plataforma certa, mantendo a sua voz.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-4-t5-p2"><strong>Repurpose</strong> (reaproveitar) é transformar um conteúdo num formato novo para outra plataforma. <strong>Gumroad</strong> é uma loja para vender PDFs, templates e cursos. <strong>LinkedIn post</strong> tem ritmo próprio (gancho curto, quebras de linha). Um motor de repurpose é a skill que faz essa traduçêo de formato sozinha.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-4-t5-p2"><strong>Repurpose</strong> (reaproveitar) é transformar um conteúdo num formato novo para outra plataforma. <strong>Gumroad</strong> é uma loja para vender PDFs, templates e cursos. <strong>LinkedIn post</strong> tem ritmo próprio (gancho curto, quebras de linha). Um motor de repurpose é a skill que faz essa traduçêo de formato sozinha.</p>
 </div>
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
 <p class="text-xs text-neutral-500 mb-2 font-semibold">A cadeia de reaproveitamento — uma fonte, vários destinos</p>
@@ -587,7 +587,7 @@ Nêo invente métricas de audiência; baseie as notas só nas personas que defin
 </div>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-4-t5-p3">Porque é o maior multiplicador de alcance por hora trabalhada. A parte cara — pesquisar, roteirizar, gravar — já foi feita. Os motores de repurpose extraem 3 a 5 ativos extras de cada produçêo, sem você reescrever do zero para cada rede.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-4-t5-p3">Porque é o maior multiplicador de alcance por hora trabalhada. A parte cara — pesquisar, roteirizar, gravar — já foi feita. Os motores de repurpose extraem 3 a 5 ativos extras de cada produçêo, sem você reescrever do zero para cada rede.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">1 fonte, N destinos</div><div class="text-xs text-neutral-400">o vídeo é matéria-prima</div></div>
@@ -596,29 +596,29 @@ Nêo invente métricas de audiência; baseie as notas só nas personas que defin
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Alavanca</div><div class="text-xs text-neutral-400">alcance por hora</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 6 -->
-<section class="mb-16" data-inema-topic="modulo-5-4#topico-6" id="topico-6" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-4#topico-6" id="topico-6" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">6</span>
 <h2 class="text-2xl font-bold pt-1">🤖 Agentes: produtor + orquestrador</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-4-t6-p1">No topo, dois agentes. O <strong class="text-teal-400">produtor</strong> leva a ideia até a publicaçêo — escolhe quais skills chamar e em que ordem. O <strong class="text-teal-400">orquestrador</strong> cuida da escrita e da ediçêo, inclusive via <span class="font-mono text-sm">Descript CLI</span>, e fecha tudo num <strong class="text-neutral-100">care package</strong>: o pacote pronto que vai para o editor humano dar o acabamento. Lembre da ordem do curso: agentes só depois que contexto, skills e regras estêo sólidos.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-4-t6-p1">No topo, dois agentes. O <strong class="text-teal-400">produtor</strong> leva a ideia até a publicaçêo — escolhe quais skills chamar e em que ordem. O <strong class="text-teal-400">orquestrador</strong> cuida da escrita e da ediçêo, inclusive via <span class="font-mono text-sm">Descript CLI</span>, e fecha tudo num <strong class="text-neutral-100">care package</strong>: o pacote pronto que vai para o editor humano dar o acabamento. Lembre da ordem do curso: agentes só depois que contexto, skills e regras estêo sólidos.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-4-t6-p2">Uma <strong>CLI</strong> (interface de linha de comando) é um programa que você opera por comandos de texto — o agente consegue chamar a <strong>Descript CLI</strong> para editar vídeo sem clicar em nada. Um <strong>care package</strong> é o entregável organizado (cortes, legendas, notas) que o agente prepara para o editor humano finalizar.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-4-t6-p2">Uma <strong>CLI</strong> (interface de linha de comando) é um programa que você opera por comandos de texto — o agente consegue chamar a <strong>Descript CLI</strong> para editar vídeo sem clicar em nada. Um <strong>care package</strong> é o entregável organizado (cortes, legendas, notas) que o agente prepara para o editor humano finalizar.</p>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><div class="text-2xl mb-2">🎯</div><div class="font-semibold mb-1">Produtor</div><p class="text-xs text-neutral-400">Da ideia à publicaçêo. Decide quais skills chamar (títulos, thumbnail, repurpose) e em que sequência.</p></div>
@@ -629,7 +629,7 @@ Nêo invente métricas de audiência; baseie as notas só nas personas que defin
 <p class="text-neutral-300 text-sm">Esses agentes só funcionam porque as camadas debaixo existem: o compêndio de concorrentes (contexto), a fábrica de títulos e o repurpose (skills), e as regras no-hype (cercas). Promover um agente antes disso é "contratar um gerente sem ter equipe" — ele nêo tem o que orquestrar.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-4-t6-p3">Porque é o que transforma skills soltas em uma linha de produçêo. Com produtor e orquestrador, você comanda "novo vídeo sobre X" e o OS encadeia pesquisa, títulos, capa e cortes — entregando um pacote que o editor só polui. Você sai do operacional e fica na direçêo.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-4-t6-p3">Porque é o que transforma skills soltas em uma linha de produçêo. Com produtor e orquestrador, você comanda "novo vídeo sobre X" e o OS encadeia pesquisa, títulos, capa e cortes — entregando um pacote que o editor só polui. Você sai do operacional e fica na direçêo.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Produtor</div><div class="text-xs text-neutral-400">ideia → publicaçêo</div></div>
@@ -638,29 +638,29 @@ Nêo invente métricas de audiência; baseie as notas só nas personas que defin
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Care package</div><div class="text-xs text-neutral-400">pacote pro editor</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 7 -->
-<section class="mb-16" data-inema-topic="modulo-5-4#topico-7" id="topico-7" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-4#topico-7" id="topico-7" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">7</span>
 <h2 class="text-2xl font-bold pt-1">🚫 Regras no-hype &amp; o hook de 30-40s</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-4-t7-p1">As cercas do Content OS protegem a sua credibilidade. A <strong class="text-teal-400">regra no-hype</strong> proíbe palavras como "insano" e qualquer overpromising — o que o vídeo nêo entrega, o título nêo promete. E há a regra do <strong class="text-neutral-100">hook de 30-40 segundos</strong>: a abertura que segura o espectador, montada de forma <strong class="text-neutral-100">anti-fórmula</strong>, sem o clichê batido de toda thumbnail-farm.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-4-t7-p1">As cercas do Content OS protegem a sua credibilidade. A <strong class="text-teal-400">regra no-hype</strong> proíbe palavras como "insano" e qualquer overpromising — o que o vídeo nêo entrega, o título nêo promete. E há a regra do <strong class="text-neutral-100">hook de 30-40 segundos</strong>: a abertura que segura o espectador, montada de forma <strong class="text-neutral-100">anti-fórmula</strong>, sem o clichê batido de toda thumbnail-farm.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-4-t7-p2">Uma <strong>regra</strong> é uma sugestêo forte ao modelo (nêo determinística). Um <strong>gancho/hook</strong>, no sentido de OS, é determinístico — sempre/nunca. Aqui "hook de 30-40s" usa a palavra no sentido de <em>abertura do vídeo</em>: os primeiros segundos que prendem. <strong>Overpromising</strong> é prometer mais do que se entrega.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-4-t7-p2">Uma <strong>regra</strong> é uma sugestêo forte ao modelo (nêo determinística). Um <strong>gancho/hook</strong>, no sentido de OS, é determinístico — sempre/nunca. Aqui "hook de 30-40s" usa a palavra no sentido de <em>abertura do vídeo</em>: os primeiros segundos que prendem. <strong>Overpromising</strong> é prometer mais do que se entrega.</p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-teal-900/20 rounded-xl border border-teal-500/30 p-6">
@@ -685,7 +685,7 @@ Nêo invente métricas de audiência; baseie as notas só nas personas que defin
 <p class="text-neutral-300 text-sm">Deixar o hype como "regra mole" que você ignora na pressa do upload. Se a credibilidade é inegociável para a sua marca, suba o no-hype para um <strong>gancho determinístico</strong>: um reflexo que bloqueia a publicaçêo se o título contém palavra banida. Determinístico onde dói.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-4-t7-p3">Porque escala sem cerca destrói marca. Quanto mais conteúdo o OS produz, maior o risco de um título sensacionalista escapar. A regra no-hype e o hook anti-fórmula garantem que velocidade nêo vire vergonha — você cresce mantendo a confiança da audiência.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-4-t7-p3">Porque escala sem cerca destrói marca. Quanto mais conteúdo o OS produz, maior o risco de um título sensacionalista escapar. A regra no-hype e o hook anti-fórmula garantem que velocidade nêo vire vergonha — você cresce mantendo a confiança da audiência.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">No-hype</div><div class="text-xs text-neutral-400">proíbe "insano" &amp; cia.</div></div>
@@ -694,11 +694,11 @@ Nêo invente métricas de audiência; baseie as notas só nas personas que defin
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Regra → gancho</div><div class="text-xs text-neutral-400">determinístico onde dói</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
@@ -730,7 +730,7 @@ Nêo invente métricas de audiência; baseie as notas só nas personas que defin
 </main>
 <footer class="border-t border-dark-600 py-8 mt-8">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Engenharia de AIOS · INEMA.CLUB — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a></p>
+<p>Engenharia de AIOS · ARCKHÉ AI — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
 </div>
 </footer>
 <!-- SCRIPTS NÚCLEO v1 -->
@@ -756,15 +756,15 @@ Nêo invente métricas de audiência; baseie as notas só nas personas que defin
       if (themeToggle) themeToggle.addEventListener('click', function () {
         html.classList.toggle('dark'); var nowDark = html.classList.contains('dark'); html.style.colorScheme = nowDark ? 'dark' : 'light';
         try { localStorage.setItem('theme', nowDark ? 'dark' : 'light'); } catch (e) {}
-        try { var p = JSON.parse(localStorage.getItem('inema.prefs') || '{}'); p.theme = nowDark ? 'inema-dark' : 'claro'; localStorage.setItem('inema.prefs', JSON.stringify(p)); } catch (e) {}
+        try { var p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}'); p.theme = nowDark ? 'ARCKHÉ-dark' : 'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); } catch (e) {}
         sync();
       });
     })();
   </script>
-<!-- learn.js + INEMA.init() POR ÚLTIMO -->
+<!-- learn.js + ARCKHÉ.init() POR ÚLTIMO -->
 <script src="../../assets/learn.js"></script>
 <script>
-    if (window.INEMA && typeof window.INEMA.init === 'function') { window.INEMA.init({ autoResume: true }); }
+    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init({ autoResume: true }); }
   </script>
 </body>
 </html>

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Generate cached translations; never used at course runtime.
-Motor principal: tradutor central do INEMA (inema-traduz, INEMA_TRADUCAO_* em ~/.config/inema/modelos.env, hoje Sonnet 5.5) pela assinatura. Reserva Groq DESLIGADA: só com RESERVA_GROQ=1."""
+Motor principal: tradutor central do ARCKHÉ (ARCKHÉ-traduz, ARCKHÉ_TRADUCAO_* em ~/.config/ARCKHÉ/modelos.env, hoje Sonnet 5.5) pela assinatura. Reserva Groq DESLIGADA: só com RESERVA_GROQ=1."""
 import json,os,re,time,urllib.request,urllib.error,sys,subprocess,tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
-_TRADUTOR = os.path.expanduser("~/projetos/wifi/scripts/inema-traduz")
+_TRADUTOR = os.path.expanduser("~/projetos/wifi/scripts/ARCKHÉ-traduz")
 def chamar_tradutor(pedido: str, timeout: int = 900) -> str:
-    """Traduçêo pelo tradutor central do INEMA (INEMA_TRADUCAO_* em ~/.config/inema/modelos.env). Assinatura, nunca API."""
+    """Traduçêo pelo tradutor central do ARCKHÉ (ARCKHÉ_TRADUCAO_* em ~/.config/ARCKHÉ/modelos.env). Assinatura, nunca API."""
     if os.path.exists(_TRADUTOR):
         cmd = [_TRADUTOR]
     else:  # fora da máquina do Nei: Claude Code da assinatura com o modelo da variável (padrêo Sonnet 5.5)
-        cmd = ["claude", "-p", "--model", os.environ.get("INEMA_TRADUCAO_MODELO", "claude-sonnet-5-5"),
+        cmd = ["claude", "-p", "--model", os.environ.get("ARCKHÉ_TRADUCAO_MODELO", "claude-sonnet-5-5"),
                "--output-format", "text", "--tools", ""]
     env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "CLAUDECODE")}
     with tempfile.TemporaryDirectory() as d:
@@ -49,7 +49,7 @@ def translate(lang):
  for idx,batch in enumerate(batches,1):
   ids={str(i):k for i,k in enumerate(batch)}
   payload={i:batch[k] for i,k in ids.items()}
-  body={'model':os.environ.get('GROQ_MODEL','llama-3.3-70b-versatile'),'temperature':0.15,'max_completion_tokens':4000,'response_format':{'type':'json_object'},'messages':[{'role':'system','content':f'You are a careful professional educational translator. Translate ALL provided Portuguese content into {name}. Do not summarize, omit, add content or change technical facts. Return a JSON object mapping each exact input ID to its translated string, no other keys. The input values include kind and source; output values must be strings only. Preserve Markdown formatting, code fences, indentation/newlines in pre/markdown. Preserve EVERY file name, folder name, path, URL, identifier, environment variable, product/model name, command syntax and command arguments exactly (e.g. CLAUDE.md, AGENTS.md, memory.md, substrate/, rules/always.md, never.md, FALHAS.md, LIMITES.md, longrun/, goal.md, handoffs/latest.md, context/current-state.md, tasks/current.md, /os-coach, /prime, /goal). Do NOT translate names inside paths. Translate explanatory prose and comments. Translate UI labels naturally. OS Coach, AIOS, OpenClaw, INEMA, Claude Code, Codex, JARVIS and INTELECTO are names, never translate them. Fragments may start or end mid-sentence (inline markup was split); translate the fragment only, keep leading/trailing punctuation. For tree drawings (├── └──) keep the characters and spacing, translate only comments after #. The dates and numbers must stay unchanged. Keep all sentences and examples. For shell blocks, keep commands exact; translate comments only. The course is an educational sandbox; do not embellish claims.'},{'role':'user','content':json.dumps(payload,ensure_ascii=False)}]}
+  body={'model':os.environ.get('GROQ_MODEL','llama-3.3-70b-versatile'),'temperature':0.15,'max_completion_tokens':4000,'response_format':{'type':'json_object'},'messages':[{'role':'system','content':f'You are a careful professional educational translator. Translate ALL provided Portuguese content into {name}. Do not summarize, omit, add content or change technical facts. Return a JSON object mapping each exact input ID to its translated string, no other keys. The input values include kind and source; output values must be strings only. Preserve Markdown formatting, code fences, indentation/newlines in pre/markdown. Preserve EVERY file name, folder name, path, URL, identifier, environment variable, product/model name, command syntax and command arguments exactly (e.g. CLAUDE.md, AGENTS.md, memory.md, substrate/, rules/always.md, never.md, FALHAS.md, LIMITES.md, longrun/, goal.md, handoffs/latest.md, context/current-state.md, tasks/current.md, /os-coach, /prime, /goal). Do NOT translate names inside paths. Translate explanatory prose and comments. Translate UI labels naturally. OS Coach, AIOS, OpenClaw, ARCKHÉ, Claude Code, Codex, JARVIS and INTELECTO are names, never translate them. Fragments may start or end mid-sentence (inline markup was split); translate the fragment only, keep leading/trailing punctuation. For tree drawings (├── └──) keep the characters and spacing, translate only comments after #. The dates and numbers must stay unchanged. Keep all sentences and examples. For shell blocks, keep commands exact; translate comments only. The course is an educational sandbox; do not embellish claims.'},{'role':'user','content':json.dumps(payload,ensure_ascii=False)}]}
   def check(raw):
    if set(raw)!=set(ids):raise ValueError('Translation IDs mismatch')
    out={ids[k]:v for k,v in raw.items()}

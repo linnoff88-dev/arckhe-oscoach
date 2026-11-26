@@ -4,29 +4,29 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="oscoach" name="inema-course"/>
+<meta content="oscoach" name="ARCKHÉ-course"/>
 <title>Módulo 5.6 · Freedom OS &amp; padrões de produçêo | AIOS</title>
 <!-- ANTI-FOUC (Erro #18) -->
 <script>
   (function () {
     try {
       var html = document.documentElement;
-      var DEF = { theme: 'inema-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
+      var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('ARCKHÉ.prefs');
         if (raw) { var parsed = JSON.parse(raw); if (parsed && typeof parsed === 'object') { for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k]; } }
-        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'inema-dark'; }
+        else { var legacy = localStorage.getItem('theme'); if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'ARCKHÉ-dark'; }
       } catch (e) { p = clone(DEF); }
-      var THEMES = { 'inema-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
-      var t = THEMES[p.theme] || THEMES['inema-dark'];
+      var THEMES = { 'ARCKHÉ-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' }, 'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null }, 'contraste': { dark: true, attr: 'contraste', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['ARCKHÉ-dark'];
       if (t.dark === true) html.classList.add('dark'); else if (t.dark === false) html.classList.remove('dark');
       if (t.attr) html.setAttribute('data-theme', t.attr); else html.removeAttribute('data-theme');
       html.style.colorScheme = (t.cs ? t.cs : (html.classList.contains('dark') ? 'dark' : 'light'));
       html.setAttribute('data-font', p.font || 'inter'); html.setAttribute('data-accent', p.accent || 'emerald');
       var s = html.style, scale = (+p.fontScale || 100);
-      s.setProperty('--inema-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
+      s.setProperty('--ARCKHÉ-font-scale', (scale / 100).toString()); s.setProperty('font-size', scale + '%');
       s.setProperty('--measure', (+p.lineWidth || 68) + 'ch'); s.setProperty('--lh-body', (+p.leading || 1.7).toString());
       var fam = p.font === 'system' ? 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' : (p.font === 'leitura' ? '"Atkinson Hyperlegible", "Inter", system-ui, sans-serif' : '"Inter", system-ui, sans-serif');
       s.setProperty('--font-body', fam);
@@ -37,7 +37,7 @@
   })();
   </script>
 <!-- MANIFESTO (idêntico em toda página — Erro #28) -->
-<script data-inema-manifest="" type="application/json">
+<script data-ARCKHÉ-manifest="" type="application/json">
 {
   "course": "oscoach",
   "tracks": [
@@ -152,8 +152,8 @@
     }
   </style>
 <link href="../../assets/learn.css" rel="stylesheet"/>
-<link href="https://inematds.github.io/oscoach/curso/trilha5/modulo-5-6.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/oscoach/en/curso/trilha5/modulo-5-6.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/oscoach/es/curso/trilha5/modulo-5-6.html" hreflang="es" rel="alternate"/><link href="https://inematds.github.io/oscoach/curso/trilha5/modulo-5-6.html" hreflang="x-default" rel="alternate"/><link href="https://inematds.github.io/oscoach/curso/trilha5/modulo-5-6.html" rel="canonical"/></head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-6.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha5/modulo-5-6.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha5/modulo-5-6.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha5/modulo-5-6.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/en/curso/trilha5/modulo-5-6.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha5/modulo-5-6.html" hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha5/modulo-5-6.html" hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha5/modulo-5-6.html" rel="canonical"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-6.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha5/modulo-5-6.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha5/modulo-5-6.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <!-- NAV (curso/trilhaN/ — T5 ATIVA) -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -164,7 +164,7 @@
 <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">AIOS</span>
 </a>
 <span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a>
 </div>
 <div class="flex items-center gap-1 sm:gap-1.5">
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors whitespace-nowrap" href="../trilha1/index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentos</span></a>
@@ -173,39 +173,39 @@
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors whitespace-nowrap" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Passo a passo</span></a>
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-teal-400 bg-teal-500/10 whitespace-nowrap" href="index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Avançado</span></a>
 <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
-<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-inema-journey-open="" type="button">
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
 <span aria-hidden="true">◷</span><span class="hidden md:inline">Minha jornada</span>
-<span class="inema-journey-badge" data-count="0" data-inema-journey-badge=""></span>
+<span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
 </button>
 <div class="relative">
-<button aria-expanded="false" class="inema-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-inema-appearance-toggle="#inema-appearance-panel" type="button">
+<button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-ARCKHÉ-appearance-toggle="#ARCKHÉ-appearance-panel" type="button">
 <span aria-hidden="true">◑</span><span class="hidden md:inline">Aparência</span>
 </button>
-<div class="inema-appearance-pop right-0" data-inema-appearance="" id="inema-appearance-panel">
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tema</span>
-<div class="inema-segment"><button data-inema-set-theme="inema-dark" type="button">Escuro</button><button data-inema-set-theme="claro" type="button">Claro</button><button data-inema-set-theme="sepia" type="button">Sépia</button></div>
-<div class="inema-segment"><button data-inema-set-theme="foco" type="button">Foco</button><button data-inema-set-theme="contraste" type="button">Alto contraste</button></div>
+<div class="ARCKHÉ-appearance-pop right-0" data-ARCKHÉ-appearance="" id="ARCKHÉ-appearance-panel">
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Escuro</button><button data-ARCKHÉ-set-theme="claro" type="button">Claro</button><button data-ARCKHÉ-set-theme="sepia" type="button">Sépia</button></div>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="foco" type="button">Foco</button><button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Fonte</span>
-<div class="inema-segment"><button data-inema-set-font="inter" type="button">Inter</button><button data-inema-set-font="system" type="button">Sistema</button><button data-inema-set-font="leitura" type="button">Leitura</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fonte</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-font="inter" type="button">Inter</button><button data-ARCKHÉ-set-font="system" type="button">Sistema</button><button data-ARCKHÉ-set-font="leitura" type="button">Leitura</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tamanho</span>
-<div class="inema-segment"><button data-inema-set-fontscale="100" type="button">A</button><button data-inema-set-fontscale="112" type="button">A+</button><button data-inema-set-fontscale="125" type="button">A++</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamanho</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-fontscale="100" type="button">A</button><button data-ARCKHÉ-set-fontscale="112" type="button">A+</button><button data-ARCKHÉ-set-fontscale="125" type="button">A++</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Largura</span>
-<div class="inema-segment"><button data-inema-set-linewidth="60" type="button">Estreito</button><button data-inema-set-linewidth="68" type="button">Médio</button><button data-inema-set-linewidth="75" type="button">Largo</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Largura</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-linewidth="60" type="button">Estreito</button><button data-ARCKHÉ-set-linewidth="68" type="button">Médio</button><button data-ARCKHÉ-set-linewidth="75" type="button">Largo</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Entrelinha</span>
-<div class="inema-segment"><button data-inema-set-leading="1.45" type="button">Compacto</button><button data-inema-set-leading="1.7" type="button">Confortável</button></div>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entrelinha</span>
+<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button><button data-ARCKHÉ-set-leading="1.7" type="button">Confortável</button></div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Acento</span>
-<div class="inema-accent-grid">
-<button aria-label="Acento esmeralda" data-inema-set-accent="emerald" type="button"></button>
-<button aria-label="Acento azul" data-inema-set-accent="blue" type="button"></button>
-<button aria-label="Acento roxo" data-inema-set-accent="purple" type="button"></button>
-<button aria-label="Acento âmbar" data-inema-set-accent="amber" type="button"></button>
-<button aria-label="Acento teal" data-inema-set-accent="teal" type="button"></button>
-<button aria-label="Acento rosa" data-inema-set-accent="rose" type="button"></button>
+<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span>
+<div class="ARCKHÉ-accent-grid">
+<button aria-label="Acento esmeralda" data-ARCKHÉ-set-accent="emerald" type="button"></button>
+<button aria-label="Acento azul" data-ARCKHÉ-set-accent="blue" type="button"></button>
+<button aria-label="Acento roxo" data-ARCKHÉ-set-accent="purple" type="button"></button>
+<button aria-label="Acento âmbar" data-ARCKHÉ-set-accent="amber" type="button"></button>
+<button aria-label="Acento teal" data-ARCKHÉ-set-accent="teal" type="button"></button>
+<button aria-label="Acento rosa" data-ARCKHÉ-set-accent="rose" type="button"></button>
 </div>
 </div>
 </div>
@@ -218,7 +218,7 @@
 </div>
 </div>
 </nav>
-<main data-inema-module="5-6" data-inema-track="5" id="conteudo">
+<main data-ARCKHÉ-module="5-6" data-ARCKHÉ-track="5" id="conteudo">
 <!-- BREADCRUMB -->
 <nav aria-label="Trilha de navegaçêo" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
 <div class="flex items-center space-x-2 text-sm text-neutral-400">
@@ -240,8 +240,8 @@
 <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-teal-400">Produçêo</div><div class="text-xs text-neutral-400">Tipo</div></div>
 </div>
 <div class="flex items-center gap-3 mt-8">
-<div aria-label="Progresso do módulo 5.6" class="inema-ring" data-inema-meter="modulo:5-6"><span class="inema-ring__value" data-inema-meter-pct="">0%</span></div>
-<div class="inema-meter-label" data-inema-meter="modulo:5-6"><strong data-inema-meter-frac="">0 de 0</strong> tópicos lidos · <span data-inema-section-counter="">Seçêo 1 de 8</span></div>
+<div aria-label="Progresso do módulo 5.6" class="ARCKHÉ-ring" data-ARCKHÉ-meter="modulo:5-6"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
+<div class="ARCKHÉ-meter-label" data-ARCKHÉ-meter="modulo:5-6"><strong data-ARCKHÉ-meter-frac="">0 de 0</strong> tópicos lidos · <span data-ARCKHÉ-section-counter="">Seçêo 1 de 8</span></div>
 </div>
 </div>
 </header>
@@ -249,37 +249,37 @@
 <div class="lg:flex lg:gap-10">
 <!-- TOC sticky + scrollspy -->
 <aside class="hidden lg:block lg:w-56 flex-shrink-0">
-<nav aria-label="Índice da página" class="sticky top-20 self-start" data-inema-toc="">
+<nav aria-label="Índice da página" class="sticky top-20 self-start" data-ARCKHÉ-toc="">
 <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">Neste módulo</p>
 <ol class="space-y-1 text-sm">
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-1">1. Modelos locais</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-2">2. Closed / open / híbrido</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-3">3. Backup em 3 frentes</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-4">4. Context rot</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-5">5. /tldr pós-sessêo</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-6">6. Crons de síntese</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-7">7. Cultivar em produçêo</a></li>
-<li><a class="inema-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-8">8. Casos reais do ecossistema</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-1">1. Modelos locais</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-2">2. Closed / open / híbrido</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-3">3. Backup em 3 frentes</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-4">4. Context rot</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-5">5. /tldr pós-sessêo</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-6">6. Crons de síntese</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-7">7. Cultivar em produçêo</a></li>
+<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-teal-400" href="#topico-8">8. Casos reais do ecossistema</a></li>
 </ol>
 </nav>
 </aside>
 <!-- ARTIGO -->
-<article class="inema-prose flex-1 min-w-0">
+<article class="ARCKHÉ-prose flex-1 min-w-0">
 <h2 class="text-2xl font-bold mb-8">Conteúdo detalhado</h2>
 <!-- TÓPICO 1 -->
-<section class="mb-16" data-inema-topic="modulo-5-6#topico-1" id="topico-1" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-6#topico-1" id="topico-1" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">1</span>
 <h2 class="text-2xl font-bold pt-1">🔒 Modelos locais para dados sensíveis</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-6-t1-p1">O Freedom OS lida com passaporte, residências, certidêo de nascimento — coisas que você <strong class="text-red-400">nêo</strong> quer jogar no contexto de um modelo na nuvem. A resposta do autor é rodar <strong class="text-teal-400">modelos locais</strong> para os domínios mais sensíveis. Foi por isso que ele investiu pesado em hardware antes da alta de preços de memória: análise de dados privados que nunca sai da sua máquina.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-6-t1-p1">O Freedom OS lida com passaporte, residências, certidêo de nascimento — coisas que você <strong class="text-red-400">nêo</strong> quer jogar no contexto de um modelo na nuvem. A resposta do autor é rodar <strong class="text-teal-400">modelos locais</strong> para os domínios mais sensíveis. Foi por isso que ele investiu pesado em hardware antes da alta de preços de memória: análise de dados privados que nunca sai da sua máquina.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-6-t1-p2">Um <strong>modelo local</strong> roda no seu próprio computador — os dados nêo sêo enviados a um servidor de terceiros. <strong>PII</strong> (informaçêo pessoal identificável) é qualquer dado que identifica você: CPF, passaporte, endereço. <strong>Hardware</strong> aqui é uma máquina com GPU/memória forte o bastante para rodar o modelo localmente.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-6-t1-p2">Um <strong>modelo local</strong> roda no seu próprio computador — os dados nêo sêo enviados a um servidor de terceiros. <strong>PII</strong> (informaçêo pessoal identificável) é qualquer dado que identifica você: CPF, passaporte, endereço. <strong>Hardware</strong> aqui é uma máquina com GPU/memória forte o bastante para rodar o modelo localmente.</p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 <div class="bg-teal-900/20 rounded-xl border border-teal-500/30 p-6">
@@ -300,7 +300,7 @@
 </div>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-6-t1-p3">Porque a sensibilidade do domínio decide a arquitetura. Para a maior parte dos OS, a nuvem é ótima; para o Freedom OS, nêo. Saber escolher modelo local onde o dado é irrecuperável é o que separa conveniência de imprudência — e protege o que você nêo pode reemitir.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-6-t1-p3">Porque a sensibilidade do domínio decide a arquitetura. Para a maior parte dos OS, a nuvem é ótima; para o Freedom OS, nêo. Saber escolher modelo local onde o dado é irrecuperável é o que separa conveniência de imprudência — e protege o que você nêo pode reemitir.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Modelo local</div><div class="text-xs text-neutral-400">o dado nêo sai daqui</div></div>
@@ -309,29 +309,29 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Sensibilidade → arquitetura</div><div class="text-xs text-neutral-400">o dado decide</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 2 -->
-<section class="mb-16" data-inema-topic="modulo-5-6#topico-2" id="topico-2" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-6#topico-2" id="topico-2" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">2</span>
 <h2 class="text-2xl font-bold pt-1">⚖️ Closed vs open vs híbrido</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-6-t2-p1">A escolha de modelo nêo é única para todos os OS. Alguns OS usam principalmente modelos <strong class="text-teal-400">closed source</strong> (fechados, na nuvem); outros, <strong class="text-teal-400">local/open source</strong>; e alguns sêo <strong class="text-teal-400">híbridos</strong> — o local cuida do sensível, o fechado faz o trabalho pesado nêo-sensível. A regra que guia: o domínio dita a mistura.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-6-t2-p1">A escolha de modelo nêo é única para todos os OS. Alguns OS usam principalmente modelos <strong class="text-teal-400">closed source</strong> (fechados, na nuvem); outros, <strong class="text-teal-400">local/open source</strong>; e alguns sêo <strong class="text-teal-400">híbridos</strong> — o local cuida do sensível, o fechado faz o trabalho pesado nêo-sensível. A regra que guia: o domínio dita a mistura.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-6-t2-p2"><strong>Closed source</strong> = modelo proprietário que você acessa por API na nuvem (mais potente, mas o dado sai da sua máquina). <strong>Open source</strong> = modelo aberto que você pode baixar e rodar local. <strong>Híbrido</strong> = usar os dois conforme a tarefa, roteando o sensível para o local.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-6-t2-p2"><strong>Closed source</strong> = modelo proprietário que você acessa por API na nuvem (mais potente, mas o dado sai da sua máquina). <strong>Open source</strong> = modelo aberto que você pode baixar e rodar local. <strong>Híbrido</strong> = usar os dois conforme a tarefa, roteando o sensível para o local.</p>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 text-center"><div class="text-2xl mb-2">☁️</div><div class="font-semibold mb-1">Closed</div><p class="text-xs text-neutral-400">Nuvem, potente. Para o que nêo é sensível.</p></div>
@@ -343,7 +343,7 @@
 <p class="text-neutral-300 text-sm">Nêo pergunte "qual o melhor modelo?" — pergunte "<strong class="text-neutral-100">qual a sensibilidade deste domínio?</strong>". Tax OS e Freedom OS puxam para local/híbrido; Content OS e Sales OS vivem bem na nuvem. A arquitetura segue o dado, nêo o hype do modelo da semana.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-6-t2-p3">Porque te livra do pensamento "um modelo para tudo". Cada OS pode ter uma postura diferente, e o híbrido costuma ser o ponto ótimo: você nêo abre mêo de potência onde pode usar nuvem, nem de privacidade onde o dado é sagrado. É decisêo de arquitetura, nêo de marca.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-6-t2-p3">Porque te livra do pensamento "um modelo para tudo". Cada OS pode ter uma postura diferente, e o híbrido costuma ser o ponto ótimo: você nêo abre mêo de potência onde pode usar nuvem, nem de privacidade onde o dado é sagrado. É decisêo de arquitetura, nêo de marca.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Closed</div><div class="text-xs text-neutral-400">nuvem, potente</div></div>
@@ -352,29 +352,29 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Domínio dita</div><div class="text-xs text-neutral-400">a sensibilidade escolhe</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 3 -->
-<section class="mb-16" data-inema-topic="modulo-5-6#topico-3" id="topico-3" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-6#topico-3" id="topico-3" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">3</span>
 <h2 class="text-2xl font-bold pt-1">💾 Backup em 3 frentes</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-6-t3-p1">Todo OS que importa tem cópia em <strong class="text-teal-400">três frentes</strong>: um repositório <strong class="text-neutral-100">privado no GitHub</strong>, um <strong class="text-neutral-100">SSD local</strong> e a <strong class="text-neutral-100">nuvem</strong>. O detalhe que protege você: um <span class="font-mono text-sm">.gitignore</span> que mantém o sensível fora do GitHub — você nêo sobe seu passaporte para um repositório, por mais privado que ele seja, especialmente com os vazamentos acontecendo o tempo todo.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-6-t3-p1">Todo OS que importa tem cópia em <strong class="text-teal-400">três frentes</strong>: um repositório <strong class="text-neutral-100">privado no GitHub</strong>, um <strong class="text-neutral-100">SSD local</strong> e a <strong class="text-neutral-100">nuvem</strong>. O detalhe que protege você: um <span class="font-mono text-sm">.gitignore</span> que mantém o sensível fora do GitHub — você nêo sobe seu passaporte para um repositório, por mais privado que ele seja, especialmente com os vazamentos acontecendo o tempo todo.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-6-t3-p2">Um <strong>repositório (repo)</strong> é a pasta versionada no Git/GitHub. <strong>Privado</strong> = só você acessa. <strong>SSD</strong> é um disco físico local. O <strong>.gitignore</strong> é um arquivo que lista o que o Git deve ignorar — o que entra nele <em>nunca</em> sobe para o GitHub. É a sua cerca de segurança contra subir o que é sigiloso.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-6-t3-p2">Um <strong>repositório (repo)</strong> é a pasta versionada no Git/GitHub. <strong>Privado</strong> = só você acessa. <strong>SSD</strong> é um disco físico local. O <strong>.gitignore</strong> é um arquivo que lista o que o Git deve ignorar — o que entra nele <em>nunca</em> sobe para o GitHub. É a sua cerca de segurança contra subir o que é sigiloso.</p>
 </div>
 <!-- SVG A: backup em 3 frentes + .gitignore -->
 <div class="rounded-2xl border border-teal-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
@@ -408,7 +408,7 @@
 </div>
 <p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-teal-400">Como ler:</strong> três cópias = nenhuma falha única te derruba. O <span class="text-sky-400">.gitignore</span> é a comporta: o material sigiloso (em <span class="text-red-400">vermelho</span>) sobe para o SSD/nuvem privada, mas nunca entra no GitHub.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-6-t3-p3">Porque o seu OS vira ativo crítico: perder as pastas é perder meses de cultivo. Três frentes garantem que nenhuma falha única (HD que morre, conta suspensa) apague tudo — e o .gitignore garante que a redundância nêo se torne uma porta de vazamento do que é sigiloso.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-6-t3-p3">Porque o seu OS vira ativo crítico: perder as pastas é perder meses de cultivo. Três frentes garantem que nenhuma falha única (HD que morre, conta suspensa) apague tudo — e o .gitignore garante que a redundância nêo se torne uma porta de vazamento do que é sigiloso.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">3 frentes</div><div class="text-xs text-neutral-400">GitHub + SSD + nuvem</div></div>
@@ -417,29 +417,29 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Sem falha única</div><div class="text-xs text-neutral-400">redundância real</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 4 -->
-<section class="mb-16" data-inema-topic="modulo-5-6#topico-4" id="topico-4" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-6#topico-4" id="topico-4" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">4</span>
 <h2 class="text-2xl font-bold pt-1">🍂 Context rot — o ponto de corte por domínio</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-6-t4-p1">Todo contexto apodrece — mas em ritmos diferentes. A pergunta de produçêo é: <strong class="text-teal-400">o que apodrece mais rápido neste domínio?</strong>. A lei tributária muda em meses, nêo da noite para o dia; a identidade tende a ser estática; as tendências de conteúdo viram em dias. Para cada domínio você define um <strong class="text-neutral-100">ponto de corte</strong>: de quanto em quanto tempo aquele contexto precisa ser atualizado.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-6-t4-p1">Todo contexto apodrece — mas em ritmos diferentes. A pergunta de produçêo é: <strong class="text-teal-400">o que apodrece mais rápido neste domínio?</strong>. A lei tributária muda em meses, nêo da noite para o dia; a identidade tende a ser estática; as tendências de conteúdo viram em dias. Para cada domínio você define um <strong class="text-neutral-100">ponto de corte</strong>: de quanto em quanto tempo aquele contexto precisa ser atualizado.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-6-t4-p2"><strong>Context rot</strong> (deterioraçêo do contexto) é o substrato envelhecer: o que era verdade vira desatualizado. O <strong>ponto de corte</strong> é a cadência de atualizaçêo que você define por domínio — tipo um prazo de validade. Sem ele, o OS responde com confiança usando dados velhos.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-6-t4-p2"><strong>Context rot</strong> (deterioraçêo do contexto) é o substrato envelhecer: o que era verdade vira desatualizado. O <strong>ponto de corte</strong> é a cadência de atualizaçêo que você define por domínio — tipo um prazo de validade. Sem ele, o OS responde com confiança usando dados velhos.</p>
 </div>
 <!-- SVG B: context rot — validade por domínio -->
 <div class="rounded-2xl border border-teal-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
@@ -464,7 +464,7 @@
 </div>
 <p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-teal-400">Como ler:</strong> a barra é a "validade" de cada contexto. A identidade quase nêo apodrece; a tendência apodrece rápido. O ponto de corte é onde você agenda o ↻ — atualizar cedo demais é desperdício, tarde demais é erro com confiança.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-6-t4-p3">Porque é o que mantém o OS confiável ao longo do tempo. Um OS que parece esperto mas roda com contexto podre é perigoso: ele erra com a mesma segurança com que acerta. Definir o ponto de corte por domínio é assumir a manutençêo como parte do design — nêo um detalhe pós-lançamento.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-6-t4-p3">Porque é o que mantém o OS confiável ao longo do tempo. Um OS que parece esperto mas roda com contexto podre é perigoso: ele erra com a mesma segurança com que acerta. Definir o ponto de corte por domínio é assumir a manutençêo como parte do design — nêo um detalhe pós-lançamento.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Context rot</div><div class="text-xs text-neutral-400">o contexto envelhece</div></div>
@@ -473,29 +473,29 @@
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Erro com confiança</div><div class="text-xs text-neutral-400">o risco do dado velho</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 5 (PRÁTICO · copy-run) -->
-<section class="mb-16" data-inema-topic="modulo-5-6#topico-5" id="topico-5" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-6#topico-5" id="topico-5" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">5</span>
 <h2 class="text-2xl font-bold pt-1">📝 /tldr — resumo pós-sessêo</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-6-t5-p1">O hábito que faz o OS se auto-melhorar: um <strong class="text-teal-400">slash command</strong> de resumo pós-sessêo. O <span class="font-mono text-sm">/tldr</span> salva o resumo do que aconteceu <strong class="text-neutral-100">e</strong> propõe atualizações ao <span class="font-mono text-sm">CLAUDE.md</span> e às regras ao longo do tempo. É auto-melhoria <strong class="text-neutral-100">com humano no loop</strong>: a IA sugere o diff, mas só você aplica.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-6-t5-p1">O hábito que faz o OS se auto-melhorar: um <strong class="text-teal-400">slash command</strong> de resumo pós-sessêo. O <span class="font-mono text-sm">/tldr</span> salva o resumo do que aconteceu <strong class="text-neutral-100">e</strong> propõe atualizações ao <span class="font-mono text-sm">CLAUDE.md</span> e às regras ao longo do tempo. É auto-melhoria <strong class="text-neutral-100">com humano no loop</strong>: a IA sugere o diff, mas só você aplica.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-6-t5-p2">Um <strong>slash command</strong> é um atalho que você chama digitando <span class="font-mono text-xs">/nome</span> no Claude Code — ele vive como um arquivo em <span class="font-mono text-xs">.claude/commands/</span>. O <strong>frontmatter</strong> é o cabeçalho entre <span class="font-mono text-xs">---</span> com metadados. <strong>Humano no loop</strong> significa que a máquina propõe, mas a decisêo final é sua.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-6-t5-p2">Um <strong>slash command</strong> é um atalho que você chama digitando <span class="font-mono text-xs">/nome</span> no Claude Code — ele vive como um arquivo em <span class="font-mono text-xs">.claude/commands/</span>. O <strong>frontmatter</strong> é o cabeçalho entre <span class="font-mono text-xs">---</span> com metadados. <strong>Humano no loop</strong> significa que a máquina propõe, mas a decisêo final é sua.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3 flex items-center"><span class="mr-2">🎯</span> Objetivo do copy-run</h3>
 <p class="text-neutral-300 leading-relaxed mb-4 text-sm">Criar o slash command <span class="font-mono">/tldr</span> que, ao fim de uma sessêo, gera o resumo, destila nuggets e propõe (como diff, para você aprovar) updates ao <span class="font-mono">CLAUDE.md</span> e às regras.</p>
@@ -539,7 +539,7 @@ Termine com "onde paramos" + o próximo passo para a próxima sessêo.</pre>
 </ul>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-6-t5-p3">Porque é o motor da filosofia "cultive, nêo instale". Sem o /tldr, o aprendizado de cada sessêo evapora. Com ele, o OS fica melhor a cada uso — capturando preferências e corrigindo regras — mas sem nunca se editar às escuras: você continua no comando do que entra no arquivo-alma.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-6-t5-p3">Porque é o motor da filosofia "cultive, nêo instale". Sem o /tldr, o aprendizado de cada sessêo evapora. Com ele, o OS fica melhor a cada uso — capturando preferências e corrigindo regras — mas sem nunca se editar às escuras: você continua no comando do que entra no arquivo-alma.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">/tldr</div><div class="text-xs text-neutral-400">resumo pós-sessêo</div></div>
@@ -548,29 +548,29 @@ Termine com "onde paramos" + o próximo passo para a próxima sessêo.</pre>
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Atualiza CLAUDE.md</div><div class="text-xs text-neutral-400">a alma evolui</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 6 -->
-<section class="mb-16" data-inema-topic="modulo-5-6#topico-6" id="topico-6" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-6#topico-6" id="topico-6" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">6</span>
 <h2 class="text-2xl font-bold pt-1">⏰ Crons semanais de síntese</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-6-t6-p1">O /tldr cuida de cada sessêo; o <strong class="text-teal-400">cron semanal</strong> cuida do todo. É uma tarefa agendada que, toda semana, destila todas as conversas em <strong class="text-neutral-100">nuggets sintetizados</strong> — o mesmo padrêo raw → destilado que se repete em todo domínio, agora automático. Se uma tarefa roda 100% das vezes sem decisêo sua, ela merece virar cron, nêo skill.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-6-t6-p1">O /tldr cuida de cada sessêo; o <strong class="text-teal-400">cron semanal</strong> cuida do todo. É uma tarefa agendada que, toda semana, destila todas as conversas em <strong class="text-neutral-100">nuggets sintetizados</strong> — o mesmo padrêo raw → destilado que se repete em todo domínio, agora automático. Se uma tarefa roda 100% das vezes sem decisêo sua, ela merece virar cron, nêo skill.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-6-t6-p2">Um <strong>cron</strong> é uma tarefa que roda sozinha num horário agendado (ex.: todo domingo às 3h). <strong>Sintetizar</strong> é resumir o bruto em poucos nuggets úteis. A diferença para uma skill: a skill você chama quando quer; o cron dispara sozinho, sem você pedir.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-6-t6-p2">Um <strong>cron</strong> é uma tarefa que roda sozinha num horário agendado (ex.: todo domingo às 3h). <strong>Sintetizar</strong> é resumir o bruto em poucos nuggets úteis. A diferença para uma skill: a skill você chama quando quer; o cron dispara sozinho, sem você pedir.</p>
 </div>
 <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
 <p class="text-xs text-neutral-500 mb-2 font-semibold">O ciclo de síntese — raw que vira destilado, sozinho</p>
@@ -585,7 +585,7 @@ Termine com "onde paramos" + o próximo passo para a próxima sessêo.</pre>
 <p class="text-neutral-300 text-sm">O teste é simples: se você <strong>sempre</strong> roda a tarefa do mesmo jeito, sem julgamento, ela é candidata a cron (ou script determinístico). Se ainda depende de uma decisêo sua a cada vez, fica como skill. A síntese semanal é o caso clássico de cron — repetitiva e sem escolha.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-6-t6-p3">Porque é o que mantém o substrato fresco sem esforço seu. Conversas se acumulam; sem síntese, viram um arquivo morto que ninguém lê. O cron transforma o histórico bruto em conhecimento destilado toda semana — o OS aprende com o próprio uso enquanto você dorme.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-6-t6-p3">Porque é o que mantém o substrato fresco sem esforço seu. Conversas se acumulam; sem síntese, viram um arquivo morto que ninguém lê. O cron transforma o histórico bruto em conhecimento destilado toda semana — o OS aprende com o próprio uso enquanto você dorme.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Cron semanal</div><div class="text-xs text-neutral-400">roda sozinho</div></div>
@@ -594,26 +594,26 @@ Termine com "onde paramos" + o próximo passo para a próxima sessêo.</pre>
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Skill vs cron</div><div class="text-xs text-neutral-400">julgamento vs automático</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 7 -->
-<section class="mb-16" data-inema-topic="modulo-5-6#topico-7" id="topico-7" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-6#topico-7" id="topico-7" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">7</span>
 <h2 class="text-2xl font-bold pt-1">🌱 Cultivar em produçêo</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-6-t7-p1">Fechamos onde o curso começou: <strong class="text-teal-400">cultive, nêo instale</strong>. Um OS de produçêo é mantido vivo pelo uso diário — você observa onde ele trava, acha as <strong class="text-neutral-100">"disfluências"</strong> (os pontos onde a conversa engasga) e ajusta. O backup, o context rot, o /tldr e os crons nêo sêo tarefas avulsas: sêo os hábitos que mantêm o jardim vivo depois que ele já cresceu.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-6-t7-p1">Fechamos onde o curso começou: <strong class="text-teal-400">cultive, nêo instale</strong>. Um OS de produçêo é mantido vivo pelo uso diário — você observa onde ele trava, acha as <strong class="text-neutral-100">"disfluências"</strong> (os pontos onde a conversa engasga) e ajusta. O backup, o context rot, o /tldr e os crons nêo sêo tarefas avulsas: sêo os hábitos que mantêm o jardim vivo depois que ele já cresceu.</p>
 <!-- timeline: o loop de manutençêo -->
 <h3 class="text-lg font-semibold text-teal-400 mb-4">O loop de manutençêo de produçêo</h3>
 <div class="space-y-6 mb-6">
@@ -653,7 +653,7 @@ Termine com "onde paramos" + o próximo passo para a próxima sessêo.</pre>
 <p class="text-neutral-300 text-sm">Você já tem tudo: as 6 camadas, o passo a passo com o <span class="font-mono text-sm">/os-coach</span>, os 6 domínios e agora os padrões de produçêo. O que falta nêo é mais teoria — é <strong class="text-neutral-100">cultivo</strong>. Escolha um domínio, construa, use e volte para auditar.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-6-t7-p2">Porque é o que separa um experimento de fim de semana de um sistema que você confia por anos. Produçêo nêo é um estado que você atinge e esquece — é um loop de usar, achar a disfluência, ajustar e auditar. Quem cultiva colhe um OS que melhora; quem instala e abandona colhe um que apodrece.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-6-t7-p2">Porque é o que separa um experimento de fim de semana de um sistema que você confia por anos. Produçêo nêo é um estado que você atinge e esquece — é um loop de usar, achar a disfluência, ajustar e auditar. Quem cultiva colhe um OS que melhora; quem instala e abandona colhe um que apodrece.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">Cultive &gt; instale</div><div class="text-xs text-neutral-400">a frase-síntese</div></div>
@@ -662,35 +662,35 @@ Termine com "onde paramos" + o próximo passo para a próxima sessêo.</pre>
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">/os-coach audit</div><div class="text-xs text-neutral-400">pontuar contra o objetivo</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
 </section>
 <!-- TÓPICO 8 -->
-<section class="mb-16" data-inema-topic="modulo-5-6#topico-8" id="topico-8" style="scroll-margin-top:5rem">
+<section class="mb-16" data-ARCKHÉ-topic="modulo-5-6#topico-8" id="topico-8" style="scroll-margin-top:5rem">
 <div class="flex items-start gap-4 mb-4">
 <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/20 text-teal-400 font-bold text-xl">8</span>
 <h2 class="text-2xl font-bold pt-1">🏗️ Casos reais do ecossistema: JARVIS, atendimento, consultoria</h2>
 </div>
 <div class="ml-0 sm:ml-16">
 <div class="flex justify-start mb-5">
-<button aria-pressed="false" data-inema-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
+<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
 </div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-6-t8-p1">Até aqui você viu domínios de exemplo. Este tópico mostra OS que existem de verdade no ecossistema INEMA. A liçêo é a mesma do módulo inteiro: cada caso é um <strong class="text-teal-400">OS de domínio</strong>, montado com as <strong class="text-neutral-100">mesmas 6 camadas</strong> (Identidade, Contexto, Regras e Ganchos, Habilidades, Ferramentas e Agentes). Muda o peso de cada camada, nêo a receita.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-6-t8-p1">Até aqui você viu domínios de exemplo. Este tópico mostra OS que existem de verdade no ecossistema ARCKHÉ. A liçêo é a mesma do módulo inteiro: cada caso é um <strong class="text-teal-400">OS de domínio</strong>, montado com as <strong class="text-neutral-100">mesmas 6 camadas</strong> (Identidade, Contexto, Regras e Ganchos, Habilidades, Ferramentas e Agentes). Muda o peso de cada camada, nêo a receita.</p>
 <div class="bg-dark-800 border border-teal-500/30 rounded-xl p-4 mb-6">
 <p class="text-sm text-teal-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-inema-block="m5-6-t8-p2">Um <strong>OS de domínio</strong> é um sistema de agente feito para uma área só (assistente pessoal, atendimento, consultoria). Nêo é um programa novo: é o mesmo esqueleto das 6 camadas, preenchido com o que aquela área precisa.</p>
+<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m5-6-t8-p2">Um <strong>OS de domínio</strong> é um sistema de agente feito para uma área só (assistente pessoal, atendimento, consultoria). Nêo é um programa novo: é o mesmo esqueleto das 6 camadas, preenchido com o que aquela área precisa.</p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-<div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-teal-400">🤖 JARVIS / INTELECTO</h4><p class="text-neutral-300 text-sm">Assistente pessoal em Python: fala por Telegram, guarda memória em SQLite com busca FTS5, usa OpenRouter ou Ollama como modelo e protege os segredos com Fernet. Área: <a class="text-primary hover:underline" href="https://eventos.inema.pro/jarvis/" rel="noopener" target="_blank">eventos.inema.pro/jarvis</a>. Vídeos: "INTELECTO, as 7 peças de um agente" e "instale o seu Jarvis" (<a class="text-primary hover:underline" href="https://inematds.github.io/intelecto-instalacao/videos/" rel="noopener" target="_blank">lista de vídeos</a>).</p></div>
-<div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-teal-400">🏥 Kits de atendimento</h4><p class="text-neutral-300 text-sm">Clínica (Evolution + Telegram + Docker), restaurante e hotel. Cada kit é um atendente com regras do negócio. Guia da clínica: <a class="text-primary hover:underline" href="https://inematds.github.io/atende-clinica/guia/" rel="noopener" target="_blank">atende-clinica</a>. Área: <a class="text-primary hover:underline" href="https://eventos.inema.pro/atendimento/" rel="noopener" target="_blank">eventos.inema.pro/atendimento</a>.</p></div>
-<div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-teal-400">📋 Consultoria de IA</h4><p class="text-neutral-300 text-sm">O mesmo método aplicado a quem presta consultoria: um OS para organizar o trabalho por cliente. Área: <a class="text-primary hover:underline" href="https://eventos.inema.pro/consultoria-ia/" rel="noopener" target="_blank">eventos.inema.pro/consultoria-ia</a>.</p></div>
-<div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-teal-400">🌿 IA Cultivada</h4><p class="text-neutral-300 text-sm">Oito elementos para a vida pessoal, o Jarvis e os negócios. Mostra o OS como jardim que se cultiva. Página: <a class="text-primary hover:underline" href="https://eventos.inema.pro/ia-cultivada/" rel="noopener" target="_blank">eventos.inema.pro/ia-cultivada</a>.</p></div>
+<div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-teal-400">🤖 JARVIS / INTELECTO</h4><p class="text-neutral-300 text-sm">Assistente pessoal em Python: fala por Telegram, guarda memória em SQLite com busca FTS5, usa OpenRouter ou Ollama como modelo e protege os segredos com Fernet. Área: <a class="text-primary hover:underline" href="https://eventos.ARCKHÉ.pro/jarvis/" rel="noopener" target="_blank">eventos.ARCKHÉ.pro/jarvis</a>. Vídeos: "INTELECTO, as 7 peças de um agente" e "instale o seu Jarvis" (<a class="text-primary hover:underline" href="https://linnoff88-dev.github.io/arckhe-/videos/" rel="noopener" target="_blank">lista de vídeos</a>).</p></div>
+<div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-teal-400">🏥 Kits de atendimento</h4><p class="text-neutral-300 text-sm">Clínica (Evolution + Telegram + Docker), restaurante e hotel. Cada kit é um atendente com regras do negócio. Guia da clínica: <a class="text-primary hover:underline" href="https://linnoff88-dev.github.io/arckhe-/guia/" rel="noopener" target="_blank">atende-clinica</a>. Área: <a class="text-primary hover:underline" href="https://eventos.ARCKHÉ.pro/atendimento/" rel="noopener" target="_blank">eventos.ARCKHÉ.pro/atendimento</a>.</p></div>
+<div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-teal-400">📋 Consultoria de IA</h4><p class="text-neutral-300 text-sm">O mesmo método aplicado a quem presta consultoria: um OS para organizar o trabalho por cliente. Área: <a class="text-primary hover:underline" href="https://eventos.ARCKHÉ.pro/consultoria-ia/" rel="noopener" target="_blank">eventos.ARCKHÉ.pro/consultoria-ia</a>.</p></div>
+<div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-teal-400">🌿 IA Cultivada</h4><p class="text-neutral-300 text-sm">Oito elementos para a vida pessoal, o Jarvis e os negócios. Mostra o OS como jardim que se cultiva. Página: <a class="text-primary hover:underline" href="https://eventos.ARCKHÉ.pro/ia-cultivada/" rel="noopener" target="_blank">eventos.ARCKHÉ.pro/ia-cultivada</a>.</p></div>
 </div>
 <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">🔎</span> Como ler cada caso nas 6 camadas</h3>
@@ -701,7 +701,7 @@ Termine com "onde paramos" + o próximo passo para a próxima sessêo.</pre>
 <p class="text-neutral-300 text-sm">O que está nestes casos é o que as páginas publicam. Antes de copiar, abra cada link e leia o guia: é lá que estêo os requisitos e os níveis de permissêo de cada açêo.</p>
 </div>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-inema-block="m5-6-t8-p3">Porque ver a receita funcionando em casos de verdade tira o medo de começar. Você percebe que o seu domínio (qualquer um) cabe nas mesmas 6 camadas, e que o caminho é copiar a estrutura e ajustar o peso de cada camada.</p>
+<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m5-6-t8-p3">Porque ver a receita funcionando em casos de verdade tira o medo de começar. Você percebe que o seu domínio (qualquer um) cabe nas mesmas 6 camadas, e que o caminho é copiar a estrutura e ajustar o peso de cada camada.</p>
 <h3 class="text-lg font-semibold text-teal-400 mb-3">Conceitos-chave</h3>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">OS de domínio</div><div class="text-xs text-neutral-400">mesmas 6 camadas</div></div>
@@ -710,11 +710,11 @@ Termine com "onde paramos" + o próximo passo para a próxima sessêo.</pre>
 <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-teal-400 font-semibold text-sm">IA Cultivada</div><div class="text-xs text-neutral-400">8 elementos</div></div>
 </div>
 <div class="flex justify-start mt-6">
-<button aria-pressed="false" data-inema-read-toggle="" type="button">
-<span aria-hidden="true" class="inema-ico-todo">○</span>
-<span aria-hidden="true" class="inema-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="inema-label-todo">Marcar como lido</span>
-<span class="inema-label-done">Lido</span>
+<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
+<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
+<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
+<span class="ARCKHÉ-label-todo">Marcar como lido</span>
+<span class="ARCKHÉ-label-done">Lido</span>
 </button>
 </div>
 </div>
@@ -747,7 +747,7 @@ Termine com "onde paramos" + o próximo passo para a próxima sessêo.</pre>
 </main>
 <footer class="border-t border-dark-600 py-8 mt-8">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Engenharia de AIOS · INEMA.CLUB — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a></p>
+<p>Engenharia de AIOS · ARCKHÉ AI — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
 </div>
 </footer>
 <!-- SCRIPTS NÚCLEO v1 -->
@@ -773,15 +773,15 @@ Termine com "onde paramos" + o próximo passo para a próxima sessêo.</pre>
       if (themeToggle) themeToggle.addEventListener('click', function () {
         html.classList.toggle('dark'); var nowDark = html.classList.contains('dark'); html.style.colorScheme = nowDark ? 'dark' : 'light';
         try { localStorage.setItem('theme', nowDark ? 'dark' : 'light'); } catch (e) {}
-        try { var p = JSON.parse(localStorage.getItem('inema.prefs') || '{}'); p.theme = nowDark ? 'inema-dark' : 'claro'; localStorage.setItem('inema.prefs', JSON.stringify(p)); } catch (e) {}
+        try { var p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}'); p.theme = nowDark ? 'ARCKHÉ-dark' : 'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); } catch (e) {}
         sync();
       });
     })();
   </script>
-<!-- learn.js + INEMA.init() POR ÚLTIMO -->
+<!-- learn.js + ARCKHÉ.init() POR ÚLTIMO -->
 <script src="../../assets/learn.js"></script>
 <script>
-    if (window.INEMA && typeof window.INEMA.init === 'function') { window.INEMA.init({ autoResume: true }); }
+    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init({ autoResume: true }); }
   </script>
 </body>
 </html>

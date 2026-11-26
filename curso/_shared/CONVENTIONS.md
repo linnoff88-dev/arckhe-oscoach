@@ -5,13 +5,13 @@ Doc curto para os builders das trilhas/módulos. A **foundation** (landing +
 estrutura dela. Aqui ficam só as convenções travadas que TODA página precisa respeitar.
 
 ## 0. courseId (travado)
-- `courseId = oscoach`. Em TODA página: `<meta name="inema-course" content="oscoach">`.
-- O manifesto e o storage usam esse id (`inema.oscoach.*`). Nêo invente outro.
+- `courseId = oscoach`. Em TODA página: `<meta name="ARCKHÉ-course" content="oscoach">`.
+- O manifesto e o storage usam esse id (`ARCKHÉ.oscoach.*`). Nêo invente outro.
 
 ## 1. Ordem do `<head>` (obrigatória — Erros #18/#28)
-1. `<meta charset>` + `<meta viewport>` + `<meta name="inema-course" content="oscoach">`
+1. `<meta charset>` + `<meta viewport>` + `<meta name="ARCKHÉ-course" content="oscoach">`
 2. **Anti-FOUC** (snippet `_shared/head-antifouc.html`) — PRIMEIRO script, antes do Tailwind.
-3. **Manifesto** — `<script type="application/json" data-inema-manifest>` com o conteúdo
+3. **Manifesto** — `<script type="application/json" data-ARCKHÉ-manifest>` com o conteúdo
    de `_shared/manifest.json` **verbatim** (idêntico em todas as páginas).
 4. Tailwind CDN + `tailwind.config` (primary `#FACC15`, paleta `dark`).
 5. Google Fonts (Inter).
@@ -21,8 +21,8 @@ estrutura dela. Aqui ficam só as convenções travadas que TODA página precisa
 
 ## 2. Fim do `<body>` (obrigatório)
 - As 3 funções-núcleo v1 inline: `toggleTopic`, theme toggle (sol/lua), `openModal/closeModal`.
-- Depois: `_shared/init.html` → `<script src="REL/assets/learn.js">` + `INEMA.init()` por ÚLTIMO.
-- Em página de MÓDULO pode usar `INEMA.init({ autoResume: true })`.
+- Depois: `_shared/init.html` → `<script src="REL/assets/learn.js">` + `ARCKHÉ.init()` por ÚLTIMO.
+- Em página de MÓDULO pode usar `ARCKHÉ.init({ autoResume: true })`.
 
 ## 3. Caminhos relativos por profundidade (REL)
 | Página | REL (assets) | learn.css / learn.js |
@@ -34,47 +34,47 @@ Nav (ver `_shared/nav.html`): logo → `../../index.html` (em curso/trilhaN/) ou
 (landing). Trilha ativa → `index.html`; outras → `../trilhaM/index.html`. Na landing, todas
 as trilhas → `curso/trilhaM/index.html` e nenhuma fica ativa.
 
-## 4. `data-inema-*` — contrato de ancoragem (Erro #19). TOKENS NUMÉRICOS.
+## 4. `data-ARCKHÉ-*` — contrato de ancoragem (Erro #19). TOKENS NUMÉRICOS.
 > **DECISêO TRAVADA (lendo o código real de `learn.js` `keyParts`):** o **track** é
 > derivado do id do tópico — `modulo-1-1#topico-3` → módulo `1-1` → track `1` (primeiro
-> segmento). Por isso `data-inema-track`, o `n` do manifesto e o escopo `trilha:N` usam o
+> segmento). Por isso `data-ARCKHÉ-track`, o `n` do manifesto e o escopo `trilha:N` usam o
 > **número** `1`..`5` — **NêO** `trilha1`. A pasta continua `trilhaN`; o atributo é só o número.
 
 Markup por página de MÓDULO (`curso/trilhaN/modulo-N-Y.html`):
 ```html
 <!-- elemento exterior do conteúdo do módulo -->
-<main id="conteudo" data-inema-module="N-Y" data-inema-track="N"> … </main>
+<main id="conteudo" data-ARCKHÉ-module="N-Y" data-ARCKHÉ-track="N"> … </main>
 
 <!-- cada um dos K tópicos é uma <section> -->
-<section id="topico-3" data-inema-topic="modulo-N-Y#topico-3"
+<section id="topico-3" data-ARCKHÉ-topic="modulo-N-Y#topico-3"
          class="mb-16" style="scroll-margin-top:5rem"> … </section>
 
 <!-- prosa anotável: blockId determinístico mN-Y-tT-pP -->
-<p data-inema-block="m1-1-t3-p2"> … </p>
+<p data-ARCKHÉ-block="m1-1-t3-p2"> … </p>
 ```
-- `data-inema-topic` = `modulo-N-Y#topico-T` (T = ordem estável 1..K). É o id de
+- `data-ARCKHÉ-topic` = `modulo-N-Y#topico-T` (T = ordem estável 1..K). É o id de
   progresso/notas — **nêo** depende de classe visual.
-- `data-inema-module` = `N-Y` (ex.: `1-1`). `data-inema-track` = `N` (ex.: `1`).
-- O nº de `[data-inema-topic]` no DOM do módulo **tem que bater** com o `topics` daquele
+- `data-ARCKHÉ-module` = `N-Y` (ex.: `1-1`). `data-ARCKHÉ-track` = `N` (ex.: `1`).
+- O nº de `[data-ARCKHÉ-topic]` no DOM do módulo **tem que bater** com o `topics` daquele
   módulo no manifesto (LOCKED — ver tabela §6). Divergiu → % do curso quebra (#28).
 
 ## 5. Controles da camada de aprendizagem
-- **Marcar lido** (1 por `<section>` de tópico): `<button data-inema-read-toggle
-  aria-pressed="false">` com os 4 spans canônicos `inema-ico-todo/inema-ico-done/
-  inema-label-todo/inema-label-done`. Sempre `justify-start` (#1/#20). O JS pega o id do
-  `[data-inema-topic]` ancestral.
-- **Dúvida** (por tópico): `<button data-inema-doubt-toggle aria-pressed="false">`.
-- **Medidores**: `data-inema-meter="curso" | "trilha:N" | "modulo:N-Y"`. Anel = `class="inema-ring"`
-  + `<span class="inema-ring__value" data-inema-meter-pct>`. Barra = `.inema-bar` +
-  `.inema-bar__fill[data-inema-meter-fill]` + slots `[data-inema-meter-pct]`/`[data-inema-meter-frac]`.
+- **Marcar lido** (1 por `<section>` de tópico): `<button data-ARCKHÉ-read-toggle
+  aria-pressed="false">` com os 4 spans canônicos `ARCKHÉ-ico-todo/ARCKHÉ-ico-done/
+  ARCKHÉ-label-todo/ARCKHÉ-label-done`. Sempre `justify-start` (#1/#20). O JS pega o id do
+  `[data-ARCKHÉ-topic]` ancestral.
+- **Dúvida** (por tópico): `<button data-ARCKHÉ-doubt-toggle aria-pressed="false">`.
+- **Medidores**: `data-ARCKHÉ-meter="curso" | "trilha:N" | "modulo:N-Y"`. Anel = `class="ARCKHÉ-ring"`
+  + `<span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct>`. Barra = `.ARCKHÉ-bar` +
+  `.ARCKHÉ-bar__fill[data-ARCKHÉ-meter-fill]` + slots `[data-ARCKHÉ-meter-pct]`/`[data-ARCKHÉ-meter-frac]`.
   O JS deriva % do read-map sobre o manifesto — nunca persista %.
-- **TOC + scrollspy** (módulo): `<nav data-inema-toc>` com `<a href="#topico-T">` por seçêo.
+- **TOC + scrollspy** (módulo): `<nav data-ARCKHÉ-toc>` com `<a href="#topico-T">` por seçêo.
 - **Accordions** (tópicos no índice de trilha): mantêm `onclick="toggleTopic(this)"` +
   `aria-expanded` + `aria-controls` no painel `.topic-explanation` (#26).
 - **Jornada / Aparência**: já vêm no nav (`_shared/nav.html`) — nêo duplicar a lógica.
 
 ## 6. Manifesto — módulos e contagem de tópicos (LOCKED)
-Use `_shared/manifest.json` verbatim. Contagens travadas (= nº de `[data-inema-topic]` reais):
+Use `_shared/manifest.json` verbatim. Contagens travadas (= nº de `[data-ARCKHÉ-topic]` reais):
 
 | Trilha (cor) | Módulos · tópicos |
 |---|---|

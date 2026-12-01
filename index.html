@@ -4,39 +4,39 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="oscoach" name="inema-course"/>
+<meta content="oscoach" name="arckhe-course"/>
 <title>Engenharia de Sistemas Operacionais de IA — do zero ao OS vivo | AIOS</title>
 <!-- 1) ANTI-FOUC — PRIMEIRO no <head>, antes do Tailwind (Erro #18) -->
 <script>
   (function () {
     try {
       var html = document.documentElement;
-      var DEF = { theme: 'inema-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
+      var DEF = { theme: 'arckhe-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
       function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
       var p = clone(DEF);
       try {
-        var raw = localStorage.getItem('inema.prefs');
+        var raw = localStorage.getItem('arckhe.prefs');
         if (raw) {
           var parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') { for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k]; }
         } else {
           var legacy = localStorage.getItem('theme');
-          if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'inema-dark';
+          if (legacy === 'light') p.theme = 'claro'; else if (legacy === 'dark') p.theme = 'arckhe-dark';
         }
       } catch (e) { p = clone(DEF); }
       var THEMES = {
-        'inema-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' },
+        'arckhe-dark': { dark: true, attr: null, cs: 'dark' }, 'claro': { dark: false, attr: null, cs: 'light' },
         'sepia': { dark: false, attr: 'sepia', cs: 'light' }, 'foco': { dark: null, attr: 'foco', cs: null },
         'contraste': { dark: true, attr: 'contraste', cs: 'dark' }
       };
-      var t = THEMES[p.theme] || THEMES['inema-dark'];
+      var t = THEMES[p.theme] || THEMES['arckhe-dark'];
       if (t.dark === true) html.classList.add('dark'); else if (t.dark === false) html.classList.remove('dark');
       if (t.attr) html.setAttribute('data-theme', t.attr); else html.removeAttribute('data-theme');
       html.style.colorScheme = (t.cs ? t.cs : (html.classList.contains('dark') ? 'dark' : 'light'));
       html.setAttribute('data-font', p.font || 'inter');
       html.setAttribute('data-accent', p.accent || 'emerald');
       var s = html.style, scale = (+p.fontScale || 100);
-      s.setProperty('--inema-font-scale', (scale / 100).toString());
+      s.setProperty('--arckhe-font-scale', (scale / 100).toString());
       s.setProperty('font-size', scale + '%');
       s.setProperty('--measure', (+p.lineWidth || 68) + 'ch');
       s.setProperty('--lh-body', (+p.leading || 1.7).toString());
@@ -51,7 +51,7 @@
   })();
   </script>
 <!-- 2) MANIFESTO DO CURSO (idêntico em toda página — Erro #28) -->
-<script data-inema-manifest="" type="application/json">
+<script data-arckhe-manifest="" type="application/json">
 {
   "course": "oscoach",
   "tracks": [
@@ -198,8 +198,8 @@
   </style>
 <!-- 5) learn.css DEPOIS do CSS base -->
 <link href="assets/learn.css" rel="stylesheet"/>
-<link href="https://inematds.github.io/oscoach/" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/oscoach/en/" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/oscoach/es/" hreflang="es" rel="alternate"/><link href="https://inematds.github.io/oscoach/" hreflang="x-default" rel="alternate"/><link href="https://inematds.github.io/oscoach/" rel="canonical"/></head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="./" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<link href="https://linnoff88-dev.github.io/arckhe-oscoach/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/en/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/es/" hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/" hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/" rel="canonical"/></head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="arckhe-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="./" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <!-- NAV (profundidade LANDING: logo -> index.html; trilhas -> curso/trilhaM/) -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -211,7 +211,7 @@
 <span class="font-bold text-lg hidden sm:inline">AIOS</span>
 </a>
 <span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ</a>
 </div>
 <div class="flex items-center gap-1 sm:gap-1.5">
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors whitespace-nowrap" href="curso/trilha1/index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentos</span></a>
@@ -220,61 +220,61 @@
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors whitespace-nowrap" href="curso/trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Passo a passo</span></a>
 <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors whitespace-nowrap" href="curso/trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Avançado</span></a>
 <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
-<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-inema-journey-open="" type="button">
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-arckhe-journey-open="" type="button">
 <span aria-hidden="true">◷</span><span class="hidden md:inline">Minha jornada</span>
-<span class="inema-journey-badge" data-count="0" data-inema-journey-badge=""></span>
+<span class="arckhe-journey-badge" data-count="0" data-inema-journey-badge=""></span>
 </button>
 <div class="relative">
-<button aria-expanded="false" class="inema-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-inema-appearance-toggle="#inema-appearance-panel" type="button">
+<button aria-expanded="false" class="arckhe-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-inema-appearance-toggle="#inema-appearance-panel" type="button">
 <span aria-hidden="true">◑</span><span class="hidden md:inline">Aparência</span>
 </button>
-<div class="inema-appearance-pop right-0" data-inema-appearance="" id="inema-appearance-panel">
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tema</span>
-<div class="inema-segment">
-<button data-inema-set-theme="inema-dark" type="button">Escuro</button>
-<button data-inema-set-theme="claro" type="button">Claro</button>
-<button data-inema-set-theme="sepia" type="button">Sépia</button>
+<div class="arckhe-appearance-pop right-0" data-inema-appearance="" id="inema-appearance-panel">
+<div class="arckhe-pref-group"><span class="arckhe-pref-group__label">Tema</span>
+<div class="arckhe-segment">
+<button data-arckhe-set-theme="arckhe-dark" type="button">Escuro</button>
+<button data-arckhe-set-theme="claro" type="button">Claro</button>
+<button data-arckhe-set-theme="sepia" type="button">Sépia</button>
 </div>
-<div class="inema-segment">
-<button data-inema-set-theme="foco" type="button">Foco</button>
-<button data-inema-set-theme="contraste" type="button">Alto contraste</button>
-</div>
-</div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Fonte</span>
-<div class="inema-segment">
-<button data-inema-set-font="inter" type="button">Inter</button>
-<button data-inema-set-font="system" type="button">Sistema</button>
-<button data-inema-set-font="leitura" type="button">Leitura</button>
+<div class="arckhe-segment">
+<button data-arckhe-set-theme="foco" type="button">Foco</button>
+<button data-arckhe-set-theme="contraste" type="button">Alto contraste</button>
 </div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Tamanho</span>
-<div class="inema-segment">
-<button data-inema-set-fontscale="100" type="button">A</button>
-<button data-inema-set-fontscale="112" type="button">A+</button>
-<button data-inema-set-fontscale="125" type="button">A++</button>
+<div class="arckhe-pref-group"><span class="arckhe-pref-group__label">Fonte</span>
+<div class="arckhe-segment">
+<button data-arckhe-set-font="inter" type="button">Inter</button>
+<button data-arckhe-set-font="system" type="button">Sistema</button>
+<button data-arckhe-set-font="leitura" type="button">Leitura</button>
 </div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Largura</span>
-<div class="inema-segment">
-<button data-inema-set-linewidth="60" type="button">Estreito</button>
-<button data-inema-set-linewidth="68" type="button">Médio</button>
-<button data-inema-set-linewidth="75" type="button">Largo</button>
+<div class="arckhe-pref-group"><span class="arckhe-pref-group__label">Tamanho</span>
+<div class="arckhe-segment">
+<button data-arckhe-set-fontscale="100" type="button">A</button>
+<button data-arckhe-set-fontscale="112" type="button">A+</button>
+<button data-arckhe-set-fontscale="125" type="button">A++</button>
 </div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Entrelinha</span>
-<div class="inema-segment">
-<button data-inema-set-leading="1.45" type="button">Compacto</button>
-<button data-inema-set-leading="1.7" type="button">Confortável</button>
+<div class="arckhe-pref-group"><span class="arckhe-pref-group__label">Largura</span>
+<div class="arckhe-segment">
+<button data-arckhe-set-linewidth="60" type="button">Estreito</button>
+<button data-arckhe-set-linewidth="68" type="button">Médio</button>
+<button data-arckhe-set-linewidth="75" type="button">Largo</button>
 </div>
 </div>
-<div class="inema-pref-group"><span class="inema-pref-group__label">Acento</span>
-<div class="inema-accent-grid">
-<button aria-label="Acento esmeralda" data-inema-set-accent="emerald" type="button"></button>
-<button aria-label="Acento azul" data-inema-set-accent="blue" type="button"></button>
-<button aria-label="Acento roxo" data-inema-set-accent="purple" type="button"></button>
-<button aria-label="Acento âmbar" data-inema-set-accent="amber" type="button"></button>
-<button aria-label="Acento teal" data-inema-set-accent="teal" type="button"></button>
-<button aria-label="Acento rosa" data-inema-set-accent="rose" type="button"></button>
+<div class="arckhe-pref-group"><span class="arckhe-pref-group__label">Entrelinha</span>
+<div class="arckhe-segment">
+<button data-arckhe-set-leading="1.45" type="button">Compacto</button>
+<button data-arckhe-set-leading="1.7" type="button">Confortável</button>
+</div>
+</div>
+<div class="arckhe-pref-group"><span class="arckhe-pref-group__label">Acento</span>
+<div class="arckhe-accent-grid">
+<button aria-label="Acento esmeralda" data-arckhe-set-accent="emerald" type="button"></button>
+<button aria-label="Acento azul" data-arckhe-set-accent="blue" type="button"></button>
+<button aria-label="Acento roxo" data-arckhe-set-accent="purple" type="button"></button>
+<button aria-label="Acento âmbar" data-arckhe-set-accent="amber" type="button"></button>
+<button aria-label="Acento teal" data-arckhe-set-accent="teal" type="button"></button>
+<button aria-label="Acento rosa" data-arckhe-set-accent="rose" type="button"></button>
 </div>
 </div>
 </div>
@@ -294,7 +294,7 @@
 <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-2 sm:p-3 mb-7 overflow-hidden">
 <img alt="OS Coach, o Arquiteto de Sistemas de IA: você constrói a base. As seis camadas Identidade, Contexto, Regras, Skills, Tools e Agentes formando o Agentic OS, sob o lema arquitetura, lógica e estrutura." class="w-full h-auto rounded-xl" src="assets/os-coach-banner.png"/>
 </div>
-<span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-5">CURSO INEMA.CLUB · AIOS</span>
+<span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-5">CURSO ARCKHÉ · AIOS</span>
 <h1 class="text-4xl sm:text-5xl font-bold mb-4 leading-tight">Engenharia de Sistemas Operacionais de IA<span class="text-emerald-400"> — do zero ao OS vivo</span></h1>
 <p class="text-lg sm:text-xl text-neutral-400 max-w-3xl mb-8">Construa centros de comando de IA, uma camada por vez, sem virar engenheiro. A tese do curso: <strong class="text-neutral-300">não instale um OS agente — cultive-o.</strong></p>
 <!-- Hero SVG: a pilha das 6 camadas -->
@@ -353,7 +353,7 @@
 <!-- Controles da camada de aprendizagem (landing) -->
 <div class="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-4">
 <a class="inline-flex items-center justify-center px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-semibold transition-colors" href="curso/trilha1/index.html">Começar pela Trilha 1 →</a>
-<button class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-dark-800 border border-dark-600 text-neutral-200 hover:bg-dark-700 transition-colors font-semibold" data-inema-journey-open="" type="button">
+<button class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-dark-800 border border-dark-600 text-neutral-200 hover:bg-dark-700 transition-colors font-semibold" data-arckhe-journey-open="" type="button">
 <span aria-hidden="true">◷</span> Minha jornada
           </button>
 <a class="hidden inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-primary/10 border border-primary/30 text-primary hover:bg-primary/10 transition-colors font-semibold" href="#" id="resume-cta">
@@ -361,12 +361,12 @@
           </a>
 <!-- medidor do curso inteiro (derivado do read-map sobre o manifesto) -->
 <div class="flex items-center gap-3">
-<div aria-label="Progresso do curso" class="inema-ring" data-inema-meter="curso">
-<span class="inema-ring__value" data-inema-meter-pct="">0%</span>
+<div aria-label="Progresso do curso" class="arckhe-ring" data-inema-meter="curso">
+<span class="arckhe-ring__value" data-inema-meter-pct="">0%</span>
 </div>
 <div class="text-sm">
 <div class="font-semibold text-neutral-200">Seu progresso</div>
-<div class="inema-meter-label" data-inema-meter="curso"><span data-inema-meter-frac="">0 de 0</span> tópicos</div>
+<div class="arckhe-meter-label" data-inema-meter="curso"><span data-inema-meter-frac="">0 de 0</span> tópicos</div>
 </div>
 </div>
 </div>
@@ -377,7 +377,7 @@
 <!-- O QUE É -->
 <section>
 <h2 class="text-2xl font-bold mb-6">O que é um Sistema Operacional de IA</h2>
-<div class="inema-prose">
+<div class="arckhe-prose">
 <p class="text-neutral-300 leading-relaxed mb-4">Um <strong class="text-emerald-400">Sistema Operacional de IA (AIOS)</strong> é, na essência, um <strong class="text-neutral-100">centro de comando para um domínio específico</strong> da sua vida ou do seu negócio. Não é um produto único que você instala — é <strong class="text-neutral-100">um punhado de pastas + um arquivo de identidade</strong> (o <span class="font-mono text-sm bg-dark-700 px-1.5 py-0.5 rounded">CLAUDE.md</span>), agnóstico à ferramenta (serve Claude Code, Codex, open code).</p>
 <p class="text-neutral-300 leading-relaxed">O autor mantém vários: um <strong class="text-neutral-100">Freedom OS</strong> (residências e passaportes), um <strong class="text-neutral-100">Tax OS</strong> (leis e auditorias), um <strong class="text-neutral-100">Skool OS</strong> (anúncios na voz dele), além de Health OS e Marketing OS. Cada domínio vira um OS sob medida. A regra de ouro: <strong class="text-emerald-400">cultive, não instale</strong> — um fim de semana leva a 80%, mas só fica sólido com uso diário e auditoria.</p>
 </div>
@@ -407,7 +407,7 @@
 <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-6">
 <div class="text-xs font-semibold text-emerald-400 mb-2">ATUALIZADO · OUTUBRO DE 2026</div>
 <h2 class="text-2xl font-bold mb-3">O que entrou nesta versão</h2>
-<p class="text-neutral-400 mb-4 max-w-3xl">As 6 camadas continuam as mesmas. Cada uma ganhou o que o ecossistema INEMA aprendeu desde junho, mais um módulo novo no fim.</p>
+<p class="text-neutral-400 mb-4 max-w-3xl">As 6 camadas continuam as mesmas. Cada uma ganhou o que o ecossistema ARCKHÉ aprendeu desde junho, mais um módulo novo no fim.</p>
 <ul class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
 <li>🔁 <strong>Identidade portátil:</strong> AGENTS.md + CLAUDE.md e as Lessons <a class="text-emerald-400 hover:underline" href="curso/trilha2/modulo-2-1.html#topico-9">(2.1)</a></li>
 <li>🧳 <strong>Contexto portátil:</strong> /prime, handoff e faixas de contexto <a class="text-emerald-400 hover:underline" href="curso/trilha2/modulo-2-2.html#topico-9">(2.2)</a></li>
@@ -432,7 +432,7 @@
 <h3 class="text-xl font-bold mb-2 group-hover:text-emerald-400 transition-colors">📦 O que é, as 6 camadas e o glossário</h3>
 <p class="text-sm text-neutral-400">O modelo mental e o vocabulário. Ninguém avança sem entender os termos. 3 módulos.</p>
 </div>
-<div aria-label="Progresso da Trilha 1" class="inema-ring flex-shrink-0" data-inema-meter="trilha:1"><span class="inema-ring__value" data-inema-meter-pct="">0%</span></div>
+<div aria-label="Progresso da Trilha 1" class="arckhe-ring flex-shrink-0" data-inema-meter="trilha:1"><span class="arckhe-ring__value" data-inema-meter-pct="">0%</span></div>
 </div>
 </a>
 <!-- T2 -->
@@ -443,7 +443,7 @@
 <h3 class="text-xl font-bold mb-2 group-hover:text-blue-400 transition-colors">🪪 Identidade, Substrato e Regras</h3>
 <p class="text-sm text-neutral-400">As camadas de fundação (estáticas). Sem elas, agentes não têm em que se apoiar. 3 módulos.</p>
 </div>
-<div aria-label="Progresso da Trilha 2" class="inema-ring flex-shrink-0" data-inema-meter="trilha:2"><span class="inema-ring__value" data-inema-meter-pct="">0%</span></div>
+<div aria-label="Progresso da Trilha 2" class="arckhe-ring flex-shrink-0" data-inema-meter="trilha:2"><span class="arckhe-ring__value" data-inema-meter-pct="">0%</span></div>
 </div>
 </a>
 <!-- T3 -->
@@ -454,7 +454,7 @@
 <h3 class="text-xl font-bold mb-2 group-hover:text-purple-400 transition-colors">🤖 Habilidades, Ferramentas e Agentes</h3>
 <p class="text-sm text-neutral-400">As camadas de ação (dinâmicas). Verbos e braços ao OS — só depois da base. 3 módulos.</p>
 </div>
-<div aria-label="Progresso da Trilha 3" class="inema-ring flex-shrink-0" data-inema-meter="trilha:3"><span class="inema-ring__value" data-inema-meter-pct="">0%</span></div>
+<div aria-label="Progresso da Trilha 3" class="arckhe-ring flex-shrink-0" data-inema-meter="trilha:3"><span class="arckhe-ring__value" data-inema-meter-pct="">0%</span></div>
 </div>
 </a>
 <!-- T4 -->
@@ -465,7 +465,7 @@
 <h3 class="text-xl font-bold mb-2 group-hover:text-amber-400 transition-colors">⚙️ Seu primeiro OS com o /os-coach</h3>
 <p class="text-sm text-neutral-400">100% mão na massa: do <span class="font-mono text-xs">start</span> ao <span class="font-mono text-xs">audit</span>, camada por camada. 6 módulos.</p>
 </div>
-<div aria-label="Progresso da Trilha 4" class="inema-ring flex-shrink-0" data-inema-meter="trilha:4"><span class="inema-ring__value" data-inema-meter-pct="">0%</span></div>
+<div aria-label="Progresso da Trilha 4" class="arckhe-ring flex-shrink-0" data-inema-meter="trilha:4"><span class="arckhe-ring__value" data-inema-meter-pct="">0%</span></div>
 </div>
 </a>
 <!-- T5 -->
@@ -476,7 +476,7 @@
 <h3 class="text-xl font-bold mb-2 group-hover:text-teal-400 transition-colors">🗽 Domínios reais &amp; produção</h3>
 <p class="text-sm text-neutral-400">A pizza muda de forma em 6 domínios (Tax, Sales, Support, Content, Consulting, Freedom) + padrões de produção, casos reais do ecossistema e o OS que trabalha horas sozinho. 7 módulos.</p>
 </div>
-<div aria-label="Progresso da Trilha 5" class="inema-ring flex-shrink-0" data-inema-meter="trilha:5"><span class="inema-ring__value" data-inema-meter-pct="">0%</span></div>
+<div aria-label="Progresso da Trilha 5" class="arckhe-ring flex-shrink-0" data-inema-meter="trilha:5"><span class="arckhe-ring__value" data-inema-meter-pct="">0%</span></div>
 </div>
 </a>
 </div>
@@ -507,13 +507,13 @@
 <section class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 sm:p-8">
 <h2 class="text-xl font-bold mb-3">Créditos e fonte</h2>
 <p class="text-neutral-300 text-sm leading-relaxed">Curso baseado no módulo do <strong class="text-neutral-100">Living Course</strong> da comunidade <strong class="text-neutral-100">earlyaidopters</strong> + a skill open-source <strong class="text-neutral-100">OS Coach</strong>. O <span class="font-mono text-xs">/os-coach</span> guia uma pessoa não técnica a construir o próprio OS agêntico, uma camada por vez, no loop <em>Perguntar → Construir → Persistir → Próximo → Auditar</em>.</p>
-<a class="inline-flex items-center gap-2 mt-4 text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://github.com/inematds/os-coach" rel="noopener" target="_blank">github.com/inematds/os-coach ↗</a>
+<a class="inline-flex items-center gap-2 mt-4 text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://github.com/linnoff88-dev/arckhe-os-coach" rel="noopener" target="_blank">github.com/linnoff88-dev/os-coach ↗</a>
 </section>
 </div>
 </main>
 <footer class="border-t border-dark-600 py-8 mt-8">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Engenharia de AIOS · INEMA.CLUB — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a></p>
+<p>Engenharia de AIOS · ARCKHÉ — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ</a></p>
 </div>
 </footer>
 <!-- SCRIPTS NÚCLEO v1 -->
@@ -536,9 +536,9 @@
         html.style.colorScheme = nowDark ? 'dark' : 'light';
         try { localStorage.setItem('theme', nowDark ? 'dark' : 'light'); } catch (e) {}
         try {
-          var p = JSON.parse(localStorage.getItem('inema.prefs') || '{}');
-          p.theme = nowDark ? 'inema-dark' : 'claro';
-          localStorage.setItem('inema.prefs', JSON.stringify(p));
+          var p = JSON.parse(localStorage.getItem('arckhe.prefs') || '{}');
+          p.theme = nowDark ? 'arckhe-dark' : 'claro';
+          localStorage.setItem('arckhe.prefs', JSON.stringify(p));
         } catch (e) {}
         sync();
       });
@@ -547,7 +547,7 @@
     // "Continuar de onde parei": revela e aponta para o último módulo visitado.
     (function () {
       try {
-        var raw = localStorage.getItem('inema.oscoach.meta');
+        var raw = localStorage.getItem('arckhe.oscoach.meta');
         if (!raw) return;
         var meta = JSON.parse(raw);
         if (meta && meta.lastModuleHref) {
@@ -557,7 +557,7 @@
       } catch (e) {}
     })();
   </script>
-<!-- learn.js + INEMA.init() POR ÚLTIMO -->
+<!-- learn.js + ARCKHÉ.init() POR ÚLTIMO -->
 <script src="assets/learn.js"></script>
 <script>
     if (window.INEMA && typeof window.INEMA.init === 'function') { window.INEMA.init(); }

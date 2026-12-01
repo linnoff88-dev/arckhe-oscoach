@@ -6,7 +6,7 @@ from bs4 import BeautifulSoup,Comment,Doctype
 import json,re,hashlib
 ROOT=Path(__file__).resolve().parents[1]
 ATTRS=('aria-label','title','alt','placeholder')
-SKIP=('OS Coach','AIOS','INEMA.CLUB','PT','EN','ES','OpenClaw','T1','T2','T3','T4','T5')
+SKIP=('OS Coach','AIOS','ARCKHÉ','PT','EN','ES','OpenClaw','T1','T2','T3','T4','T5')
 def norm(s):return re.sub(r'\s+',' ',str(s)).strip()
 def ident(s):return hashlib.sha256(s.encode()).hexdigest()[:16]
 def pages():return [ROOT/'index.html',*sorted(x for x in (ROOT/'curso').rglob('*.html') if '_shared' not in x.parts)]

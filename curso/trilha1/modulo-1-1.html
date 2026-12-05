@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="oscoach" name="ARCKHÉ-course"/>
-<title>Módulo 1.1 · O que é um Sistema Operacional de IA | AIOS</title>
-<!-- ANTI-FOUC (Erro #18) -->
-<script>
-  (function () {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="oscoach" name="ARCKHÉ-course"> <title>Módulo 1.1 · O que é um Sistema Operacional de IA | AIOS</title> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
@@ -34,11 +55,7 @@
       var a = ACC[p.accent] || ACC.emerald;
       s.setProperty('--accent-h', a[0]+''); s.setProperty('--accent-s', a[1]+'%'); s.setProperty('--accent-l', a[2]+'%'); s.setProperty('--accent', 'hsl(' + a[0] + ' ' + a[1] + '% ' + a[2] + '%)');
     } catch (err) { try { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme = 'dark'; } catch (e) {} }
-  })();
-  </script>
-<!-- MANIFESTO (idêntico em toda página — Erro #28) -->
-<script data-ARCKHÉ-manifest="" type="application/json">
-{
+  })(); </script> <script data-arckhé-manifest="" type="application/json"> {
   "course": "oscoach",
   "tracks": [
     { "n": "1", "title": "Fundamentos", "modules": [
@@ -48,7 +65,7 @@
     ]},
     { "n": "2", "title": "Técnica I · Base", "modules": [
       { "id": "2-1", "title": "Identidade — o arquivo-alma (CLAUDE.md)", "topics": 9, "href": "curso/trilha2/modulo-2-1.html" },
-      { "id": "2-2", "title": "Substrato & Contexto — o caminhêo de lixo em chamas", "topics": 9, "href": "curso/trilha2/modulo-2-2.html" },
+      { "id": "2-2", "title": "Substrato & Contexto — o caminhão de lixo em chamas", "topics": 9, "href": "curso/trilha2/modulo-2-2.html" },
       { "id": "2-3", "title": "Regras & Ganchos — as cercas", "topics": 9, "href": "curso/trilha2/modulo-2-3.html" }
     ]},
     { "n": "3", "title": "Técnica II · Capacidade", "modules": [
@@ -70,625 +87,17 @@
       { "id": "5-3", "title": "Support OS", "topics": 7, "href": "curso/trilha5/modulo-5-3.html" },
       { "id": "5-4", "title": "Content OS", "topics": 7, "href": "curso/trilha5/modulo-5-4.html" },
       { "id": "5-5", "title": "Consulting OS", "topics": 7, "href": "curso/trilha5/modulo-5-5.html" },
-      { "id": "5-6", "title": "Freedom OS & padrões de produçêo", "topics": 8, "href": "curso/trilha5/modulo-5-6.html" },
+      { "id": "5-6", "title": "Freedom OS & padrões de produção", "topics": 8, "href": "curso/trilha5/modulo-5-6.html" },
       { "id": "5-7", "title": "OS que trabalha horas sozinho", "topics": 7, "href": "curso/trilha5/modulo-5-7.html" }
     ]}
   ]
-}
-</script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-
-    /* Light mode — Parte 1: base */
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    /* Light mode — Parte 2: acento (emerald) */
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5,150,105,0.12); }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .bg-emerald-900\/20 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .bg-emerald-900\/30 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5,150,105,0.25); }
-    html:not(.dark) .hover\:bg-emerald-500\/30:hover { background-color: rgba(5,150,105,0.18); }
-
-    /* nav: hover das outras trilhas */
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.08); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13,148,136,0.08); }
-
-    /* Light mode — Parte 3: gradientes + especiais */
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.08); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-
-    /* Light mode — Parte 4: nav */
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    /* Parte 5: bordas suavizadas no DARK */
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-
-    /* SVG no claro */
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-
-    @keyframes m11-pulse { 0%,100% { opacity:.55 } 50% { opacity:1 } }
-    @media (prefers-reduced-motion: no-preference) {
-      .m11-a { animation: m11-pulse 2.8s ease-in-out infinite; }
-      .m11-a:nth-child(2){animation-delay:.25s} .m11-a:nth-child(3){animation-delay:.5s}
-      .m11-a:nth-child(4){animation-delay:.75s} .m11-a:nth-child(5){animation-delay:1s}
-    }
-  </style>
-<link href="../../assets/learn.css" rel="stylesheet"/>
-<link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha1/modulo-1-1.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/en/curso/trilha1/modulo-1-1.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/es/curso/trilha1/modulo-1-1.html" hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha1/modulo-1-1.html" hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha1/modulo-1-1.html" rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-1-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha1/modulo-1-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha1/modulo-1-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<!-- NAV (curso/trilhaN/ — T1 ATIVA) -->
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14 gap-2">
-<div class="flex items-center space-x-3 flex-shrink-0">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">AIOS</span>
-</a>
-<span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center gap-1 sm:gap-1.5">
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10 whitespace-nowrap" href="index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentos</span></a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors whitespace-nowrap" href="../trilha2/index.html"><span class="lg:hidden">T2</span><span class="hidden lg:inline">Técnica I</span></a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors whitespace-nowrap" href="../trilha3/index.html"><span class="lg:hidden">T3</span><span class="hidden lg:inline">Técnica II</span></a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors whitespace-nowrap" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Passo a passo</span></a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors whitespace-nowrap" href="../trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Avançado</span></a>
-<span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
-<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
-<span aria-hidden="true">◷</span><span class="hidden md:inline">Minha jornada</span>
-<span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
-</button>
-<div class="relative">
-<button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-ARCKHÉ-appearance-toggle="#ARCKHÉ-appearance-panel" type="button">
-<span aria-hidden="true">◑</span><span class="hidden md:inline">Aparência</span>
-</button>
-<div class="ARCKHÉ-appearance-pop right-0" data-ARCKHÉ-appearance="" id="ARCKHÉ-appearance-panel">
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Escuro</button><button data-ARCKHÉ-set-theme="claro" type="button">Claro</button><button data-ARCKHÉ-set-theme="sepia" type="button">Sépia</button></div>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="foco" type="button">Foco</button><button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fonte</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-font="inter" type="button">Inter</button><button data-ARCKHÉ-set-font="system" type="button">Sistema</button><button data-ARCKHÉ-set-font="leitura" type="button">Leitura</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamanho</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-fontscale="100" type="button">A</button><button data-ARCKHÉ-set-fontscale="112" type="button">A+</button><button data-ARCKHÉ-set-fontscale="125" type="button">A++</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Largura</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-linewidth="60" type="button">Estreito</button><button data-ARCKHÉ-set-linewidth="68" type="button">Médio</button><button data-ARCKHÉ-set-linewidth="75" type="button">Largo</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entrelinha</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button><button data-ARCKHÉ-set-leading="1.7" type="button">Confortável</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span>
-<div class="ARCKHÉ-accent-grid">
-<button aria-label="Acento esmeralda" data-ARCKHÉ-set-accent="emerald" type="button"></button>
-<button aria-label="Acento azul" data-ARCKHÉ-set-accent="blue" type="button"></button>
-<button aria-label="Acento roxo" data-ARCKHÉ-set-accent="purple" type="button"></button>
-<button aria-label="Acento âmbar" data-ARCKHÉ-set-accent="amber" type="button"></button>
-<button aria-label="Acento teal" data-ARCKHÉ-set-accent="teal" type="button"></button>
-<button aria-label="Acento rosa" data-ARCKHÉ-set-accent="rose" type="button"></button>
-</div>
-</div>
-</div>
-</div>
-<button aria-label="Alternar tema claro/escuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<main data-ARCKHÉ-module="1-1" data-ARCKHÉ-track="1" id="conteudo">
-<!-- BREADCRUMB -->
-<nav aria-label="Trilha de navegaçêo" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-emerald-400" href="../../index.html">Início</a><span>/</span>
-<a class="hover:text-emerald-400" href="index.html">Trilha 1</a><span>/</span>
-<span class="text-emerald-400">Módulo 1.1</span>
-</div>
-</nav>
-<!-- HEADER do módulo -->
-<header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.1</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">📦 O que é um Sistema Operacional de IA</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Antes de construir, feche o conceito: um AIOS é um <strong class="text-neutral-300">centro de comando para um domínio</strong> — um punhado de pastas + um arquivo-alma, agnóstico à ferramenta. E a regra que vale por todo o curso: <strong class="text-emerald-400">cultive, nêo instale</strong>.</p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">7</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">~45</div><div class="text-xs text-neutral-400">Minutos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Inicial</div><div class="text-xs text-neutral-400">Nível</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Fundamento</div><div class="text-xs text-neutral-400">Tipo</div></div>
-</div>
-<!-- progresso do módulo -->
-<div class="flex items-center gap-3 mt-8">
-<div aria-label="Progresso do módulo 1.1" class="ARCKHÉ-ring" data-ARCKHÉ-meter="modulo:1-1"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
-<div class="ARCKHÉ-meter-label" data-ARCKHÉ-meter="modulo:1-1"><strong data-ARCKHÉ-meter-frac="">0 de 0</strong> tópicos lidos · <span data-ARCKHÉ-section-counter="">Seçêo 1 de 7</span></div>
-</div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-<div class="lg:flex lg:gap-10">
-<!-- TOC sticky + scrollspy -->
-<aside class="hidden lg:block lg:w-56 flex-shrink-0">
-<nav aria-label="Índice da página" class="sticky top-20 self-start" data-ARCKHÉ-toc="">
-<p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">Neste módulo</p>
-<ol class="space-y-1 text-sm">
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-1">1. A definiçêo</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-2">2. De onde veio</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-3">3. Os exemplos do autor</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-4">4. Pastas + CLAUDE.md</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-5">5. Agnóstico de ferramenta</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-6">6. Arte mais que ciência</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-7">7. Cultive, nêo instale</a></li>
-</ol>
-</nav>
-</aside>
-<!-- ARTIGO (camada de leitura: medida/entrelinha/fonte aplicam via .ARCKHÉ-prose) -->
-<article class="ARCKHÉ-prose flex-1 min-w-0">
-<h2 class="text-2xl font-bold mb-8">Conteúdo detalhado</h2>
-<!-- TÓPICO 1 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-1#topico-1" id="topico-1" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold pt-1">🎯 A definiçêo: um centro de comando</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-1-t1-p1">Um <strong class="text-emerald-400">Sistema Operacional de IA (AIOS)</strong> é, na essência, um <strong class="text-neutral-100">centro de comando para um domínio específico</strong> da sua vida ou do seu negócio. Nêo é um app que você baixa, nem um único "super-prompt": é um lugar organizado de onde você comanda tudo daquele domínio, conversando em linguagem natural.</p>
-<div class="bg-dark-800 border border-emerald-500/30 rounded-xl p-4 mb-6">
-<p class="text-sm text-emerald-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m1-1-t1-p2">Um <strong>LLM</strong> é só um modelo de IA — do tipo que roda atrás do ChatGPT. Um <strong>harness</strong> (como o <span class="font-mono text-xs">Claude Code</span> ou o <span class="font-mono text-xs">Codex</span>) é o programa de terminal que dá mêos ao LLM: ele lê e escreve arquivos na sua pasta e roda comandos. Um <strong>domínio</strong> é uma área da sua vida ou negócio (impostos, vendas, saúde). O AIOS é a pasta organizada que faz o harness virar especialista naquele domínio.</p>
-</div>
-<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-3 flex items-center"><span class="mr-2">📦</span> O que é</h3>
-<p class="text-neutral-300 mb-3">Um centro de comando que reúne, num só lugar, o conhecimento, as regras e as rotinas de um domínio — para que você pergunte e mande fazer, em vez de reexplicar tudo a cada conversa.</p>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">•</span><span>É <strong>por domínio</strong>: um para impostos, outro para vendas, outro para saúde.</span></li>
-<li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">•</span><span>É <strong>sob medida</strong>: cada um tem uma composiçêo diferente das 6 camadas.</span></li>
-</ul>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Um OS É</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Um centro de comando para UM domínio.</span></li>
-<li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Pastas + um arquivo-alma que o harness lê.</span></li>
-<li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Algo vivo, que melhora com o uso.</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Um OS NêO é</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Um app pronto que você instala e esquece.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Um único prompt mágico que resolve tudo.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Algo preso a uma ferramenta específica.</span></li>
-</ul>
-</div>
-</div>
-<h3 class="text-lg font-semibold text-emerald-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-1-t1-p3">Porque é a base de tudo. Se você nêo fecha esse conceito, trata o OS como "mais um app" e cai no erro de instalar em vez de cultivar. Fechar a definiçêo agora destrava todas as decisões seguintes: o que entra na identidade, o que vira regra, quando criar um agente.</p>
-<h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Domínio</div><div class="text-xs text-neutral-400">uma área da vida/negócio</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Centro de comando</div><div class="text-xs text-neutral-400">de onde você manda</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Sob medida</div><div class="text-xs text-neutral-400">um OS por domínio</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Vivo</div><div class="text-xs text-neutral-400">melhora com o uso</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 2 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-1#topico-2" id="topico-2" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold pt-1">🧭 De onde veio: a analogia que destrava</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-1-t2-p1">O conceito amadureceu em <strong class="text-neutral-100">workshops sobre AIOS</strong>. Depois de ensinar muita gente, o autor passou a procurar a <strong class="text-emerald-400">analogia visual</strong> que finalmente desfaz a confusêo — e concluiu que isso é mais <strong class="text-neutral-100">arte do que ciência</strong>. Para ajudar nêo-técnicos, ele também empacotou tudo numa skill: o <span class="font-mono text-sm">/os-coach</span> (que você usa na Trilha 4).</p>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> A sacada</h3>
-<p class="text-neutral-300 text-sm">Pare de pensar "qual a ferramenta de IA certa?" e comece a pensar "como organizo um <strong>centro de comando</strong> para este domínio?". A troca de pergunta é o que destrava — o resto é encanamento.</p>
-</div>
-<h3 class="text-lg font-semibold text-emerald-400 mb-4">Por que aprender — a linha do tempo da ideia</h3>
-<div class="space-y-6 mb-6">
-<div class="flex items-start gap-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">1</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Os workshops</h4><p class="text-neutral-300 text-sm">Ensinar AIOS ao vivo expôs onde as pessoas travam: elas pulam para a parte "legal" antes de organizar a base.</p></div>
-</div>
-<div class="flex items-start gap-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">2</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">A analogia visual</h4><p class="text-neutral-300 text-sm">As 6 camadas + a metáfora do "gráfico de pizza" (que você vê no Módulo 1.2) deram a imagem que faltava.</p></div>
-</div>
-<div class="flex items-start gap-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">3</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">A skill OS Coach</h4><p class="text-neutral-300 text-sm">O método virou um copiloto que guia, camada por camada, e ainda audita o resultado contra o seu objetivo.</p></div>
-</div>
-</div>
-<h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Modelo mental simples</div><div class="text-xs text-neutral-400">o mais simples possível</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Analogia visual</div><div class="text-xs text-neutral-400">desfaz a confusêo</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Arte &gt; ciência</div><div class="text-xs text-neutral-400">design, nêo fórmula</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">/os-coach</div><div class="text-xs text-neutral-400">o método empacotado</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 3 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-1#topico-3" id="topico-3" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold pt-1">🗂️ Os exemplos do autor</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-1-t3-p1">A melhor forma de entender "um OS por domínio" é ver os de verdade. O autor mantém vários, cada um especialista no seu canto: você (no centro) comanda, e cada satélite é um OS que sabe profundamente de uma área.</p>
-<!-- SVG A: hub-and-spoke "você -> 5 OS" -->
-<div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
-<svg aria-label="Você no centro comanda cinco sistemas operacionais distintos ao redor: Freedom OS, Tax OS, Skool OS, Health OS e Marketing OS — cada um especialista no seu domínio." class="w-full h-auto" role="img" viewbox="0 0 760 360">
-<defs>
-<lineargradient id="m11a-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient>
-<filter height="180%" id="m11a-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m11a-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle></pattern>
-</defs>
-<rect fill="url(#m11a-grid)" height="360" width="760" x="0" y="0"></rect>
-<g fill="none" opacity="0.5" stroke="#697B93" stroke-width="1.8">
-<path d="M380,180 L150,70"></path><path d="M380,180 L610,70"></path><path d="M380,180 L120,250"></path><path d="M380,180 L640,250"></path><path d="M380,180 L380,320"></path>
-</g>
-<g filter="url(#m11a-glow)"><circle cx="380" cy="180" fill="#13261d" r="52" stroke="url(#m11a-grad)" stroke-width="2.5"></circle></g>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="18" font-weight="700" text-anchor="middle" x="380" y="178">Você</text>
-<text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="380" y="198">comando central</text>
-<g font-family="Inter,sans-serif" font-size="13" font-weight="600">
-<g class="m11-a"><rect fill="#0e1b26" height="48" rx="11" stroke="#697B93" stroke-width="2" width="170" x="60" y="44"></rect><text fill="#bfe6ff" text-anchor="middle" x="145" y="66">Freedom OS</text><text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="145" y="83">residências, passaportes</text></g>
-<g class="m11-a"><rect fill="#0e1b26" height="48" rx="11" stroke="#697B93" stroke-width="2" width="170" x="530" y="44"></rect><text fill="#bfe6ff" text-anchor="middle" x="615" y="66">Tax OS</text><text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="615" y="83">leis, auditorias</text></g>
-<g class="m11-a"><rect fill="#0e1b26" height="48" rx="11" stroke="#697B93" stroke-width="2" width="170" x="34" y="224"></rect><text fill="#bfe6ff" text-anchor="middle" x="119" y="246">Skool OS</text><text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="119" y="263">anúncios na sua voz</text></g>
-<g class="m11-a"><rect fill="#0e1b26" height="48" rx="11" stroke="#697B93" stroke-width="2" width="170" x="556" y="224"></rect><text fill="#bfe6ff" text-anchor="middle" x="641" y="246">Health OS</text><text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="641" y="263">metas de saúde</text></g>
-<g class="m11-a"><rect fill="#0e1b26" height="44" rx="11" stroke="#697B93" stroke-width="2" width="170" x="295" y="300"></rect><text fill="#bfe6ff" text-anchor="middle" x="380" y="327">Marketing OS</text></g>
-</g>
-</svg>
-</div>
-<p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-emerald-400">Como ler:</strong> nêo existe "o OS". Existe um por domínio. O mesmo "você" comanda cada centro especializado — e cada um tem composiçêo própria das 6 camadas.</p>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🔎</span> O que cada OS "sabe"</h3>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li><strong class="text-neutral-100">Freedom OS</strong> — passaportes, residências, agências de traduçêo, advogados confiáveis por país.</li>
-<li><strong class="text-neutral-100">Tax OS</strong> — lei de Ontário e do Canadá, zonas cinzentas vs preto-no-branco, como evitar auditorias.</li>
-<li><strong class="text-neutral-100">Skool OS</strong> — sua voz de escrita; pule cada anúncio, capa e evento do jeito que você gosta.</li>
-<li><strong class="text-neutral-100">Health OS</strong> e <strong class="text-neutral-100">Marketing OS</strong> — cada domínio da vida vira um centro de comando.</li>
-</ul>
-</div>
-<h3 class="text-lg font-semibold text-emerald-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-1-t3-p2">Os exemplos tiram o conceito do abstrato. Eles mostram que qualquer área onde você se repete — responde as mesmas perguntas, refaz o mesmo trabalho — é candidata a virar um OS. É também o gatilho para você escolher <strong class="text-neutral-100">o seu primeiro domínio</strong>.</p>
-<h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Um por domínio</div><div class="text-xs text-neutral-400">nunca um genérico</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Especialista</div><div class="text-xs text-neutral-400">conhece o canto a fundo</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Repetiçêo</div><div class="text-xs text-neutral-400">o sinal de um bom OS</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Seu domínio</div><div class="text-xs text-neutral-400">escolha um para começar</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 4 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-1#topico-4" id="topico-4" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold pt-1">📁 "É só um punhado de pastas + um CLAUDE.md"</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-1-t4-p1">Aqui está a parte que desmistifica tudo: materialmente, um OS é só <strong class="text-emerald-400">um punhado de pastas + um arquivo de identidade</strong> (o <span class="font-mono text-sm">CLAUDE.md</span>). Sem servidor, sem banco de dados obrigatório, sem build. Cada pasta corresponde a uma das 6 camadas.</p>
-<div class="bg-dark-800 border border-emerald-500/30 rounded-xl p-4 mb-6">
-<p class="text-sm text-emerald-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m1-1-t4-p2">O <strong>CLAUDE.md</strong> é um arquivo de texto comum (formato <strong>Markdown</strong>, só texto com alguns símbolos). O harness lê esse arquivo <strong>primeiro</strong>, antes de qualquer coisa — por isso ele é "a alma". É onde você escreve quem o OS é, a quem serve e o que ele nunca deve recusar.</p>
-</div>
-<!-- SVG B: anatomia de pastas -> camadas -->
-<div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
-<svg aria-label="A anatomia de pastas de um OS: a pasta freedom-os contém CLAUDE.md (Identidade), substrate/ (Substrato), rules/ (Regras e Ganchos), skills/ (Habilidades), tools.md (Ferramentas) e agents/ (Agentes)." class="w-full h-auto" role="img" viewbox="0 0 760 360">
-<defs>
-<filter height="180%" id="m11b-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m11b-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.1" r="1.3"></circle></pattern>
-</defs>
-<rect fill="url(#m11b-grid)" height="360" width="760" x="0" y="0"></rect>
-<g filter="url(#m11b-glow)"><rect fill="#13261d" height="34" rx="9" stroke="#34d399" stroke-width="2.5" width="280" x="40" y="24"></rect></g>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="15" font-weight="700" x="58" y="46">📁 freedom-os/</text>
-<g fill="none" opacity="0.45" stroke="#34d399" stroke-width="1.6"><path d="M62,58 L62,322 M62,86 H92 M62,134 H92 M62,182 H92 M62,230 H92 M62,278 H92 M62,322 H92"></path></g>
-<g font-family="Inter,sans-serif" font-size="13.5">
-<rect fill="#0e2018" height="34" rx="8" stroke="#34d399" stroke-width="1.6" width="600" x="96" y="72"></rect><text fill="#e5e7eb" x="112" y="94">📄 CLAUDE.md</text><text fill="#34d399" font-weight="600" text-anchor="end" x="676" y="94">1 · Identidade</text>
-<rect fill="#0e2018" height="34" rx="8" stroke="#34d399" stroke-width="1.6" width="600" x="96" y="120"></rect><text fill="#e5e7eb" x="112" y="142">📁 substrate/</text><text fill="#34d399" font-weight="600" text-anchor="end" x="676" y="142">2 · Substrato &amp; Contexto</text>
-<rect fill="#0e2018" height="34" rx="8" stroke="#34d399" stroke-width="1.6" width="600" x="96" y="168"></rect><text fill="#e5e7eb" x="112" y="190">📁 rules/</text><text fill="#34d399" font-weight="600" text-anchor="end" x="676" y="190">3 · Regras &amp; Ganchos</text>
-<rect fill="#0e2018" height="34" rx="8" stroke="#34d399" stroke-width="1.6" width="600" x="96" y="216"></rect><text fill="#e5e7eb" x="112" y="238">📁 skills/</text><text fill="#34d399" font-weight="600" text-anchor="end" x="676" y="238">4 · Habilidades</text>
-<rect fill="#0e1b26" height="34" rx="8" stroke="#697B93" stroke-width="1.6" width="600" x="96" y="264"></rect><text fill="#bfe6ff" x="112" y="286">📄 tools.md</text><text fill="#697B93" font-weight="600" text-anchor="end" x="676" y="286">5 · Ferramentas &amp; Conexões</text>
-<rect fill="#0e1b26" height="34" rx="8" stroke="#697B93" stroke-width="1.6" width="600" x="96" y="306"></rect><text fill="#bfe6ff" x="112" y="328">📁 agents/</text><text fill="#697B93" font-weight="600" text-anchor="end" x="676" y="328">6 · Agentes</text>
-</g>
-</svg>
-</div>
-<p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-emerald-400">Como ler:</strong> cada pasta/arquivo é uma camada. Esta é a anatomia que o <span class="font-mono text-xs">/os-coach</span> constrói para você na Trilha 4 — nada aqui é mágico, é estrutura de arquivos.</p>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
-<p class="text-xs text-neutral-500 mb-2 font-semibold">Recriaçêo ilustrativa — a pasta de um OS</p>
-<pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed"><span class="text-emerald-400">freedom-os/</span>
+} </script> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .bg-emerald-500\/20{background-color:rgba(5,150,105,.12)}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(5,150,105,.08)}html:not(.dark) .bg-emerald-900\/20{background-color:rgba(5,150,105,.08)}html:not(.dark) .bg-emerald-900\/30{background-color:rgba(5,150,105,.08)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(5,150,105,.25)}html:not(.dark) .hover\:bg-emerald-500\/30:hover{background-color:rgba(5,150,105,.18)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}@keyframes m11-pulse{0%,100%{opacity:.55}50%{opacity:1}}@media (prefers-reduced-motion:no-preference){.m11-a{animation:m11-pulse 2.8s ease-in-out infinite}.m11-a:nth-child(2){animation-delay:.25s}.m11-a:nth-child(3){animation-delay:.5s}.m11-a:nth-child(4){animation-delay:.75s}.m11-a:nth-child(5){animation-delay:1s}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="../../assets/learn.css" rel="stylesheet"> <link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha1/modulo-1-1.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-oscoach/en/curso/trilha1/modulo-1-1.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-oscoach/es/curso/trilha1/modulo-1-1.html" hreflang="es" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha1/modulo-1-1.html" hreflang="x-default" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha1/modulo-1-1.html" rel="canonical"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-1-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../../en/curso/trilha1/modulo-1-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha1/modulo-1-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div> <a class="skip" href="#conteudo">Pular para o conteúdo</a> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14 gap-2"> <div class="flex items-center space-x-3 flex-shrink-0"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">AIOS</span> </a> <span class="text-neutral-600 hidden sm:inline">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> <div class="flex items-center gap-1 sm:gap-1.5"> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10 whitespace-nowrap" href="index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentos</span></a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors whitespace-nowrap" href="../trilha2/index.html"><span class="lg:hidden">T2</span><span class="hidden lg:inline">Técnica I</span></a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors whitespace-nowrap" href="../trilha3/index.html"><span class="lg:hidden">T3</span><span class="hidden lg:inline">Técnica II</span></a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors whitespace-nowrap" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Passo a passo</span></a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors whitespace-nowrap" href="../trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Avançado</span></a> <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span> <button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-arckhé-journey-open="" type="button"> <span aria-hidden="true">◷</span><span class="hidden md:inline">Minha jornada</span> <span class="ARCKHÉ-journey-badge" data-count="0" data-arckhé-journey-badge=""></span> </button> <div class="relative"> <button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-arckhé-appearance-toggle="#ARCKHÉ-appearance-panel" type="button"> <span aria-hidden="true">◑</span><span class="hidden md:inline">Aparência</span> </button> <div class="ARCKHÉ-appearance-pop right-0" data-arckhé-appearance="" id="ARCKHÉ-appearance-panel"> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-theme="ARCKHÉ-dark" type="button">Escuro</button><button data-arckhé-set-theme="claro" type="button">Claro</button><button data-arckhé-set-theme="sepia" type="button">Sépia</button></div> <div class="ARCKHÉ-segment"><button data-arckhé-set-theme="foco" type="button">Foco</button><button data-arckhé-set-theme="contraste" type="button">Alto contraste</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fonte</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-font="inter" type="button">Inter</button><button data-arckhé-set-font="system" type="button">Sistema</button><button data-arckhé-set-font="leitura" type="button">Leitura</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamanho</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-fontscale="100" type="button">A</button><button data-arckhé-set-fontscale="112" type="button">A+</button><button data-arckhé-set-fontscale="125" type="button">A++</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Largura</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-linewidth="60" type="button">Estreito</button><button data-arckhé-set-linewidth="68" type="button">Médio</button><button data-arckhé-set-linewidth="75" type="button">Largo</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entrelinha</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-leading="1.45" type="button">Compacto</button><button data-arckhé-set-leading="1.7" type="button">Confortável</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span> <div class="ARCKHÉ-accent-grid"> <button aria-label="Acento esmeralda" data-arckhé-set-accent="emerald" type="button"></button> <button aria-label="Acento azul" data-arckhé-set-accent="blue" type="button"></button> <button aria-label="Acento roxo" data-arckhé-set-accent="purple" type="button"></button> <button aria-label="Acento âmbar" data-arckhé-set-accent="amber" type="button"></button> <button aria-label="Acento teal" data-arckhé-set-accent="teal" type="button"></button> <button aria-label="Acento rosa" data-arckhé-set-accent="rose" type="button"></button> </div> </div> </div> </div> <button aria-label="Alternar tema claro/escuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <main data-arckhé-module="1-1" data-arckhé-track="1" id="conteudo"> <nav aria-label="Trilha de navegação" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-emerald-400" href="../../index.html">Início</a><span>/</span> <a class="hover:text-emerald-400" href="index.html">Trilha 1</a><span>/</span> <span class="text-emerald-400">Módulo 1.1</span> </div> </nav> <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.1</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">📦 O que é um Sistema Operacional de IA</h1> <p class="text-lg text-neutral-400 max-w-3xl">Antes de construir, feche o conceito: um AIOS é um <strong class="text-neutral-300">centro de comando para um domínio</strong> — um punhado de pastas + um arquivo-alma, agnóstico à ferramenta. E a regra que vale por todo o curso: <strong class="text-emerald-400">cultive, não instale</strong>.</p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">7</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">~45</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Inicial</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Fundamento</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> <div class="flex items-center gap-3 mt-8"> <div aria-label="Progresso do módulo 1.1" class="ARCKHÉ-ring" data-arckhé-meter="modulo:1-1"><span class="ARCKHÉ-ring__value" data-arckhé-meter-pct="">0%</span></div> <div class="ARCKHÉ-meter-label" data-arckhé-meter="modulo:1-1"><strong data-arckhé-meter-frac="">0 de 0</strong> tópicos lidos · <span data-arckhé-section-counter="">Seção 1 de 7</span></div> </div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10"> <div class="lg:flex lg:gap-10"> <aside class="hidden lg:block lg:w-56 flex-shrink-0"> <nav aria-label="Índice da página" class="sticky top-20 self-start" data-arckhé-toc=""> <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">Neste módulo</p> <ol class="space-y-1 text-sm"> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-1">1. A definição</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-2">2. De onde veio</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-3">3. Os exemplos do autor</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-4">4. Pastas + CLAUDE.md</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-5">5. Agnóstico de ferramenta</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-6">6. Arte mais que ciência</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-emerald-400" href="#topico-7">7. Cultive, não instale</a></li> </ol> </nav> </aside> <article class="ARCKHÉ-prose flex-1 min-w-0"> <h2 class="text-2xl font-bold mb-8">Conteúdo detalhado</h2> <section class="mb-16" data-arckhé-topic="modulo-1-1#topico-1" id="topico-1" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold pt-1">🎯 A definição: um centro de comando</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m1-1-t1-p1">Um <strong class="text-emerald-400">Sistema Operacional de IA (AIOS)</strong> é, na essência, um <strong class="text-neutral-100">centro de comando para um domínio específico</strong> da sua vida ou do seu negócio. Não é um app que você baixa, nem um único "super-prompt": é um lugar organizado de onde você comanda tudo daquele domínio, conversando em linguagem natural.</p> <div class="bg-dark-800 border border-emerald-500/30 rounded-xl p-4 mb-6"> <p class="text-sm text-emerald-400 font-semibold mb-1">🌱 Novo aqui?</p> <p class="text-sm text-neutral-300" data-arckhé-block="m1-1-t1-p2">Um <strong>LLM</strong> é só um modelo de IA — do tipo que roda atrás do ChatGPT. Um <strong>harness</strong> (como o <span class="font-mono text-xs">Claude Code</span> ou o <span class="font-mono text-xs">Codex</span>) é o programa de terminal que dá mãos ao LLM: ele lê e escreve arquivos na sua pasta e roda comandos. Um <strong>domínio</strong> é uma área da sua vida ou negócio (impostos, vendas, saúde). O AIOS é a pasta organizada que faz o harness virar especialista naquele domínio.</p> </div> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-3 flex items-center"><span class="mr-2">📦</span> O que é</h3> <p class="text-neutral-300 mb-3">Um centro de comando que reúne, num só lugar, o conhecimento, as regras e as rotinas de um domínio — para que você pergunte e mande fazer, em vez de reexplicar tudo a cada conversa.</p> <ul class="space-y-2 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">•</span><span>É <strong>por domínio</strong>: um para impostos, outro para vendas, outro para saúde.</span></li> <li class="flex items-start gap-2"><span class="text-emerald-400 mt-1">•</span><span>É <strong>sob medida</strong>: cada um tem uma composição diferente das 6 camadas.</span></li> </ul> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Um OS É</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Um centro de comando para UM domínio.</span></li> <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Pastas + um arquivo-alma que o harness lê.</span></li> <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Algo vivo, que melhora com o uso.</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Um OS Não é</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Um app pronto que você instala e esquece.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Um único prompt mágico que resolve tudo.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Algo preso a uma ferramenta específica.</span></li> </ul> </div> </div> <h3 class="text-lg font-semibold text-emerald-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m1-1-t1-p3">Porque é a base de tudo. Se você não fecha esse conceito, trata o OS como "mais um app" e cai no erro de instalar em vez de cultivar. Fechar a definição agora destrava todas as decisões seguintes: o que entra na identidade, o que vira regra, quando criar um agente.</p> <h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Domínio</div><div class="text-xs text-neutral-400">uma área da vida/negócio</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Centro de comando</div><div class="text-xs text-neutral-400">de onde você manda</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Sob medida</div><div class="text-xs text-neutral-400">um OS por domínio</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Vivo</div><div class="text-xs text-neutral-400">melhora com o uso</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-1#topico-2" id="topico-2" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold pt-1">🧭 De onde veio: a analogia que destrava</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m1-1-t2-p1">O conceito amadureceu em <strong class="text-neutral-100">workshops sobre AIOS</strong>. Depois de ensinar muita gente, o autor passou a procurar a <strong class="text-emerald-400">analogia visual</strong> que finalmente desfaz a confusão — e concluiu que isso é mais <strong class="text-neutral-100">arte do que ciência</strong>. Para ajudar não-técnicos, ele também empacotou tudo numa skill: o <span class="font-mono text-sm">/os-coach</span> (que você usa na Trilha 4).</p> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> A sacada</h3> <p class="text-neutral-300 text-sm">Pare de pensar "qual a ferramenta de IA certa?" e comece a pensar "como organizo um <strong>centro de comando</strong> para este domínio?". A troca de pergunta é o que destrava — o resto é encanamento.</p> </div> <h3 class="text-lg font-semibold text-emerald-400 mb-4">Por que aprender — a linha do tempo da ideia</h3> <div class="space-y-6 mb-6"> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Os workshops</h4><p class="text-neutral-300 text-sm">Ensinar AIOS ao vivo expôs onde as pessoas travam: elas pulam para a parte "legal" antes de organizar a base.</p></div> </div> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">A analogia visual</h4><p class="text-neutral-300 text-sm">As 6 camadas + a metáfora do "gráfico de pizza" (que você vê no Módulo 1.2) deram a imagem que faltava.</p></div> </div> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">3</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">A skill OS Coach</h4><p class="text-neutral-300 text-sm">O método virou um copiloto que guia, camada por camada, e ainda audita o resultado contra o seu objetivo.</p></div> </div> </div> <h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Modelo mental simples</div><div class="text-xs text-neutral-400">o mais simples possível</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Analogia visual</div><div class="text-xs text-neutral-400">desfaz a confusão</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Arte &gt; ciência</div><div class="text-xs text-neutral-400">design, não fórmula</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">/os-coach</div><div class="text-xs text-neutral-400">o método empacotado</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-1#topico-3" id="topico-3" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold pt-1">🗂️ Os exemplos do autor</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m1-1-t3-p1">A melhor forma de entender "um OS por domínio" é ver os de verdade. O autor mantém vários, cada um especialista no seu canto: você (no centro) comanda, e cada satélite é um OS que sabe profundamente de uma área.</p> <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden"> <svg aria-label="Você no centro comanda cinco sistemas operacionais distintos ao redor: Freedom OS, Tax OS, Skool OS, Health OS e Marketing OS — cada um especialista no seu domínio." class="w-full h-auto" role="img" viewbox="0 0 760 360"> <defs> <lineargradient id="m11a-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient> <filter height="180%" id="m11a-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m11a-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle></pattern> </defs> <rect fill="url(#m11a-grid)" height="360" width="760" x="0" y="0"></rect> <g fill="none" opacity="0.5" stroke="#697B93" stroke-width="1.8"> <path d="M380,180 L150,70"></path><path d="M380,180 L610,70"></path><path d="M380,180 L120,250"></path><path d="M380,180 L640,250"></path><path d="M380,180 L380,320"></path> </g> <g filter="url(#m11a-glow)"><circle cx="380" cy="180" fill="#13261d" r="52" stroke="url(#m11a-grad)" stroke-width="2.5"></circle></g> <text fill="#34d399" font-family="Inter,sans-serif" font-size="18" font-weight="700" text-anchor="middle" x="380" y="178">Você</text> <text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="380" y="198">comando central</text> <g font-family="Inter,sans-serif" font-size="13" font-weight="600"> <g class="m11-a"><rect fill="#0e1b26" height="48" rx="11" stroke="#697B93" stroke-width="2" width="170" x="60" y="44"></rect><text fill="#bfe6ff" text-anchor="middle" x="145" y="66">Freedom OS</text><text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="145" y="83">residências, passaportes</text></g> <g class="m11-a"><rect fill="#0e1b26" height="48" rx="11" stroke="#697B93" stroke-width="2" width="170" x="530" y="44"></rect><text fill="#bfe6ff" text-anchor="middle" x="615" y="66">Tax OS</text><text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="615" y="83">leis, auditorias</text></g> <g class="m11-a"><rect fill="#0e1b26" height="48" rx="11" stroke="#697B93" stroke-width="2" width="170" x="34" y="224"></rect><text fill="#bfe6ff" text-anchor="middle" x="119" y="246">Skool OS</text><text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="119" y="263">anúncios na sua voz</text></g> <g class="m11-a"><rect fill="#0e1b26" height="48" rx="11" stroke="#697B93" stroke-width="2" width="170" x="556" y="224"></rect><text fill="#bfe6ff" text-anchor="middle" x="641" y="246">Health OS</text><text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="641" y="263">metas de saúde</text></g> <g class="m11-a"><rect fill="#0e1b26" height="44" rx="11" stroke="#697B93" stroke-width="2" width="170" x="295" y="300"></rect><text fill="#bfe6ff" text-anchor="middle" x="380" y="327">Marketing OS</text></g> </g> </svg> </div> <p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-emerald-400">Como ler:</strong> não existe "o OS". Existe um por domínio. O mesmo "você" comanda cada centro especializado — e cada um tem composição própria das 6 camadas.</p> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🔎</span> O que cada OS "sabe"</h3> <ul class="space-y-2 text-neutral-300 text-sm"> <li><strong class="text-neutral-100">Freedom OS</strong> — passaportes, residências, agências de tradução, advogados confiáveis por país.</li> <li><strong class="text-neutral-100">Tax OS</strong> — lei de Ontário e do Canadá, zonas cinzentas vs preto-no-branco, como evitar auditorias.</li> <li><strong class="text-neutral-100">Skool OS</strong> — sua voz de escrita; pule cada anúncio, capa e evento do jeito que você gosta.</li> <li><strong class="text-neutral-100">Health OS</strong> e <strong class="text-neutral-100">Marketing OS</strong> — cada domínio da vida vira um centro de comando.</li> </ul> </div> <h3 class="text-lg font-semibold text-emerald-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m1-1-t3-p2">Os exemplos tiram o conceito do abstrato. Eles mostram que qualquer área onde você se repete — responde as mesmas perguntas, refaz o mesmo trabalho — é candidata a virar um OS. É também o gatilho para você escolher <strong class="text-neutral-100">o seu primeiro domínio</strong>.</p> <h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Um por domínio</div><div class="text-xs text-neutral-400">nunca um genérico</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Especialista</div><div class="text-xs text-neutral-400">conhece o canto a fundo</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Repetição</div><div class="text-xs text-neutral-400">o sinal de um bom OS</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Seu domínio</div><div class="text-xs text-neutral-400">escolha um para começar</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-1#topico-4" id="topico-4" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold pt-1">📁 "É só um punhado de pastas + um CLAUDE.md"</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m1-1-t4-p1">Aqui está a parte que desmistifica tudo: materialmente, um OS é só <strong class="text-emerald-400">um punhado de pastas + um arquivo de identidade</strong> (o <span class="font-mono text-sm">CLAUDE.md</span>). Sem servidor, sem banco de dados obrigatório, sem build. Cada pasta corresponde a uma das 6 camadas.</p> <div class="bg-dark-800 border border-emerald-500/30 rounded-xl p-4 mb-6"> <p class="text-sm text-emerald-400 font-semibold mb-1">🌱 Novo aqui?</p> <p class="text-sm text-neutral-300" data-arckhé-block="m1-1-t4-p2">O <strong>CLAUDE.md</strong> é um arquivo de texto comum (formato <strong>Markdown</strong>, só texto com alguns símbolos). O harness lê esse arquivo <strong>primeiro</strong>, antes de qualquer coisa — por isso ele é "a alma". É onde você escreve quem o OS é, a quem serve e o que ele nunca deve recusar.</p> </div> <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden"> <svg aria-label="A anatomia de pastas de um OS: a pasta freedom-os contém CLAUDE.md (Identidade), substrate/ (Substrato), rules/ (Regras e Ganchos), skills/ (Habilidades), tools.md (Ferramentas) e agents/ (Agentes)." class="w-full h-auto" role="img" viewbox="0 0 760 360"> <defs> <filter height="180%" id="m11b-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m11b-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.1" r="1.3"></circle></pattern> </defs> <rect fill="url(#m11b-grid)" height="360" width="760" x="0" y="0"></rect> <g filter="url(#m11b-glow)"><rect fill="#13261d" height="34" rx="9" stroke="#34d399" stroke-width="2.5" width="280" x="40" y="24"></rect></g> <text fill="#34d399" font-family="Inter,sans-serif" font-size="15" font-weight="700" x="58" y="46">📁 freedom-os/</text> <g fill="none" opacity="0.45" stroke="#34d399" stroke-width="1.6"><path d="M62,58 L62,322 M62,86 H92 M62,134 H92 M62,182 H92 M62,230 H92 M62,278 H92 M62,322 H92"></path></g> <g font-family="Inter,sans-serif" font-size="13.5"> <rect fill="#0e2018" height="34" rx="8" stroke="#34d399" stroke-width="1.6" width="600" x="96" y="72"></rect><text fill="#e5e7eb" x="112" y="94">📄 CLAUDE.md</text><text fill="#34d399" font-weight="600" text-anchor="end" x="676" y="94">1 · Identidade</text> <rect fill="#0e2018" height="34" rx="8" stroke="#34d399" stroke-width="1.6" width="600" x="96" y="120"></rect><text fill="#e5e7eb" x="112" y="142">📁 substrate/</text><text fill="#34d399" font-weight="600" text-anchor="end" x="676" y="142">2 · Substrato &amp; Contexto</text> <rect fill="#0e2018" height="34" rx="8" stroke="#34d399" stroke-width="1.6" width="600" x="96" y="168"></rect><text fill="#e5e7eb" x="112" y="190">📁 rules/</text><text fill="#34d399" font-weight="600" text-anchor="end" x="676" y="190">3 · Regras &amp; Ganchos</text> <rect fill="#0e2018" height="34" rx="8" stroke="#34d399" stroke-width="1.6" width="600" x="96" y="216"></rect><text fill="#e5e7eb" x="112" y="238">📁 skills/</text><text fill="#34d399" font-weight="600" text-anchor="end" x="676" y="238">4 · Habilidades</text> <rect fill="#0e1b26" height="34" rx="8" stroke="#697B93" stroke-width="1.6" width="600" x="96" y="264"></rect><text fill="#bfe6ff" x="112" y="286">📄 tools.md</text><text fill="#697B93" font-weight="600" text-anchor="end" x="676" y="286">5 · Ferramentas &amp; Conexões</text> <rect fill="#0e1b26" height="34" rx="8" stroke="#697B93" stroke-width="1.6" width="600" x="96" y="306"></rect><text fill="#bfe6ff" x="112" y="328">📁 agents/</text><text fill="#697B93" font-weight="600" text-anchor="end" x="676" y="328">6 · Agentes</text> </g> </svg> </div> <p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-emerald-400">Como ler:</strong> cada pasta/arquivo é uma camada. Esta é a anatomia que o <span class="font-mono text-xs">/os-coach</span> constrói para você na Trilha 4 — nada aqui é mágico, é estrutura de arquivos.</p> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6"> <p class="text-xs text-neutral-500 mb-2 font-semibold">Recriação ilustrativa — a pasta de um OS</p> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto leading-relaxed"><span class="text-emerald-400">freedom-os/</span>
 ├── CLAUDE.md        <span class="text-neutral-500"># a alma (Identidade)</span>
 ├── substrate/       <span class="text-neutral-500"># bastidores (Substrato)</span>
 ├── rules/           <span class="text-neutral-500"># as cercas (Regras &amp; Ganchos)</span>
 ├── skills/          <span class="text-neutral-500"># os verbos (Habilidades)</span>
 ├── tools.md         <span class="text-neutral-500"># os fios pra fora (Ferramentas)</span>
-└── agents/          <span class="text-neutral-500"># papéis com julgamento (Agentes)</span></pre>
-</div>
-<h3 class="text-lg font-semibold text-emerald-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-1-t4-p3">Porque tira o medo. Você nêo precisa "saber programar" para começar — precisa criar pastas e escrever um arquivo de texto. A premissa do curso é exatamente essa: <strong class="text-neutral-100">um OS é, na maior parte, encanamento; o modelo é os 20% baratos.</strong></p>
-<h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Pastas</div><div class="text-xs text-neutral-400">a estrutura mínima</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">CLAUDE.md</div><div class="text-xs text-neutral-400">o arquivo-alma, lido 1º</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Encanamento</div><div class="text-xs text-neutral-400">a maior parte do OS</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Modelo = 20%</div><div class="text-xs text-neutral-400">a parte barata</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 5 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-1#topico-5" id="topico-5" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold pt-1">🔌 Agnóstico de ferramenta</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-1-t5-p1">O conceito foi desenhado para ser o mais <strong class="text-emerald-400">agnóstico</strong> possível. Ele nêo pertence ao Claude Code: a mesma ideia roda no <span class="font-mono text-sm">Codex</span>, no <span class="font-mono text-sm">open code</span> e em qualquer harness. O que muda é o nome da pasta de configuraçêo; a estrutura de 6 camadas permanece.</p>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5 text-center"><div class="text-2xl mb-2">🟢</div><div class="font-semibold mb-1">Claude Code</div><p class="text-xs text-neutral-400">pasta <span class="font-mono">.claude/</span></p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5 text-center"><div class="text-2xl mb-2">⚪</div><div class="font-semibold mb-1">Codex</div><p class="text-xs text-neutral-400">outra pasta de config</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5 text-center"><div class="text-2xl mb-2">🔵</div><div class="font-semibold mb-1">open code</div><p class="text-xs text-neutral-400">mesmos artefatos</p></div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Por que isso importa pra você</h3>
-<p class="text-neutral-300 text-sm">Seu investimento sobrevive a trocas de ferramenta. Se amanhê surgir um harness melhor, você leva as pastas do seu OS junto — nêo recomeça do zero. <strong class="text-neutral-100">Você aprende um método, nêo um produto.</strong></p>
-</div>
-<h3 class="text-lg font-semibold text-emerald-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-1-t5-p2">Porque protege seu tempo. Apostar tudo numa ferramenta específica é arriscado num campo que muda rápido. Ao tratar o OS como pastas + arquivos portáveis, você fica imune à próxima reviravolta do mercado.</p>
-<h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Agnóstico</div><div class="text-xs text-neutral-400">nêo preso à ferramenta</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Portável</div><div class="text-xs text-neutral-400">leva as pastas junto</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Harness</div><div class="text-xs text-neutral-400">Claude Code / Codex / …</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Método &gt; produto</div><div class="text-xs text-neutral-400">a ideia é o ativo</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 6 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-1#topico-6" id="topico-6" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold pt-1">🎨 Arte mais que ciência</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-1-t6-p1">Nêo existe configuraçêo "certa" e única. Construir um AIOS é <strong class="text-emerald-400">arte mais que ciência</strong>: você desenha a sentimento, observa onde trava no uso e ajusta. Quem espera uma fórmula fechada paralisa; quem trata como design itera e avança.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Mentalidade de designer</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Começa simples e melhora no uso.</span></li>
-<li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Aceita que cada domínio pede uma forma diferente.</span></li>
-<li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Mede pelo resultado, nêo pela "elegância".</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Armadilha do "engenheiro perfeito"</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Espera a configuraçêo ideal antes de começar.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Copia a forma de um domínio para outro.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Trava por excesso de planejamento.</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-<p class="text-neutral-300 text-sm">Quando estiver em dúvida sobre "qual o jeito certo", pergunte outra coisa: <strong class="text-neutral-100">qual camada importa mais aqui?</strong> e <strong class="text-neutral-100">o que vai apodrecer mais rápido?</strong>. Essas duas perguntas valem mais que qualquer template.</p>
-</div>
-<h3 class="text-lg font-semibold text-emerald-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-1-t6-p2">Porque liberta. Aceitar que é arte remove a pressêo da "resposta única" e te coloca em movimento. O progresso vem da iteraçêo com julgamento — exatamente o que a auditoria do <span class="font-mono text-sm">/os-coach</span> reforça mais tarde.</p>
-<h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Design &gt; fórmula</div><div class="text-xs text-neutral-400">a sentimento, com critério</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Iteraçêo</div><div class="text-xs text-neutral-400">melhora no uso</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Julgamento</div><div class="text-xs text-neutral-400">você decide o trade-off</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Sem paralisia</div><div class="text-xs text-neutral-400">comece imperfeito</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 7 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-1-1#topico-7" id="topico-7" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">7</span>
-<h2 class="text-2xl font-bold pt-1">🌱 Anti-padrêo: cultive, nêo instale</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-1-t7-p1">O maior anti-padrêo é tratar o OS como um produto que você <strong class="text-red-400">instala</strong> e dá por pronto. A frase-síntese do curso é o oposto: <strong class="text-emerald-400">"nêo instale um OS agente — cultive-o."</strong> Ele é um jardim: cresce, ajusta-se e fica sólido só com o uso diário.</p>
-<!-- SVG C: weekend 80% -> uso diário -> sólido -->
-<div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
-<svg aria-label="A maturidade de um OS sobe em degraus: um fim de semana leva a 80%, depois o uso diário e a auditoria contínua tornam o sistema sólido ao longo do tempo." class="w-full h-auto" role="img" viewbox="0 0 900 300">
-<defs>
-<lineargradient id="m11c-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient>
-<filter height="180%" id="m11c-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m11c-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.1" r="1.3"></circle></pattern>
-<marker id="m11c-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker>
-</defs>
-<rect fill="url(#m11c-grid)" height="300" width="900" x="0" y="0"></rect>
-<path d="M70,250 L830,250" fill="none" opacity="0.4" stroke="#34d399" stroke-width="1.6"></path>
-<path d="M70,250 L70,40" fill="none" opacity="0.4" stroke="#34d399" stroke-width="1.6"></path>
-<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="40" y="60">sólido</text>
-<text fill="#9ca3af" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="455" y="278">tempo &amp; uso →</text>
-<path d="M150,210 L320,210 L320,150 L500,150 L500,108 L680,108 L680,70 L820,70" fill="none" marker-end="url(#m11c-ah)" opacity="0.6" stroke="#697B93" stroke-dasharray="8 8" stroke-width="2"></path>
-<g font-family="Inter,sans-serif" font-size="13" font-weight="600">
-<rect fill="#0e2018" height="40" rx="9" stroke="#34d399" stroke-width="2" width="140" x="90" y="196"></rect><text fill="#34d399" text-anchor="middle" x="160" y="214">Fim de semana</text><text fill="#a7f3d0" font-size="11" font-weight="400" text-anchor="middle" x="160" y="230">~80% pronto</text>
-<rect fill="#0e2018" height="40" rx="9" stroke="#34d399" stroke-width="2" width="150" x="290" y="136"></rect><text fill="#34d399" text-anchor="middle" x="365" y="154">Uso diário</text><text fill="#a7f3d0" font-size="11" font-weight="400" text-anchor="middle" x="365" y="170">acha as falhas</text>
-<rect fill="#0e2018" height="40" rx="9" stroke="#34d399" stroke-width="2" width="150" x="470" y="94"></rect><text fill="#34d399" text-anchor="middle" x="545" y="112">Auditoria</text><text fill="#a7f3d0" font-size="11" font-weight="400" text-anchor="middle" x="545" y="128">ajusta e melhora</text>
-</g>
-<g filter="url(#m11c-glow)"><rect fill="#13261d" height="44" rx="11" stroke="url(#m11c-grad)" stroke-width="2.5" width="150" x="690" y="50"></rect></g>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="14" font-weight="700" text-anchor="middle" x="765" y="70">OS sólido</text>
-<text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="765" y="86">trial by fire</text>
-</svg>
-</div>
-<p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-emerald-400">Como ler:</strong> os primeiros 80% vêm rápido (um fim de semana), mas a solidez vem dos degraus seguintes — usar, achar as falhas e auditar. Cultivar é subir esses degraus, nêo "instalar" o topo de uma vez.</p>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-red-400 mb-2 flex items-center"><span class="mr-2">⚠️</span> O erro a evitar</h3>
-<p class="text-neutral-300 text-sm">Montar tudo num fim de semana e nunca mais voltar. Sem uso diário e auditoria, o OS apodrece: o contexto envelhece, as skills ficam obsoletas e a confiança cai. Um OS abandonado é pior que nenhum, porque você confia nele sem motivo.</p>
-</div>
-<h3 class="text-lg font-semibold text-emerald-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m1-1-t7-p2">Porque calibra sua expectativa para o curso inteiro. Você vai construir rápido (Trilha 4) e depois manter vivo (Trilha 5). Saber que é cultivo te faz voltar, auditar e melhorar — em vez de frustrar-se por nêo ter ficado "perfeito" de primeira.</p>
-<h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Cultive &gt; instale</div><div class="text-xs text-neutral-400">a frase-síntese</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">80% no início</div><div class="text-xs text-neutral-400">um fim de semana</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Trial by fire</div><div class="text-xs text-neutral-400">solidez vem do uso</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Auditoria</div><div class="text-xs text-neutral-400">manter sempre</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-8">
-<div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-6 sm:p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do módulo</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">AIOS = centro de comando por domínio</strong><span class="text-neutral-400"> — nêo um app, nêo um super-prompt.</span></div></div>
-<div class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">Materialmente, pastas + um CLAUDE.md</strong><span class="text-neutral-400"> — encanamento &gt; modelo; o modelo é os 20% baratos.</span></div></div>
-<div class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">Agnóstico de ferramenta</strong><span class="text-neutral-400"> — Claude Code, Codex, open code: você aprende um método, nêo um produto.</span></div></div>
-<div class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">Arte &gt; ciência</strong><span class="text-neutral-400"> — desenhe a sentimento, itere com julgamento.</span></div></div>
-<div class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">Cultive, nêo instale</strong><span class="text-neutral-400"> — 80% num fim de semana; sólido só com uso e auditoria.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-emerald-400 mb-2">Próximo módulo:</h3>
-<p class="text-neutral-300">1.2 — As 6 camadas e o gráfico de pizza 🍕</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Voltar para a Trilha</a>
-<a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="modulo-1-2.html">Próximo módulo →</a>
-</div>
-</div>
-</section>
-</article>
-</div>
-</div>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Engenharia de AIOS · ARCKHÉ AI — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<!-- SCRIPTS NÚCLEO v1 -->
-<script>
-    function toggleTopic(button) {
+└── agents/          <span class="text-neutral-500"># papéis com julgamento (Agentes)</span></pre> </div> <h3 class="text-lg font-semibold text-emerald-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m1-1-t4-p3">Porque tira o medo. Você não precisa "saber programar" para começar — precisa criar pastas e escrever um arquivo de texto. A premissa do curso é exatamente essa: <strong class="text-neutral-100">um OS é, na maior parte, encanamento; o modelo é os 20% baratos.</strong></p> <h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Pastas</div><div class="text-xs text-neutral-400">a estrutura mínima</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">CLAUDE.md</div><div class="text-xs text-neutral-400">o arquivo-alma, lido 1º</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Encanamento</div><div class="text-xs text-neutral-400">a maior parte do OS</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Modelo = 20%</div><div class="text-xs text-neutral-400">a parte barata</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-1#topico-5" id="topico-5" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold pt-1">🔌 Agnóstico de ferramenta</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m1-1-t5-p1">O conceito foi desenhado para ser o mais <strong class="text-emerald-400">agnóstico</strong> possível. Ele não pertence ao Claude Code: a mesma ideia roda no <span class="font-mono text-sm">Codex</span>, no <span class="font-mono text-sm">open code</span> e em qualquer harness. O que muda é o nome da pasta de configuração; a estrutura de 6 camadas permanece.</p> <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6"> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 text-center"><div class="text-2xl mb-2">🟢</div><div class="font-semibold mb-1">Claude Code</div><p class="text-xs text-neutral-400">pasta <span class="font-mono">.claude/</span></p></div> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 text-center"><div class="text-2xl mb-2">⚪</div><div class="font-semibold mb-1">Codex</div><p class="text-xs text-neutral-400">outra pasta de config</p></div> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 text-center"><div class="text-2xl mb-2">🔵</div><div class="font-semibold mb-1">open code</div><p class="text-xs text-neutral-400">mesmos artefatos</p></div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Por que isso importa pra você</h3> <p class="text-neutral-300 text-sm">Seu investimento sobrevive a trocas de ferramenta. Se amanhê surgir um harness melhor, você leva as pastas do seu OS junto — não recomeça do zero. <strong class="text-neutral-100">Você aprende um método, não um produto.</strong></p> </div> <h3 class="text-lg font-semibold text-emerald-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m1-1-t5-p2">Porque protege seu tempo. Apostar tudo numa ferramenta específica é arriscado num campo que muda rápido. Ao tratar o OS como pastas + arquivos portáveis, você fica imune à próxima reviravolta do mercado.</p> <h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Agnóstico</div><div class="text-xs text-neutral-400">não preso à ferramenta</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Portável</div><div class="text-xs text-neutral-400">leva as pastas junto</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Harness</div><div class="text-xs text-neutral-400">Claude Code / Codex / …</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Método &gt; produto</div><div class="text-xs text-neutral-400">a ideia é o ativo</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-1#topico-6" id="topico-6" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold pt-1">🎨 Arte mais que ciência</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m1-1-t6-p1">Não existe configuração "certa" e única. Construir um AIOS é <strong class="text-emerald-400">arte mais que ciência</strong>: você desenha a sentimento, observa onde trava no uso e ajusta. Quem espera uma fórmula fechada paralisa; quem trata como design itera e avança.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Mentalidade de designer</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Começa simples e melhora no uso.</span></li> <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Aceita que cada domínio pede uma forma diferente.</span></li> <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Mede pelo resultado, não pela "elegância".</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Armadilha do "engenheiro perfeito"</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Espera a configuração ideal antes de começar.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Copia a forma de um domínio para outro.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Trava por excesso de planejamento.</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300 text-sm">Quando estiver em dúvida sobre "qual o jeito certo", pergunte outra coisa: <strong class="text-neutral-100">qual camada importa mais aqui?</strong> e <strong class="text-neutral-100">o que vai apodrecer mais rápido?</strong>. Essas duas perguntas valem mais que qualquer template.</p> </div> <h3 class="text-lg font-semibold text-emerald-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m1-1-t6-p2">Porque liberta. Aceitar que é arte remove a pressão da "resposta única" e te coloca em movimento. O progresso vem da iteração com julgamento — exatamente o que a auditoria do <span class="font-mono text-sm">/os-coach</span> reforça mais tarde.</p> <h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Design &gt; fórmula</div><div class="text-xs text-neutral-400">a sentimento, com critério</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Iteração</div><div class="text-xs text-neutral-400">melhora no uso</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Julgamento</div><div class="text-xs text-neutral-400">você decide o trade-off</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Sem paralisia</div><div class="text-xs text-neutral-400">comece imperfeito</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-1-1#topico-7" id="topico-7" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">7</span> <h2 class="text-2xl font-bold pt-1">🌱 Anti-padrão: cultive, não instale</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m1-1-t7-p1">O maior anti-padrão é tratar o OS como um produto que você <strong class="text-red-400">instala</strong> e dá por pronto. A frase-síntese do curso é o oposto: <strong class="text-emerald-400">"não instale um OS agente — cultive-o."</strong> Ele é um jardim: cresce, ajusta-se e fica sólido só com o uso diário.</p> <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden"> <svg aria-label="A maturidade de um OS sobe em degraus: um fim de semana leva a 80%, depois o uso diário e a auditoria contínua tornam o sistema sólido ao longo do tempo." class="w-full h-auto" role="img" viewbox="0 0 900 300"> <defs> <lineargradient id="m11c-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient> <filter height="180%" id="m11c-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m11c-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.1" r="1.3"></circle></pattern> <marker id="m11c-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker> </defs> <rect fill="url(#m11c-grid)" height="300" width="900" x="0" y="0"></rect> <path d="M70,250 L830,250" fill="none" opacity="0.4" stroke="#34d399" stroke-width="1.6"></path> <path d="M70,250 L70,40" fill="none" opacity="0.4" stroke="#34d399" stroke-width="1.6"></path> <text fill="#9ca3af" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="40" y="60">sólido</text> <text fill="#9ca3af" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="455" y="278">tempo &amp; uso →</text> <path d="M150,210 L320,210 L320,150 L500,150 L500,108 L680,108 L680,70 L820,70" fill="none" marker-end="url(#m11c-ah)" opacity="0.6" stroke="#697B93" stroke-dasharray="8 8" stroke-width="2"></path> <g font-family="Inter,sans-serif" font-size="13" font-weight="600"> <rect fill="#0e2018" height="40" rx="9" stroke="#34d399" stroke-width="2" width="140" x="90" y="196"></rect><text fill="#34d399" text-anchor="middle" x="160" y="214">Fim de semana</text><text fill="#a7f3d0" font-size="11" font-weight="400" text-anchor="middle" x="160" y="230">~80% pronto</text> <rect fill="#0e2018" height="40" rx="9" stroke="#34d399" stroke-width="2" width="150" x="290" y="136"></rect><text fill="#34d399" text-anchor="middle" x="365" y="154">Uso diário</text><text fill="#a7f3d0" font-size="11" font-weight="400" text-anchor="middle" x="365" y="170">acha as falhas</text> <rect fill="#0e2018" height="40" rx="9" stroke="#34d399" stroke-width="2" width="150" x="470" y="94"></rect><text fill="#34d399" text-anchor="middle" x="545" y="112">Auditoria</text><text fill="#a7f3d0" font-size="11" font-weight="400" text-anchor="middle" x="545" y="128">ajusta e melhora</text> </g> <g filter="url(#m11c-glow)"><rect fill="#13261d" height="44" rx="11" stroke="url(#m11c-grad)" stroke-width="2.5" width="150" x="690" y="50"></rect></g> <text fill="#34d399" font-family="Inter,sans-serif" font-size="14" font-weight="700" text-anchor="middle" x="765" y="70">OS sólido</text> <text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="765" y="86">trial by fire</text> </svg> </div> <p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-emerald-400">Como ler:</strong> os primeiros 80% vêm rápido (um fim de semana), mas a solidez vem dos degraus seguintes — usar, achar as falhas e auditar. Cultivar é subir esses degraus, não "instalar" o topo de uma vez.</p> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-red-400 mb-2 flex items-center"><span class="mr-2">⚠️</span> O erro a evitar</h3> <p class="text-neutral-300 text-sm">Montar tudo num fim de semana e nunca mais voltar. Sem uso diário e auditoria, o OS apodrece: o contexto envelhece, as skills ficam obsoletas e a confiança cai. Um OS abandonado é pior que nenhum, porque você confia nele sem motivo.</p> </div> <h3 class="text-lg font-semibold text-emerald-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m1-1-t7-p2">Porque calibra sua expectativa para o curso inteiro. Você vai construir rápido (Trilha 4) e depois manter vivo (Trilha 5). Saber que é cultivo te faz voltar, auditar e melhorar — em vez de frustrar-se por não ter ficado "perfeito" de primeira.</p> <h3 class="text-lg font-semibold text-emerald-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Cultive &gt; instale</div><div class="text-xs text-neutral-400">a frase-síntese</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">80% no início</div><div class="text-xs text-neutral-400">um fim de semana</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Trial by fire</div><div class="text-xs text-neutral-400">solidez vem do uso</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-emerald-400 font-semibold text-sm">Auditoria</div><div class="text-xs text-neutral-400">manter sempre</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-8"> <div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-6 sm:p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">AIOS = centro de comando por domínio</strong><span class="text-neutral-400"> — não um app, não um super-prompt.</span></div></div> <div class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">Materialmente, pastas + um CLAUDE.md</strong><span class="text-neutral-400"> — encanamento &gt; modelo; o modelo é os 20% baratos.</span></div></div> <div class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">Agnóstico de ferramenta</strong><span class="text-neutral-400"> — Claude Code, Codex, open code: você aprende um método, não um produto.</span></div></div> <div class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">Arte &gt; ciência</strong><span class="text-neutral-400"> — desenhe a sentimento, itere com julgamento.</span></div></div> <div class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-neutral-100">Cultive, não instale</strong><span class="text-neutral-400"> — 80% num fim de semana; sólido só com uso e auditoria.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-emerald-400 mb-2">Próximo módulo:</h3> <p class="text-neutral-300">1.2 — As 6 camadas e o gráfico de pizza 🍕</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Voltar para a Trilha</a> <a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="modulo-1-2.html">Próximo módulo →</a> </div> </div> </section> </article> </div> </div> </main> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Engenharia de AIOS · Arckhé — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a></p> </div> </footer> <script> function toggleTopic(button) {
       var topicItem = button.closest('.topic-item');
       if (!topicItem) return;
       var explanation = topicItem.querySelector('.topic-explanation');
@@ -712,12 +121,4 @@
         try { var p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}'); p.theme = nowDark ? 'ARCKHÉ-dark' : 'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); } catch (e) {}
         sync();
       });
-    })();
-  </script>
-<!-- learn.js + ARCKHÉ.init() POR ÚLTIMO (autoResume rola ao último ponto) -->
-<script src="../../assets/learn.js"></script>
-<script>
-    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init({ autoResume: true }); }
-  </script>
-</body>
-</html>
+    })(); </script> <script src="../../assets/learn.js"></script> <script> if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init({ autoResume: true }); } </script> </body> </html> 

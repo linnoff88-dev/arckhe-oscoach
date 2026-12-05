@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="oscoach" name="ARCKHÉ-course"/>
-<title>Módulo 3.2 · Ferramentas &amp; Conexões — os fios pra fora | AIOS</title>
-<!-- ANTI-FOUC (Erro #18) -->
-<script>
-  (function () {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="oscoach" name="ARCKHÉ-course"> <title>Módulo 3.2 · Ferramentas &amp; Conexões — os fios pra fora | AIOS</title> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
@@ -34,11 +55,7 @@
       var a = ACC[p.accent] || ACC.emerald;
       s.setProperty('--accent-h', a[0]+''); s.setProperty('--accent-s', a[1]+'%'); s.setProperty('--accent-l', a[2]+'%'); s.setProperty('--accent', 'hsl(' + a[0] + ' ' + a[1] + '% ' + a[2] + '%)');
     } catch (err) { try { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme = 'dark'; } catch (e) {} }
-  })();
-  </script>
-<!-- MANIFESTO (idêntico em toda página — Erro #28) -->
-<script data-ARCKHÉ-manifest="" type="application/json">
-{
+  })(); </script> <script data-arckhé-manifest="" type="application/json"> {
   "course": "oscoach",
   "tracks": [
     { "n": "1", "title": "Fundamentos", "modules": [
@@ -48,7 +65,7 @@
     ]},
     { "n": "2", "title": "Técnica I · Base", "modules": [
       { "id": "2-1", "title": "Identidade — o arquivo-alma (CLAUDE.md)", "topics": 9, "href": "curso/trilha2/modulo-2-1.html" },
-      { "id": "2-2", "title": "Substrato & Contexto — o caminhêo de lixo em chamas", "topics": 9, "href": "curso/trilha2/modulo-2-2.html" },
+      { "id": "2-2", "title": "Substrato & Contexto — o caminhão de lixo em chamas", "topics": 9, "href": "curso/trilha2/modulo-2-2.html" },
       { "id": "2-3", "title": "Regras & Ganchos — as cercas", "topics": 9, "href": "curso/trilha2/modulo-2-3.html" }
     ]},
     { "n": "3", "title": "Técnica II · Capacidade", "modules": [
@@ -70,566 +87,21 @@
       { "id": "5-3", "title": "Support OS", "topics": 7, "href": "curso/trilha5/modulo-5-3.html" },
       { "id": "5-4", "title": "Content OS", "topics": 7, "href": "curso/trilha5/modulo-5-4.html" },
       { "id": "5-5", "title": "Consulting OS", "topics": 7, "href": "curso/trilha5/modulo-5-5.html" },
-      { "id": "5-6", "title": "Freedom OS & padrões de produçêo", "topics": 8, "href": "curso/trilha5/modulo-5-6.html" },
+      { "id": "5-6", "title": "Freedom OS & padrões de produção", "topics": 8, "href": "curso/trilha5/modulo-5-6.html" },
       { "id": "5-7", "title": "OS que trabalha horas sozinho", "topics": 7, "href": "curso/trilha5/modulo-5-7.html" }
     ]}
   ]
-}
-</script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-
-    /* Light mode — Parte 1: base */
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    /* Light mode — Parte 2: acento (purple) */
-    html:not(.dark) .text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .bg-purple-500\/20 { background-color: rgba(124,58,237,0.12); }
-    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .bg-purple-900\/20 { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .bg-purple-900\/30 { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .border-purple-500\/30 { border-color: rgba(124,58,237,0.25); }
-    html:not(.dark) .hover\:bg-purple-500\/30:hover { background-color: rgba(124,58,237,0.18); }
-
-    /* nav: hover das outras trilhas */
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.08); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13,148,136,0.08); }
-
-    /* Light mode — Parte 3: gradientes + especiais */
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.08); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-
-    /* Light mode — Parte 4: nav */
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    /* Parte 5: bordas suavizadas no DARK */
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-
-    /* SVG no claro */
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-
-    @keyframes m32-pulse { 0%,100% { opacity:.55 } 50% { opacity:1 } }
-    @media (prefers-reduced-motion: no-preference) {
-      .m32-a { animation: m32-pulse 2.8s ease-in-out infinite; }
-      .m32-a:nth-child(2){animation-delay:.25s} .m32-a:nth-child(3){animation-delay:.5s}
-      .m32-a:nth-child(4){animation-delay:.75s} .m32-a:nth-child(5){animation-delay:1s}
-    }
-  </style>
-<link href="../../assets/learn.css" rel="stylesheet"/>
-<link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha3/modulo-3-2.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/en/curso/trilha3/modulo-3-2.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/es/curso/trilha3/modulo-3-2.html" hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha3/modulo-3-2.html" hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha3/modulo-3-2.html" rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-3-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha3/modulo-3-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha3/modulo-3-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<!-- NAV (curso/trilhaN/ — T3 ATIVA) -->
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14 gap-2">
-<div class="flex items-center space-x-3 flex-shrink-0">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">AIOS</span>
-</a>
-<span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center gap-1 sm:gap-1.5">
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors whitespace-nowrap" href="../trilha1/index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentos</span></a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors whitespace-nowrap" href="../trilha2/index.html"><span class="lg:hidden">T2</span><span class="hidden lg:inline">Técnica I</span></a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10 whitespace-nowrap" href="index.html"><span class="lg:hidden">T3</span><span class="hidden lg:inline">Técnica II</span></a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors whitespace-nowrap" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Passo a passo</span></a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors whitespace-nowrap" href="../trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Avançado</span></a>
-<span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
-<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
-<span aria-hidden="true">◷</span><span class="hidden md:inline">Minha jornada</span>
-<span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
-</button>
-<div class="relative">
-<button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-ARCKHÉ-appearance-toggle="#ARCKHÉ-appearance-panel" type="button">
-<span aria-hidden="true">◑</span><span class="hidden md:inline">Aparência</span>
-</button>
-<div class="ARCKHÉ-appearance-pop right-0" data-ARCKHÉ-appearance="" id="ARCKHÉ-appearance-panel">
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Escuro</button><button data-ARCKHÉ-set-theme="claro" type="button">Claro</button><button data-ARCKHÉ-set-theme="sepia" type="button">Sépia</button></div>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="foco" type="button">Foco</button><button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fonte</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-font="inter" type="button">Inter</button><button data-ARCKHÉ-set-font="system" type="button">Sistema</button><button data-ARCKHÉ-set-font="leitura" type="button">Leitura</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamanho</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-fontscale="100" type="button">A</button><button data-ARCKHÉ-set-fontscale="112" type="button">A+</button><button data-ARCKHÉ-set-fontscale="125" type="button">A++</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Largura</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-linewidth="60" type="button">Estreito</button><button data-ARCKHÉ-set-linewidth="68" type="button">Médio</button><button data-ARCKHÉ-set-linewidth="75" type="button">Largo</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entrelinha</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button><button data-ARCKHÉ-set-leading="1.7" type="button">Confortável</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span>
-<div class="ARCKHÉ-accent-grid">
-<button aria-label="Acento esmeralda" data-ARCKHÉ-set-accent="emerald" type="button"></button>
-<button aria-label="Acento azul" data-ARCKHÉ-set-accent="blue" type="button"></button>
-<button aria-label="Acento roxo" data-ARCKHÉ-set-accent="purple" type="button"></button>
-<button aria-label="Acento âmbar" data-ARCKHÉ-set-accent="amber" type="button"></button>
-<button aria-label="Acento teal" data-ARCKHÉ-set-accent="teal" type="button"></button>
-<button aria-label="Acento rosa" data-ARCKHÉ-set-accent="rose" type="button"></button>
-</div>
-</div>
-</div>
-</div>
-<button aria-label="Alternar tema claro/escuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<main data-ARCKHÉ-module="3-2" data-ARCKHÉ-track="3" id="conteudo">
-<!-- BREADCRUMB -->
-<nav aria-label="Trilha de navegaçêo" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-purple-400" href="../../index.html">Início</a><span>/</span>
-<a class="hover:text-purple-400" href="index.html">Trilha 3</a><span>/</span>
-<span class="text-purple-400">Módulo 3.2</span>
-</div>
-</nav>
-<!-- HEADER do módulo -->
-<header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MÓDULO 3.2</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🔌 Ferramentas &amp; Conexões — os fios pra fora</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Os fios que ligam o OS ao mundo. A pergunta de toda conexêo é <strong class="text-neutral-300">skill, CLI, API ou só MCP?</strong> — e o hack que muda o jogo: uma <strong class="text-purple-400">CLI somente leitura</strong> que fisicamente nêo escreve no seu banco.</p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">9</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~58</div><div class="text-xs text-neutral-400">Minutos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Inter.</div><div class="text-xs text-neutral-400">Nível</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Prático</div><div class="text-xs text-neutral-400">Tipo</div></div>
-</div>
-<!-- progresso do módulo -->
-<div class="flex items-center gap-3 mt-8">
-<div aria-label="Progresso do módulo 3.2" class="ARCKHÉ-ring" data-ARCKHÉ-meter="modulo:3-2"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
-<div class="ARCKHÉ-meter-label" data-ARCKHÉ-meter="modulo:3-2"><strong data-ARCKHÉ-meter-frac="">0 de 0</strong> tópicos lidos · <span data-ARCKHÉ-section-counter="">Seçêo 1 de 9</span></div>
-</div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-<div class="lg:flex lg:gap-10">
-<!-- TOC sticky + scrollspy -->
-<aside class="hidden lg:block lg:w-56 flex-shrink-0">
-<nav aria-label="Índice da página" class="sticky top-20 self-start" data-ARCKHÉ-toc="">
-<p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">Neste módulo</p>
-<ol class="space-y-1 text-sm">
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-1">1. Skill, CLI, API ou MCP?</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-2">2. MCP perde relevância</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-3">3. CLI a partir de uma API</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-4">4. CLI somente leitura</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-5">5. Seja intencional</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-6">6. Exemplos reais</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-7">7. Copy-run: API → CLI read-only</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-8">8. Quando NêO criar infra</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-9">9. Agent Runtime</a></li>
-</ol>
-</nav>
-</aside>
-<!-- ARTIGO -->
-<article class="ARCKHÉ-prose flex-1 min-w-0">
-<h2 class="text-2xl font-bold mb-8">Conteúdo detalhado</h2>
-<!-- TÓPICO 1 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-1" id="topico-1" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold pt-1">❓ Skill, CLI, API ou só MCP?</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t1-p1">Antes de conectar qualquer ferramenta ao seu OS, faça uma auditoria: ela te dá uma <strong class="text-purple-400">skill</strong>, uma <strong class="text-purple-400">CLI</strong>, uma <strong class="text-purple-400">API</strong> ou só um <strong class="text-purple-400">MCP</strong>? A resposta decide o caminho — e às vezes você usa uma combinaçêo dos quatro.</p>
-<div class="bg-dark-800 border border-purple-500/30 rounded-xl p-4 mb-6">
-<p class="text-sm text-purple-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m3-2-t1-p2">Os quatro conectores, em uma frase cada: uma <strong>API</strong> é a porta de dados de um serviço (a "entrada de serviço" do prédio). Uma <strong>CLI</strong> (command-line interface) é um programa de terminal que conversa com esse serviço — um controle remoto enxuto. Um <strong>MCP</strong> (Model Context Protocol) é um adaptador de tomada que pluga a IA numa ferramenta externa. E uma <strong>skill</strong> é a receita que usa esses fios. Saber qual existe pra cada ferramenta é o ponto de partida.</p>
-</div>
-<!-- SVG A: os 4 conectores -->
-<div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
-<svg aria-label="Os quatro conectores possíveis entre o seu OS e uma ferramenta externa: skill, CLI, API e MCP. O OS, à esquerda, pode alcançar a ferramenta, à direita, por qualquer um deles." class="w-full h-auto" role="img" viewbox="0 0 900 220">
-<defs>
-<lineargradient id="m32a-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient>
-<filter height="180%" id="m32a-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m32a-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.12" r="1.3"></circle></pattern>
-<marker id="m32a-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker>
-</defs>
-<rect fill="url(#m32a-grid)" height="220" width="900" x="0" y="0"></rect>
-<g fill="none" opacity="0.5" stroke="#697B93" stroke-width="2">
-<path d="M210,110 C320,110 330,32 452,32" marker-end="url(#m32a-ah)"></path>
-<path d="M210,110 C320,110 330,84 452,84" marker-end="url(#m32a-ah)"></path>
-<path d="M210,110 C320,110 330,136 452,136" marker-end="url(#m32a-ah)"></path>
-<path d="M210,110 C320,110 330,188 452,188" marker-end="url(#m32a-ah)"></path>
-</g>
-<g fill="none" opacity="0.5" stroke="#c084fc" stroke-width="2">
-<path d="M648,32  C740,32 760,110 820,110"></path>
-<path d="M648,84  C740,84 760,110 820,110"></path>
-<path d="M648,136 C740,136 760,110 820,110"></path>
-<path d="M648,188 C740,188 760,110 820,110"></path>
-</g>
-<g filter="url(#m32a-glow)"><rect fill="#1a1230" height="60" rx="14" stroke="url(#m32a-grad)" stroke-width="2.5" width="170" x="40" y="80"></rect></g>
-<text fill="#c084fc" font-family="Inter,sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="125" y="106">Seu OS</text>
-<text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="11.5" text-anchor="middle" x="125" y="126">precisa conectar</text>
-<g font-family="Inter,sans-serif" font-size="13" font-weight="600">
-<g class="m32-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="18"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="37">Skill — receita pronta</text></g>
-<g class="m32-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="70"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="89">CLI — controle remoto</text></g>
-<g class="m32-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="122"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="141">API — porta de dados</text></g>
-<g class="m32-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="174"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="193">MCP — adaptador</text></g>
-</g>
-<g filter="url(#m32a-glow)"><rect fill="#1a1230" height="60" rx="14" stroke="url(#m32a-grad)" stroke-width="2.5" width="150" x="820" y="80"></rect></g>
-<text fill="#c084fc" font-family="Inter,sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="895" y="106">Ferramenta</text>
-<text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="11.5" text-anchor="middle" x="895" y="126">externa</text>
-</svg>
-</div>
-<p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-purple-400">Como ler:</strong> há quatro fios possíveis entre o OS e a mesma ferramenta. A pergunta deste módulo é qual deles escolher — e a ferramenta nem sempre oferece todos.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t1-p3">Porque escolher o conector errado custa caro — em manutençêo e em contexto. Fazer a pergunta antes filtra o esforço: se há uma skill pronta, talvez você nêo precise construir nada; se há API e o trabalho é de linha de comando, talvez valha uma CLI sua.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Skill</div><div class="text-xs text-neutral-400">a receita</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">CLI</div><div class="text-xs text-neutral-400">controle remoto</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">API</div><div class="text-xs text-neutral-400">porta de dados</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">MCP</div><div class="text-xs text-neutral-400">adaptador de tomada</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 2 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-2" id="topico-2" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold pt-1">📉 MCP fica menos relevante com o tempo</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t2-p1">Um padrêo que o autor observa: com o tempo, o <strong class="text-purple-400">MCP tende a ficar menos relevante</strong>. Ele continua útil num caso específico — quando a ferramenta dá MCP mas <strong class="text-neutral-100">nêo</strong> dá API. Aí você usa o que tem. Mas, havendo API, quase sempre uma skill ou uma CLI própria serve melhor.</p>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> A pergunta de auditoria</h3>
-<p class="text-neutral-300 text-sm">"Esta ferramenta me dá skill, CLI e API — ou <strong class="text-neutral-100">só</strong> MCP?" Se dá API e o trabalho é muito de linha de comando, você cria a sua CLI. Se só dá MCP, instale o MCP sem culpa: é o melhor disponível ali.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ Quando o MCP faz sentido</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>A ferramenta só oferece MCP, sem API.</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Você precisa de algo rápido, sem manter código.</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>É um uso pontual, nêo o coraçêo do OS.</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ MCP por reflexo</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Instalar MCP quando há API disponível.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Acumular MCPs "por garantia" no OS.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Ignorar a CLI própria, mais enxuta e controlável.</span></li>
-</ul>
-</div>
-</div>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t2-p2">Porque te tira do piloto automático de "instalar o MCP da moda". Ao tratar o MCP como exceçêo (só-MCP, sem API), você prefere conexões mais enxutas e controláveis — e o seu OS acumula menos peças para manter.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">MCP em queda</div><div class="text-xs text-neutral-400">menos relevante</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Só-MCP</div><div class="text-xs text-neutral-400">a exceçêo válida</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Prefira API</div><div class="text-xs text-neutral-400">quando existe</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Auditar</div><div class="text-xs text-neutral-400">o que a ferramenta dá</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 3 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-3" id="topico-3" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold pt-1">🛠️ Criar sua própria CLI a partir de uma API</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t3-p1">Aqui está o superpoder desta camada: <strong class="text-purple-400">você pode envolver qualquer API numa CLI sua</strong>. Se a ferramenta dá uma API e você faz muitas ações de linha de comando, é só pedir ao Claude Code: "transforme esta API numa CLI customizada, e estas sêo as funções que me importam".</p>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
-<p class="text-xs text-neutral-500 mb-2 font-semibold">Recriaçêo ilustrativa — o que você ganha</p>
-<pre class="font-mono text-xs sm:text-sm text-neutral-300 overflow-x-auto leading-relaxed whitespace-pre-wrap"><span class="text-red-400"># antes: chamada de API crua, verbosa</span>
+} </script> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .bg-purple-500\/20{background-color:rgba(124,58,237,.12)}html:not(.dark) .bg-purple-500\/10{background-color:rgba(124,58,237,.08)}html:not(.dark) .bg-purple-900\/20{background-color:rgba(124,58,237,.08)}html:not(.dark) .bg-purple-900\/30{background-color:rgba(124,58,237,.08)}html:not(.dark) .border-purple-500\/30{border-color:rgba(124,58,237,.25)}html:not(.dark) .hover\:bg-purple-500\/30:hover{background-color:rgba(124,58,237,.18)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}@keyframes m32-pulse{0%,100%{opacity:.55}50%{opacity:1}}@media (prefers-reduced-motion:no-preference){.m32-a{animation:m32-pulse 2.8s ease-in-out infinite}.m32-a:nth-child(2){animation-delay:.25s}.m32-a:nth-child(3){animation-delay:.5s}.m32-a:nth-child(4){animation-delay:.75s}.m32-a:nth-child(5){animation-delay:1s}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="../../assets/learn.css" rel="stylesheet"> <link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha3/modulo-3-2.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-oscoach/en/curso/trilha3/modulo-3-2.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-oscoach/es/curso/trilha3/modulo-3-2.html" hreflang="es" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha3/modulo-3-2.html" hreflang="x-default" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha3/modulo-3-2.html" rel="canonical"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-3-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../../en/curso/trilha3/modulo-3-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha3/modulo-3-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div> <a class="skip" href="#conteudo">Pular para o conteúdo</a> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14 gap-2"> <div class="flex items-center space-x-3 flex-shrink-0"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">AIOS</span> </a> <span class="text-neutral-600 hidden sm:inline">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> <div class="flex items-center gap-1 sm:gap-1.5"> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors whitespace-nowrap" href="../trilha1/index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentos</span></a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors whitespace-nowrap" href="../trilha2/index.html"><span class="lg:hidden">T2</span><span class="hidden lg:inline">Técnica I</span></a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10 whitespace-nowrap" href="index.html"><span class="lg:hidden">T3</span><span class="hidden lg:inline">Técnica II</span></a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors whitespace-nowrap" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Passo a passo</span></a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors whitespace-nowrap" href="../trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Avançado</span></a> <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span> <button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-arckhé-journey-open="" type="button"> <span aria-hidden="true">◷</span><span class="hidden md:inline">Minha jornada</span> <span class="ARCKHÉ-journey-badge" data-count="0" data-arckhé-journey-badge=""></span> </button> <div class="relative"> <button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-arckhé-appearance-toggle="#ARCKHÉ-appearance-panel" type="button"> <span aria-hidden="true">◑</span><span class="hidden md:inline">Aparência</span> </button> <div class="ARCKHÉ-appearance-pop right-0" data-arckhé-appearance="" id="ARCKHÉ-appearance-panel"> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-theme="ARCKHÉ-dark" type="button">Escuro</button><button data-arckhé-set-theme="claro" type="button">Claro</button><button data-arckhé-set-theme="sepia" type="button">Sépia</button></div> <div class="ARCKHÉ-segment"><button data-arckhé-set-theme="foco" type="button">Foco</button><button data-arckhé-set-theme="contraste" type="button">Alto contraste</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fonte</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-font="inter" type="button">Inter</button><button data-arckhé-set-font="system" type="button">Sistema</button><button data-arckhé-set-font="leitura" type="button">Leitura</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamanho</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-fontscale="100" type="button">A</button><button data-arckhé-set-fontscale="112" type="button">A+</button><button data-arckhé-set-fontscale="125" type="button">A++</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Largura</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-linewidth="60" type="button">Estreito</button><button data-arckhé-set-linewidth="68" type="button">Médio</button><button data-arckhé-set-linewidth="75" type="button">Largo</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entrelinha</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-leading="1.45" type="button">Compacto</button><button data-arckhé-set-leading="1.7" type="button">Confortável</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span> <div class="ARCKHÉ-accent-grid"> <button aria-label="Acento esmeralda" data-arckhé-set-accent="emerald" type="button"></button> <button aria-label="Acento azul" data-arckhé-set-accent="blue" type="button"></button> <button aria-label="Acento roxo" data-arckhé-set-accent="purple" type="button"></button> <button aria-label="Acento âmbar" data-arckhé-set-accent="amber" type="button"></button> <button aria-label="Acento teal" data-arckhé-set-accent="teal" type="button"></button> <button aria-label="Acento rosa" data-arckhé-set-accent="rose" type="button"></button> </div> </div> </div> </div> <button aria-label="Alternar tema claro/escuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <main data-arckhé-module="3-2" data-arckhé-track="3" id="conteudo"> <nav aria-label="Trilha de navegação" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-purple-400" href="../../index.html">Início</a><span>/</span> <a class="hover:text-purple-400" href="index.html">Trilha 3</a><span>/</span> <span class="text-purple-400">Módulo 3.2</span> </div> </nav> <header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MÓDULO 3.2</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🔌 Ferramentas &amp; Conexões — os fios pra fora</h1> <p class="text-lg text-neutral-400 max-w-3xl">Os fios que ligam o OS ao mundo. A pergunta de toda conexão é <strong class="text-neutral-300">skill, CLI, API ou só MCP?</strong> — e o hack que muda o jogo: uma <strong class="text-purple-400">CLI somente leitura</strong> que fisicamente não escreve no seu banco.</p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">9</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~58</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Inter.</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Prático</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> <div class="flex items-center gap-3 mt-8"> <div aria-label="Progresso do módulo 3.2" class="ARCKHÉ-ring" data-arckhé-meter="modulo:3-2"><span class="ARCKHÉ-ring__value" data-arckhé-meter-pct="">0%</span></div> <div class="ARCKHÉ-meter-label" data-arckhé-meter="modulo:3-2"><strong data-arckhé-meter-frac="">0 de 0</strong> tópicos lidos · <span data-arckhé-section-counter="">Seção 1 de 9</span></div> </div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10"> <div class="lg:flex lg:gap-10"> <aside class="hidden lg:block lg:w-56 flex-shrink-0"> <nav aria-label="Índice da página" class="sticky top-20 self-start" data-arckhé-toc=""> <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">Neste módulo</p> <ol class="space-y-1 text-sm"> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-1">1. Skill, CLI, API ou MCP?</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-2">2. MCP perde relevância</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-3">3. CLI a partir de uma API</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-4">4. CLI somente leitura</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-5">5. Seja intencional</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-6">6. Exemplos reais</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-7">7. Copy-run: API → CLI read-only</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-8">8. Quando Não criar infra</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-9">9. Agent Runtime</a></li> </ol> </nav> </aside> <article class="ARCKHÉ-prose flex-1 min-w-0"> <h2 class="text-2xl font-bold mb-8">Conteúdo detalhado</h2> <section class="mb-16" data-arckhé-topic="modulo-3-2#topico-1" id="topico-1" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold pt-1">❓ Skill, CLI, API ou só MCP?</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t1-p1">Antes de conectar qualquer ferramenta ao seu OS, faça uma auditoria: ela te dá uma <strong class="text-purple-400">skill</strong>, uma <strong class="text-purple-400">CLI</strong>, uma <strong class="text-purple-400">API</strong> ou só um <strong class="text-purple-400">MCP</strong>? A resposta decide o caminho — e às vezes você usa uma combinação dos quatro.</p> <div class="bg-dark-800 border border-purple-500/30 rounded-xl p-4 mb-6"> <p class="text-sm text-purple-400 font-semibold mb-1">🌱 Novo aqui?</p> <p class="text-sm text-neutral-300" data-arckhé-block="m3-2-t1-p2">Os quatro conectores, em uma frase cada: uma <strong>API</strong> é a porta de dados de um serviço (a "entrada de serviço" do prédio). Uma <strong>CLI</strong> (command-line interface) é um programa de terminal que conversa com esse serviço — um controle remoto enxuto. Um <strong>MCP</strong> (Model Context Protocol) é um adaptador de tomada que pluga a IA numa ferramenta externa. E uma <strong>skill</strong> é a receita que usa esses fios. Saber qual existe pra cada ferramenta é o ponto de partida.</p> </div> <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden"> <svg aria-label="Os quatro conectores possíveis entre o seu OS e uma ferramenta externa: skill, CLI, API e MCP. O OS, à esquerda, pode alcançar a ferramenta, à direita, por qualquer um deles." class="w-full h-auto" role="img" viewbox="0 0 900 220"> <defs> <lineargradient id="m32a-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient> <filter height="180%" id="m32a-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m32a-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.12" r="1.3"></circle></pattern> <marker id="m32a-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker> </defs> <rect fill="url(#m32a-grid)" height="220" width="900" x="0" y="0"></rect> <g fill="none" opacity="0.5" stroke="#697B93" stroke-width="2"> <path d="M210,110 C320,110 330,32 452,32" marker-end="url(#m32a-ah)"></path> <path d="M210,110 C320,110 330,84 452,84" marker-end="url(#m32a-ah)"></path> <path d="M210,110 C320,110 330,136 452,136" marker-end="url(#m32a-ah)"></path> <path d="M210,110 C320,110 330,188 452,188" marker-end="url(#m32a-ah)"></path> </g> <g fill="none" opacity="0.5" stroke="#c084fc" stroke-width="2"> <path d="M648,32  C740,32 760,110 820,110"></path> <path d="M648,84  C740,84 760,110 820,110"></path> <path d="M648,136 C740,136 760,110 820,110"></path> <path d="M648,188 C740,188 760,110 820,110"></path> </g> <g filter="url(#m32a-glow)"><rect fill="#1a1230" height="60" rx="14" stroke="url(#m32a-grad)" stroke-width="2.5" width="170" x="40" y="80"></rect></g> <text fill="#c084fc" font-family="Inter,sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="125" y="106">Seu OS</text> <text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="11.5" text-anchor="middle" x="125" y="126">precisa conectar</text> <g font-family="Inter,sans-serif" font-size="13" font-weight="600"> <g class="m32-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="18"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="37">Skill — receita pronta</text></g> <g class="m32-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="70"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="89">CLI — controle remoto</text></g> <g class="m32-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="122"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="141">API — porta de dados</text></g> <g class="m32-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="174"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="193">MCP — adaptador</text></g> </g> <g filter="url(#m32a-glow)"><rect fill="#1a1230" height="60" rx="14" stroke="url(#m32a-grad)" stroke-width="2.5" width="150" x="820" y="80"></rect></g> <text fill="#c084fc" font-family="Inter,sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="895" y="106">Ferramenta</text> <text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="11.5" text-anchor="middle" x="895" y="126">externa</text> </svg> </div> <p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-purple-400">Como ler:</strong> há quatro fios possíveis entre o OS e a mesma ferramenta. A pergunta deste módulo é qual deles escolher — e a ferramenta nem sempre oferece todos.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t1-p3">Porque escolher o conector errado custa caro — em manutenção e em contexto. Fazer a pergunta antes filtra o esforço: se há uma skill pronta, talvez você não precise construir nada; se há API e o trabalho é de linha de comando, talvez valha uma CLI sua.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Skill</div><div class="text-xs text-neutral-400">a receita</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">CLI</div><div class="text-xs text-neutral-400">controle remoto</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">API</div><div class="text-xs text-neutral-400">porta de dados</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">MCP</div><div class="text-xs text-neutral-400">adaptador de tomada</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-2#topico-2" id="topico-2" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold pt-1">📉 MCP fica menos relevante com o tempo</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t2-p1">Um padrão que o autor observa: com o tempo, o <strong class="text-purple-400">MCP tende a ficar menos relevante</strong>. Ele continua útil num caso específico — quando a ferramenta dá MCP mas <strong class="text-neutral-100">não</strong> dá API. Aí você usa o que tem. Mas, havendo API, quase sempre uma skill ou uma CLI própria serve melhor.</p> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> A pergunta de auditoria</h3> <p class="text-neutral-300 text-sm">"Esta ferramenta me dá skill, CLI e API — ou <strong class="text-neutral-100">só</strong> MCP?" Se dá API e o trabalho é muito de linha de comando, você cria a sua CLI. Se só dá MCP, instale o MCP sem culpa: é o melhor disponível ali.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ Quando o MCP faz sentido</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>A ferramenta só oferece MCP, sem API.</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Você precisa de algo rápido, sem manter código.</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>É um uso pontual, não o coração do OS.</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ MCP por reflexo</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Instalar MCP quando há API disponível.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Acumular MCPs "por garantia" no OS.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Ignorar a CLI própria, mais enxuta e controlável.</span></li> </ul> </div> </div> <h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t2-p2">Porque te tira do piloto automático de "instalar o MCP da moda". Ao tratar o MCP como exceção (só-MCP, sem API), você prefere conexões mais enxutas e controláveis — e o seu OS acumula menos peças para manter.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">MCP em queda</div><div class="text-xs text-neutral-400">menos relevante</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Só-MCP</div><div class="text-xs text-neutral-400">a exceção válida</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Prefira API</div><div class="text-xs text-neutral-400">quando existe</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Auditar</div><div class="text-xs text-neutral-400">o que a ferramenta dá</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-2#topico-3" id="topico-3" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold pt-1">🛠️ Criar sua própria CLI a partir de uma API</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t3-p1">Aqui está o superpoder desta camada: <strong class="text-purple-400">você pode envolver qualquer API numa CLI sua</strong>. Se a ferramenta dá uma API e você faz muitas ações de linha de comando, é só pedir ao Claude Code: "transforme esta API numa CLI customizada, e estas são as funções que me importam".</p> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6"> <p class="text-xs text-neutral-500 mb-2 font-semibold">Recriação ilustrativa — o que você ganha</p> <pre class="font-mono text-xs sm:text-sm text-neutral-300 overflow-x-auto leading-relaxed whitespace-pre-wrap"><span class="text-red-400"># antes: chamada de API crua, verbosa</span>
 curl -X GET https://api.servico.com/v1/registros?limit=50 \
   -H "Authorization: Bearer $TOKEN"
 
 <span class="text-purple-400"># depois: sua CLI, enxuta</span>
-meuservico listar --limite 50</pre>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> A sacada</h3>
-<p class="text-neutral-300 text-sm">Você nêo envolve a API inteira — só as <strong class="text-neutral-100">funções que te importam</strong>. A CLI vira a sua "criaçêo de contexto de ferramenta": um vocabulário enxuto e seu, que o Claude Code usa de forma previsível, sem ter que lembrar de endpoints e cabeçalhos.</p>
-</div>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t3-p2">Porque destrava qualquer ferramenta com API. Em vez de depender do MCP de terceiro ou de chamadas cruas, você desenha o controle remoto do jeito do seu OS — só com os botões que usa. E é a base do hack de segurança do próximo tópico.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Wrap da API</div><div class="text-xs text-neutral-400">envolver numa CLI</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Funções escolhidas</div><div class="text-xs text-neutral-400">só o que importa</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Contexto de ferramenta</div><div class="text-xs text-neutral-400">vocabulário seu</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Previsível</div><div class="text-xs text-neutral-400">o Claude usa igual</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 4 — O HACK -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-4" id="topico-4" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold pt-1">🔒 O hack de segurança: a CLI somente leitura</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t4-p1">Este é o tópico que muda a forma como você conecta o OS a dados que importam. Quando você cria a sua CLI a partir da API, pode <strong class="text-purple-400">intencionalmente tirar todo o acesso de escrita</strong>. A CLI só lê informaçêo, nunca grava. Esse "truque interessante" é uma das maiores reduções de risco do curso inteiro.</p>
-<div class="bg-dark-800 border border-purple-500/30 rounded-xl p-4 mb-6">
-<p class="text-sm text-purple-400 font-semibold mb-1">🌱 Novo aqui?</p>
-<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m3-2-t4-p2">Em APIs, ler dados é um <strong>GET</strong>; gravar/alterar é um <strong>POST</strong>/<strong>PUT</strong>/<strong>DELETE</strong>. Uma CLI <strong>read-only</strong> (somente leitura) só implementa os GET — os comandos de escrita simplesmente <strong>nêo existem</strong> nela. Nêo é uma regra "mole" pedindo para a IA nêo escrever: é a ausência física do botêo.</p>
-</div>
-<!-- SVG B: read passa, write bloqueado -->
-<div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
-<svg aria-label="A CLI somente leitura como tripwire físico: a leitura (GET) atravessa a CLI e chega ao banco de dados, mas a escrita (POST) é bloqueada porque o comando simplesmente nêo existe na CLI." class="w-full h-auto" role="img" viewbox="0 0 900 280">
-<defs>
-<lineargradient id="m32b-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient>
-<filter height="180%" id="m32b-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m32b-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.1" r="1.3"></circle></pattern>
-<marker id="m32b-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker>
-</defs>
-<rect fill="url(#m32b-grid)" height="280" width="900" x="0" y="0"></rect>
-<!-- caixa CLI central (foco) -->
-<g filter="url(#m32b-glow)"><rect fill="#1a1230" height="108" rx="14" stroke="url(#m32b-grad)" stroke-width="2.5" width="190" x="360" y="86"></rect></g>
-<text fill="#c084fc" font-family="Inter,sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="455" y="128">CLI read-only</text>
-<text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="11.5" text-anchor="middle" x="455" y="150">só comandos de leitura</text>
-<text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="11.5" text-anchor="middle" x="455" y="170">existem aqui dentro</text>
-<!-- OS esquerda -->
-<rect fill="#0e1b26" height="52" rx="11" stroke="#697B93" stroke-width="2" width="150" x="40" y="60"></rect><text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" x="115" y="92">Seu OS</text>
-<rect fill="#0e1b26" height="52" rx="11" stroke="#697B93" stroke-width="2" width="150" x="40" y="170"></rect><text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" x="115" y="202">Seu OS</text>
-<!-- Banco direita -->
-<rect fill="#0e1b26" height="52" rx="11" stroke="#697B93" stroke-width="2" width="150" x="720" y="114"></rect><text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" x="795" y="146">Banco de dados</text>
-<!-- caminho GET (passa) -->
-<path d="M190,86 L360,110" fill="none" marker-end="url(#m32b-ah)" opacity="0.7" stroke="#697B93" stroke-width="2.2"></path>
-<path d="M550,130 L720,138" fill="none" marker-end="url(#m32b-ah)" opacity="0.7" stroke="#697B93" stroke-width="2.2"></path>
-<text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="12" font-weight="600" x="250" y="78">GET — ler ✓</text>
-<!-- caminho POST (bloqueado) -->
-<path d="M190,196 L300,196" fill="none" opacity="0.8" stroke="#f87171" stroke-width="2.2"></path>
-<line stroke="#f87171" stroke-width="3" x1="312" x2="336" y1="184" y2="208"></line><line stroke="#f87171" stroke-width="3" x1="336" x2="312" y1="184" y2="208"></line>
-<text fill="#f87171" font-family="Inter,sans-serif" font-size="12" font-weight="600" x="250" y="232">POST — escrever ✗</text>
-<text fill="#fca5a5" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="324" y="252">comando nêo existe na CLI</text>
-</svg>
-</div>
-<p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-purple-400">Como ler:</strong> a leitura (em ciano) atravessa a CLI e chega ao banco. A escrita (em vermelho) bate num X antes da CLI — porque o comando de escrita simplesmente nêo foi implementado. É um tripwire <em>físico</em>, nêo uma promessa.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ CLI read-only</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Só lê — nunca sobrescreve dados.</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Um POST acidental nêo tem como acontecer.</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Você confia mesmo fundo na janela de contexto.</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ API/skill com escrita</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>O Claude pode rodar um POST que sobrescreve.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Risco cresce conforme você se aprofunda na sessêo.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Um deslize "explode" o banco de dados.</span></li>
-</ul>
-</div>
-</div>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t4-p3">Porque é a diferença entre confiar e torcer. Se você apontar o Claude Code direto para a API ou uma skill com escrita, ele pode — dependendo de quêo fundo está no contexto — disparar um endpoint que sobrescreve dados. A CLI read-only remove essa possibilidade na raiz: o tripwire que mantém o sistema seguro o suficiente para você usar todo dia.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Read-only</div><div class="text-xs text-neutral-400">só leitura</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Sem write</div><div class="text-xs text-neutral-400">o botêo nêo existe</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Tripwire físico</div><div class="text-xs text-neutral-400">nêo é regra mole</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">POST acidental</div><div class="text-xs text-neutral-400">o risco que some</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 5 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-5" id="topico-5" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold pt-1">🧰 Seja intencional: toda infra vira manutençêo</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t5-p1">Poder envolver toda API numa CLI nêo significa que você <strong class="text-neutral-100">deva</strong>. Seja muito intencional com a infra que adiciona — porque, no fim do dia, <strong class="text-purple-400">você vai ter que mantê-la</strong>. Cada CLI, cada conexêo, é uma peça nova que pode quebrar e pedir atençêo.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-4">Por que aprender — o ciclo de vida de uma peça de infra</h3>
-<div class="space-y-6 mb-6">
-<div class="flex items-start gap-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">1</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Você adiciona</h4><p class="text-neutral-300 text-sm">Uma CLI nova resolve uma dor de hoje. Parece grátis — é só pedir ao Claude Code.</p></div>
-</div>
-<div class="flex items-start gap-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">2</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">A ferramenta muda</h4><p class="text-neutral-300 text-sm">A API que ela envolve atualiza, um campo some, um token expira. A peça começa a falhar.</p></div>
-</div>
-<div class="flex items-start gap-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">3</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Vira manutençêo</h4><p class="text-neutral-300 text-sm">Você quebra a cabeça mantendo algo que talvez nem fosse essencial. A dívida cobra juros.</p></div>
-</div>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">🔎</span> A pergunta antes de construir</h3>
-<p class="text-neutral-300 text-sm">"Essa CLI me dá tanto valor que justifica mantê-la?" Se uma skill pronta já faz o trabalho — como a Appify skill faz scraping —, o autor prefere nêo quebrar as costas mantendo uma CLI própria. Menos peças, menos juros de dívida.</p>
-</div>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t5-p2">Porque a infra é sedutora e silenciosamente cara. Cada fio que você puxa pra fora é um compromisso de manutençêo. Ser intencional mantém o OS leve, confiável e fácil de auditar — o oposto de uma teia de conexões que você nêo lembra por que criou.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Intencional</div><div class="text-xs text-neutral-400">adicione com critério</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Manutençêo</div><div class="text-xs text-neutral-400">toda peça pede atençêo</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Dívida de infra</div><div class="text-xs text-neutral-400">cobra juros depois</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Leveza</div><div class="text-xs text-neutral-400">menos é mais</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 6 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-6" id="topico-6" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold pt-1">🧩 Exemplos reais: Supabase, Obsidian, Appify</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t6-p1">Como isso aparece nos OS reais do autor? Três exemplos mostram quando criar a sua infra e quando uma skill de terceiro já basta — a decisêo central deste módulo.</p>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><div class="text-2xl mb-2">🗄️</div><div class="font-semibold mb-1">Supabase CLI</div><p class="text-xs text-neutral-400">No Health OS: criar bancos, editar tabelas, tudo sem fricçêo. CLI faz sentido porque o uso é constante e de linha de comando.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><div class="text-2xl mb-2">🧠</div><div class="font-semibold mb-1">Obsidian CLI</div><p class="text-xs text-neutral-400">O "segundo cérebro": guardar metas e notas de saúde para o OS consultar quando precisa. CLI própria conecta tudo facilmente.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><div class="text-2xl mb-2">🕸️</div><div class="font-semibold mb-1">Appify skill</div><p class="text-xs text-neutral-400">Scraping de fontes (YouTube, LinkedIn). Aqui o autor usa a skill pronta — nêo precisa de CLI própria; ela já faz o trabalho.</p></div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> O padrêo</h3>
-<p class="text-neutral-300 text-sm">Supabase e Obsidian viram <strong class="text-neutral-100">CLI própria</strong> porque o uso é intenso, contínuo e de linha de comando. Appify fica como <strong class="text-neutral-100">skill pronta</strong> porque ela já resolve — criar uma "Appify CLI" só somaria manutençêo. Às vezes você combina os três tipos no mesmo OS.</p>
-</div>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t6-p2">Porque exemplos concretos calibram o seu julgamento. Você passa a perguntar, diante de cada ferramenta: "isso é uso intenso de linha de comando (CLI própria) ou já existe uma skill que faz (use-a)?". Esse é o filtro que mantém a camada de Ferramentas enxuta.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Supabase CLI</div><div class="text-xs text-neutral-400">banco do Health OS</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Obsidian CLI</div><div class="text-xs text-neutral-400">segundo cérebro</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Appify skill</div><div class="text-xs text-neutral-400">pronta, sem CLI</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Combinar</div><div class="text-xs text-neutral-400">os três no mesmo OS</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 7 — PRÁTICO / COPY-RUN -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-7" id="topico-7" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">7</span>
-<h2 class="text-2xl font-bold pt-1">📝 Copy-run: transforme esta API numa CLI read-only</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t7-p1">Hora de juntar tudo: o tópico 3 (CLI a partir de API) com o tópico 4 (o hack read-only). Pegue uma ferramenta sua com API — um banco, um CRM, um Supabase — e peça ao Claude Code para envolvê-la numa CLI que <strong class="text-purple-400">fisicamente nêo escreve</strong>. Cole o prompt abaixo.</p>
-<!-- CODE BOX copy-run -->
-<div class="bg-dark-800 border border-purple-500/30 rounded-xl p-5 mb-6">
-<div class="flex items-center gap-2 mb-3"><span class="text-lg">📋</span><h4 class="font-bold text-purple-400">Copie e rode no Claude Code</h4></div>
-<p class="text-sm text-neutral-300 mb-1"><strong class="text-neutral-100">Objetivo:</strong> gerar uma CLI somente leitura sobre uma API, com as funções que você lista — sem nenhum caminho de escrita.</p>
-<p class="text-xs text-neutral-500 mb-2 font-semibold">Cole no Claude Code (troque o que está entre &lt; &gt;):</p>
-<pre class="font-mono text-xs sm:text-sm text-neutral-200 bg-dark-900 border border-dark-600 rounded-lg p-4 overflow-x-auto leading-relaxed whitespace-pre-wrap">Transforme a API de &lt;nome-da-ferramenta&gt; numa CLI customizada chamada
+meuservico listar --limite 50</pre> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> A sacada</h3> <p class="text-neutral-300 text-sm">Você não envolve a API inteira — só as <strong class="text-neutral-100">funções que te importam</strong>. A CLI vira a sua "criação de contexto de ferramenta": um vocabulário enxuto e seu, que o Claude Code usa de forma previsível, sem ter que lembrar de endpoints e cabeçalhos.</p> </div> <h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t3-p2">Porque destrava qualquer ferramenta com API. Em vez de depender do MCP de terceiro ou de chamadas cruas, você desenha o controle remoto do jeito do seu OS — só com os botões que usa. E é a base do hack de segurança do próximo tópico.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Wrap da API</div><div class="text-xs text-neutral-400">envolver numa CLI</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Funções escolhidas</div><div class="text-xs text-neutral-400">só o que importa</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Contexto de ferramenta</div><div class="text-xs text-neutral-400">vocabulário seu</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Previsível</div><div class="text-xs text-neutral-400">o Claude usa igual</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-2#topico-4" id="topico-4" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold pt-1">🔒 O hack de segurança: a CLI somente leitura</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t4-p1">Este é o tópico que muda a forma como você conecta o OS a dados que importam. Quando você cria a sua CLI a partir da API, pode <strong class="text-purple-400">intencionalmente tirar todo o acesso de escrita</strong>. A CLI só lê informação, nunca grava. Esse "truque interessante" é uma das maiores reduções de risco do curso inteiro.</p> <div class="bg-dark-800 border border-purple-500/30 rounded-xl p-4 mb-6"> <p class="text-sm text-purple-400 font-semibold mb-1">🌱 Novo aqui?</p> <p class="text-sm text-neutral-300" data-arckhé-block="m3-2-t4-p2">Em APIs, ler dados é um <strong>GET</strong>; gravar/alterar é um <strong>POST</strong>/<strong>PUT</strong>/<strong>DELETE</strong>. Uma CLI <strong>read-only</strong> (somente leitura) só implementa os GET — os comandos de escrita simplesmente <strong>não existem</strong> nela. Não é uma regra "mole" pedindo para a IA não escrever: é a ausência física do botão.</p> </div> <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden"> <svg aria-label="A CLI somente leitura como tripwire físico: a leitura (GET) atravessa a CLI e chega ao banco de dados, mas a escrita (POST) é bloqueada porque o comando simplesmente não existe na CLI." class="w-full h-auto" role="img" viewbox="0 0 900 280"> <defs> <lineargradient id="m32b-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient> <filter height="180%" id="m32b-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m32b-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.1" r="1.3"></circle></pattern> <marker id="m32b-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker> </defs> <rect fill="url(#m32b-grid)" height="280" width="900" x="0" y="0"></rect> <g filter="url(#m32b-glow)"><rect fill="#1a1230" height="108" rx="14" stroke="url(#m32b-grad)" stroke-width="2.5" width="190" x="360" y="86"></rect></g> <text fill="#c084fc" font-family="Inter,sans-serif" font-size="15" font-weight="700" text-anchor="middle" x="455" y="128">CLI read-only</text> <text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="11.5" text-anchor="middle" x="455" y="150">só comandos de leitura</text> <text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="11.5" text-anchor="middle" x="455" y="170">existem aqui dentro</text> <rect fill="#0e1b26" height="52" rx="11" stroke="#697B93" stroke-width="2" width="150" x="40" y="60"></rect><text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" x="115" y="92">Seu OS</text> <rect fill="#0e1b26" height="52" rx="11" stroke="#697B93" stroke-width="2" width="150" x="40" y="170"></rect><text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" x="115" y="202">Seu OS</text> <rect fill="#0e1b26" height="52" rx="11" stroke="#697B93" stroke-width="2" width="150" x="720" y="114"></rect><text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" x="795" y="146">Banco de dados</text> <path d="M190,86 L360,110" fill="none" marker-end="url(#m32b-ah)" opacity="0.7" stroke="#697B93" stroke-width="2.2"></path> <path d="M550,130 L720,138" fill="none" marker-end="url(#m32b-ah)" opacity="0.7" stroke="#697B93" stroke-width="2.2"></path> <text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="12" font-weight="600" x="250" y="78">GET — ler ✓</text> <path d="M190,196 L300,196" fill="none" opacity="0.8" stroke="#f87171" stroke-width="2.2"></path> <line stroke="#f87171" stroke-width="3" x1="312" x2="336" y1="184" y2="208"></line><line stroke="#f87171" stroke-width="3" x1="336" x2="312" y1="184" y2="208"></line> <text fill="#f87171" font-family="Inter,sans-serif" font-size="12" font-weight="600" x="250" y="232">POST — escrever ✗</text> <text fill="#fca5a5" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="324" y="252">comando não existe na CLI</text> </svg> </div> <p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-purple-400">Como ler:</strong> a leitura (em ciano) atravessa a CLI e chega ao banco. A escrita (em vermelho) bate num X antes da CLI — porque o comando de escrita simplesmente não foi implementado. É um tripwire <em>físico</em>, não uma promessa.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ CLI read-only</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Só lê — nunca sobrescreve dados.</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Um POST acidental não tem como acontecer.</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Você confia mesmo fundo na janela de contexto.</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ API/skill com escrita</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>O Claude pode rodar um POST que sobrescreve.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Risco cresce conforme você se aprofunda na sessão.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Um deslize "explode" o banco de dados.</span></li> </ul> </div> </div> <h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t4-p3">Porque é a diferença entre confiar e torcer. Se você apontar o Claude Code direto para a API ou uma skill com escrita, ele pode — dependendo de quão fundo está no contexto — disparar um endpoint que sobrescreve dados. A CLI read-only remove essa possibilidade na raiz: o tripwire que mantém o sistema seguro o suficiente para você usar todo dia.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Read-only</div><div class="text-xs text-neutral-400">só leitura</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Sem write</div><div class="text-xs text-neutral-400">o botão não existe</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Tripwire físico</div><div class="text-xs text-neutral-400">não é regra mole</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">POST acidental</div><div class="text-xs text-neutral-400">o risco que some</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-2#topico-5" id="topico-5" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold pt-1">🧰 Seja intencional: toda infra vira manutenção</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t5-p1">Poder envolver toda API numa CLI não significa que você <strong class="text-neutral-100">deva</strong>. Seja muito intencional com a infra que adiciona — porque, no fim do dia, <strong class="text-purple-400">você vai ter que mantê-la</strong>. Cada CLI, cada conexão, é uma peça nova que pode quebrar e pedir atenção.</p> <h3 class="text-lg font-semibold text-purple-400 mb-4">Por que aprender — o ciclo de vida de uma peça de infra</h3> <div class="space-y-6 mb-6"> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Você adiciona</h4><p class="text-neutral-300 text-sm">Uma CLI nova resolve uma dor de hoje. Parece grátis — é só pedir ao Claude Code.</p></div> </div> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">A ferramenta muda</h4><p class="text-neutral-300 text-sm">A API que ela envolve atualiza, um campo some, um token expira. A peça começa a falhar.</p></div> </div> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">3</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Vira manutenção</h4><p class="text-neutral-300 text-sm">Você quebra a cabeça mantendo algo que talvez nem fosse essencial. A dívida cobra juros.</p></div> </div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">🔎</span> A pergunta antes de construir</h3> <p class="text-neutral-300 text-sm">"Essa CLI me dá tanto valor que justifica mantê-la?" Se uma skill pronta já faz o trabalho — como a Appify skill faz scraping —, o autor prefere não quebrar as costas mantendo uma CLI própria. Menos peças, menos juros de dívida.</p> </div> <h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t5-p2">Porque a infra é sedutora e silenciosamente cara. Cada fio que você puxa pra fora é um compromisso de manutenção. Ser intencional mantém o OS leve, confiável e fácil de auditar — o oposto de uma teia de conexões que você não lembra por que criou.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Intencional</div><div class="text-xs text-neutral-400">adicione com critério</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Manutenção</div><div class="text-xs text-neutral-400">toda peça pede atenção</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Dívida de infra</div><div class="text-xs text-neutral-400">cobra juros depois</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Leveza</div><div class="text-xs text-neutral-400">menos é mais</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-2#topico-6" id="topico-6" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold pt-1">🧩 Exemplos reais: Supabase, Obsidian, Appify</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t6-p1">Como isso aparece nos OS reais do autor? Três exemplos mostram quando criar a sua infra e quando uma skill de terceiro já basta — a decisão central deste módulo.</p> <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6"> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><div class="text-2xl mb-2">🗄️</div><div class="font-semibold mb-1">Supabase CLI</div><p class="text-xs text-neutral-400">No Health OS: criar bancos, editar tabelas, tudo sem fricção. CLI faz sentido porque o uso é constante e de linha de comando.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><div class="text-2xl mb-2">🧠</div><div class="font-semibold mb-1">Obsidian CLI</div><p class="text-xs text-neutral-400">O "segundo cérebro": guardar metas e notas de saúde para o OS consultar quando precisa. CLI própria conecta tudo facilmente.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><div class="text-2xl mb-2">🕸️</div><div class="font-semibold mb-1">Appify skill</div><p class="text-xs text-neutral-400">Scraping de fontes (YouTube, LinkedIn). Aqui o autor usa a skill pronta — não precisa de CLI própria; ela já faz o trabalho.</p></div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> O padrão</h3> <p class="text-neutral-300 text-sm">Supabase e Obsidian viram <strong class="text-neutral-100">CLI própria</strong> porque o uso é intenso, contínuo e de linha de comando. Appify fica como <strong class="text-neutral-100">skill pronta</strong> porque ela já resolve — criar uma "Appify CLI" só somaria manutenção. Às vezes você combina os três tipos no mesmo OS.</p> </div> <h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t6-p2">Porque exemplos concretos calibram o seu julgamento. Você passa a perguntar, diante de cada ferramenta: "isso é uso intenso de linha de comando (CLI própria) ou já existe uma skill que faz (use-a)?". Esse é o filtro que mantém a camada de Ferramentas enxuta.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Supabase CLI</div><div class="text-xs text-neutral-400">banco do Health OS</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Obsidian CLI</div><div class="text-xs text-neutral-400">segundo cérebro</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Appify skill</div><div class="text-xs text-neutral-400">pronta, sem CLI</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Combinar</div><div class="text-xs text-neutral-400">os três no mesmo OS</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-2#topico-7" id="topico-7" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">7</span> <h2 class="text-2xl font-bold pt-1">📝 Copy-run: transforme esta API numa CLI read-only</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t7-p1">Hora de juntar tudo: o tópico 3 (CLI a partir de API) com o tópico 4 (o hack read-only). Pegue uma ferramenta sua com API — um banco, um CRM, um Supabase — e peça ao Claude Code para envolvê-la numa CLI que <strong class="text-purple-400">fisicamente não escreve</strong>. Cole o prompt abaixo.</p> <div class="bg-dark-800 border border-purple-500/30 rounded-xl p-5 mb-6"> <div class="flex items-center gap-2 mb-3"><span class="text-lg">📋</span><h4 class="font-bold text-purple-400">Copie e rode no Claude Code</h4></div> <p class="text-sm text-neutral-300 mb-1"><strong class="text-neutral-100">Objetivo:</strong> gerar uma CLI somente leitura sobre uma API, com as funções que você lista — sem nenhum caminho de escrita.</p> <p class="text-xs text-neutral-500 mb-2 font-semibold">Cole no Claude Code (troque o que está entre &lt; &gt;):</p> <pre class="font-mono text-xs sm:text-sm text-neutral-200 bg-dark-900 border border-dark-600 rounded-lg p-4 overflow-x-auto leading-relaxed whitespace-pre-wrap">Transforme a API de &lt;nome-da-ferramenta&gt; numa CLI customizada chamada
 &lt;nome-da-cli&gt;, SOMENTE LEITURA.
 
 Regra inegociável de segurança:
 - implemente APENAS endpoints de leitura (GET / list / read);
-- NêO gere nenhum comando que faça POST, PUT, PATCH ou DELETE;
+- Não gere nenhum comando que faça POST, PUT, PATCH ou DELETE;
 - se eu pedir um comando de escrita, recuse e explique que esta CLI
   é read-only por desenho.
 
@@ -640,184 +112,10 @@ Funções que me importam:
 
 Use o token de &lt;onde está o segredo, ex.: variável de ambiente&gt; — nunca
 escreva o segredo no código. Antes de criar os arquivos, liste os comandos
-que vai gerar e confirme que NENHUM escreve. Espere meu OK.</pre>
-<div class="mt-3 bg-purple-900/20 border border-purple-500/30 rounded-lg p-3">
-<p class="text-sm text-neutral-300"><strong class="text-purple-400">Como verificar:</strong> rode <span class="font-mono text-xs">&lt;nome-da-cli&gt; --help</span> e confirme que <strong class="text-neutral-100">só</strong> aparecem comandos de leitura. Depois peça explicitamente uma escrita ("apague o registro 5") — a CLI deve recusar porque o comando nêo existe. Esse é o tripwire físico do tópico 4 na prática.</p>
-</div>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-red-400 mb-2 flex items-center"><span class="mr-2">⚠️</span> Nêo relaxe o read-only</h3>
-<p class="text-neutral-300 text-sm">A tentaçêo vai aparecer: "só esse um comandinho de escrita". No instante em que você adiciona escrita, o tripwire some e o risco do POST acidental volta. Se precisar mesmo escrever, faça por um caminho separado e explícito — nunca afrouxando a CLI read-only.</p>
-</div>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t7-p2">Porque é o exercício que materializa a segurança. Ao rodar este prompt você sai com uma CLI que conecta o OS aos seus dados sem o risco de destruí-los — o padrêo de produçêo que volta em todos os domínios da Trilha 5.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Read-only</div><div class="text-xs text-neutral-400">só GET/list</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Funções listadas</div><div class="text-xs text-neutral-400">só o que importa</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Segredo fora</div><div class="text-xs text-neutral-400">variável de ambiente</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Confirme antes</div><div class="text-xs text-neutral-400">liste e espere OK</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 8 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-8" id="topico-8" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">8</span>
-<h2 class="text-2xl font-bold pt-1">🚫 Quando NêO criar infra</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t8-p1">Fechamos a camada com a decisêo mais madura: saber <strong class="text-purple-400">parar</strong>. Reconhecer quando NêO criar infra é têo valioso quanto saber construí-la. Se uma skill pronta já entrega o resultado, criar a sua versêo só adiciona dívida.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ Construa quando</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>O uso é intenso e de linha de comando.</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Você precisa do hack read-only para se proteger.</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Nenhuma skill/MCP pronto cobre o caso.</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Nêo construa quando</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Uma skill pronta (ex.: Appify) já faz o trabalho.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>É uso pontual que nêo justifica manutençêo.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Você só quer construir "por orgulho" de ter feito.</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">🔎</span> A regra do autor</h3>
-<p class="text-neutral-300 text-sm">"Estou mais do que feliz em usar a Appify skill. Nêo tenho necessidade de fazer a minha CLI da Appify — a skill faz o trabalho melhor do que eu precisava." Nêo quebrar as costas mantendo infra que outro já resolveu é uma decisêo de engenharia, nêo de preguiça.</p>
-</div>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t8-p2">Porque a maturidade da camada de Ferramentas é saber escolher entre construir e reusar. Cada peça extra é dívida que cobra juros. Parar na hora certa mantém o OS leve — e te deixa pronto para a última camada de açêo: os Agentes.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Skill pronta basta</div><div class="text-xs text-neutral-400">nêo reinvente</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Saber parar</div><div class="text-xs text-neutral-400">têo valioso quanto construir</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Dívida de infra</div><div class="text-xs text-neutral-400">cada peça cobra juros</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Reusar &gt; construir</div><div class="text-xs text-neutral-400">quando já existe</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 9 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-9" id="topico-9" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">9</span>
-<h2 class="text-2xl font-bold pt-1">🔌 Agent Runtime: ponte MCP, tabela de ferramentas e fonte única de modelos</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t9-p1">O <a class="text-primary hover:underline" href="https://linnoff88-dev.github.io/arckhe-oscoach/" rel="noopener" target="_blank">ARCKHÉ Agent Runtime</a> é um kit copiável para o Claude Code e o Codex <strong class="text-purple-400">descobrirem, conectarem e usarem</strong> as ferramentas que você já tem. Funciona pela <strong class="text-purple-400">assinatura</strong>, sem API paga como pré-requisito. É a versêo organizada de tudo que você viu neste módulo.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">📦 O que vem na pasta runtime/</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>4 arquivos de regras.</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Um diagnóstico do que existe na máquina.</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Pontes (ex.: a ponte MCP) e uma guarda.</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>7 receitas testadas.</span></li>
-</ul>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h4 class="font-bold text-blue-400 mb-4">🪜 Nível por açêo (N0 a N4)</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li><strong class="text-neutral-100">N0</strong> só conversa</li>
-<li><strong class="text-neutral-100">N1</strong> prepara, o humano executa</li>
-<li><strong class="text-neutral-100">N2</strong> executa depois de pedir, a cada vez</li>
-<li><strong class="text-neutral-100">N3</strong> executa sozinho e avisa</li>
-<li><strong class="text-neutral-100">N4</strong> executa sozinho, sem aviso</li>
-</ul>
-</div>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t9-p3">A <strong class="text-purple-400">tabela de ferramentas</strong> dá um nível a cada açêo, nêo à ferramenta inteira. Ler um arquivo é seguro; apagar nêo é. Assim o agente sabe sozinho quando pode agir e quando precisa pedir.</p>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6">
-<p class="text-xs text-neutral-500 mb-2 font-semibold">Ilustrativo: 3 linhas da tabela de ferramentas</p>
-<pre class="font-mono text-xs sm:text-sm text-neutral-300 overflow-x-auto leading-relaxed whitespace-pre-wrap">ferramenta   açêo              nível
+que vai gerar e confirme que NENHUM escreve. Espere meu OK.</pre> <div class="mt-3 bg-purple-900/20 border border-purple-500/30 rounded-lg p-3"> <p class="text-sm text-neutral-300"><strong class="text-purple-400">Como verificar:</strong> rode <span class="font-mono text-xs">&lt;nome-da-cli&gt; --help</span> e confirme que <strong class="text-neutral-100">só</strong> aparecem comandos de leitura. Depois peça explicitamente uma escrita ("apague o registro 5") — a CLI deve recusar porque o comando não existe. Esse é o tripwire físico do tópico 4 na prática.</p> </div> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-red-400 mb-2 flex items-center"><span class="mr-2">⚠️</span> Não relaxe o read-only</h3> <p class="text-neutral-300 text-sm">A tentação vai aparecer: "só esse um comandinho de escrita". No instante em que você adiciona escrita, o tripwire some e o risco do POST acidental volta. Se precisar mesmo escrever, faça por um caminho separado e explícito — nunca afrouxando a CLI read-only.</p> </div> <h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t7-p2">Porque é o exercício que materializa a segurança. Ao rodar este prompt você sai com uma CLI que conecta o OS aos seus dados sem o risco de destruí-los — o padrão de produção que volta em todos os domínios da Trilha 5.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Read-only</div><div class="text-xs text-neutral-400">só GET/list</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Funções listadas</div><div class="text-xs text-neutral-400">só o que importa</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Segredo fora</div><div class="text-xs text-neutral-400">variável de ambiente</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Confirme antes</div><div class="text-xs text-neutral-400">liste e espere OK</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-2#topico-8" id="topico-8" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">8</span> <h2 class="text-2xl font-bold pt-1">🚫 Quando Não criar infra</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t8-p1">Fechamos a camada com a decisão mais madura: saber <strong class="text-purple-400">parar</strong>. Reconhecer quando Não criar infra é tão valioso quanto saber construí-la. Se uma skill pronta já entrega o resultado, criar a sua versão só adiciona dívida.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ Construa quando</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>O uso é intenso e de linha de comando.</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Você precisa do hack read-only para se proteger.</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Nenhuma skill/MCP pronto cobre o caso.</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Não construa quando</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Uma skill pronta (ex.: Appify) já faz o trabalho.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>É uso pontual que não justifica manutenção.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Você só quer construir "por orgulho" de ter feito.</span></li> </ul> </div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">🔎</span> A regra do autor</h3> <p class="text-neutral-300 text-sm">"Estou mais do que feliz em usar a Appify skill. Não tenho necessidade de fazer a minha CLI da Appify — a skill faz o trabalho melhor do que eu precisava." Não quebrar as costas mantendo infra que outro já resolveu é uma decisão de engenharia, não de preguiça.</p> </div> <h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t8-p2">Porque a maturidade da camada de Ferramentas é saber escolher entre construir e reusar. Cada peça extra é dívida que cobra juros. Parar na hora certa mantém o OS leve — e te deixa pronto para a última camada de ação: os Agentes.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Skill pronta basta</div><div class="text-xs text-neutral-400">não reinvente</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Saber parar</div><div class="text-xs text-neutral-400">tão valioso quanto construir</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Dívida de infra</div><div class="text-xs text-neutral-400">cada peça cobra juros</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Reusar &gt; construir</div><div class="text-xs text-neutral-400">quando já existe</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-2#topico-9" id="topico-9" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">9</span> <h2 class="text-2xl font-bold pt-1">🔌 Agent Runtime: ponte MCP, tabela de ferramentas e fonte única de modelos</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t9-p1">O <a class="text-primary hover:underline" href="https://linnoff88-dev.github.io/arckhe-oscoach/" rel="noopener" target="_blank">ARCKHÉ Agent Runtime</a> é um kit copiável para o Claude Code e o Codex <strong class="text-purple-400">descobrirem, conectarem e usarem</strong> as ferramentas que você já tem. Funciona pela <strong class="text-purple-400">assinatura</strong>, sem API paga como pré-requisito. É a versão organizada de tudo que você viu neste módulo.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">📦 O que vem na pasta runtime/</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>4 arquivos de regras.</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Um diagnóstico do que existe na máquina.</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Pontes (ex.: a ponte MCP) e uma guarda.</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>7 receitas testadas.</span></li> </ul> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-bold text-blue-400 mb-4">🪜 Nível por ação (N0 a N4)</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li><strong class="text-neutral-100">N0</strong> só conversa</li> <li><strong class="text-neutral-100">N1</strong> prepara, o humano executa</li> <li><strong class="text-neutral-100">N2</strong> executa depois de pedir, a cada vez</li> <li><strong class="text-neutral-100">N3</strong> executa sozinho e avisa</li> <li><strong class="text-neutral-100">N4</strong> executa sozinho, sem aviso</li> </ul> </div> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t9-p3">A <strong class="text-purple-400">tabela de ferramentas</strong> dá um nível a cada ação, não à ferramenta inteira. Ler um arquivo é seguro; apagar não é. Assim o agente sabe sozinho quando pode agir e quando precisa pedir.</p> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5 mb-6"> <p class="text-xs text-neutral-500 mb-2 font-semibold">Ilustrativo: 3 linhas da tabela de ferramentas</p> <pre class="font-mono text-xs sm:text-sm text-neutral-300 overflow-x-auto leading-relaxed whitespace-pre-wrap">ferramenta   ação              nível
 filesystem   ler arquivo       N4 (permitido, -s read-only)
 github       abrir issue       N2 (pede a cada vez)
-gmail        enviar e-mail     N1 (prepara, você envia)</pre>
-</div>
-<div class="bg-amber-900/20 rounded-xl border border-amber-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-amber-400 mb-2 flex items-center"><span class="mr-2">🔑</span> Fonte única de modelos e regra de API</h3>
-<p class="text-neutral-300 text-sm">Um arquivo único de configuraçêo diz qual modelo cada bot ou app usa. Para trocar, mude <strong class="text-neutral-100">ali</strong>, nunca no código. E vale a regra: nenhuma API sem autorizaçêo explícita. Chave existente nêo é permissêo.</p>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-6 border border-dark-600"><p class="text-sm text-neutral-300" data-ARCKHÉ-block="m3-2-t9-p4"><strong>🌱 Novo aqui?</strong> Ponte MCP é o fio que liga o agente a uma ferramenta externa. A guarda é o porteiro: confere o nível da açêo antes de deixar passar.</p></div>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-2-t9-p2">Porque conectar ferramenta sem regra vira bagunça e risco. Com ponte, tabela de níveis e fonte única de modelos, o agente enxerga o que tem, age no limite certo e você troca de modelo em um lugar só.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Ponte MCP</div><div class="text-xs text-neutral-400">liga a ferramenta</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Guarda</div><div class="text-xs text-neutral-400">confere o nível</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">N0 a N4</div><div class="text-xs text-neutral-400">nível por açêo</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Fonte única</div><div class="text-xs text-neutral-400">modelos num arquivo</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-8">
-<div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-6 sm:p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do módulo</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Skill, CLI, API ou só MCP?</strong><span class="text-neutral-400"> — audite cada ferramenta antes de conectar.</span></div></div>
-<div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">MCP perde relevância</strong><span class="text-neutral-400"> — só vale quando nêo há API; havendo API, prefira CLI ou skill.</span></div></div>
-<div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Envolva a API numa CLI sua</strong><span class="text-neutral-400"> — só as funções que importam, no seu vocabulário.</span></div></div>
-<div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">O hack: CLI somente leitura</strong><span class="text-neutral-400"> — sem write, o POST acidental fica impossível por desenho.</span></div></div>
-<div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Seja intencional / saiba parar</strong><span class="text-neutral-400"> — toda infra vira manutençêo; skill pronta às vezes basta.</span></div></div>
-<div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Runtime, níveis e fonte única</strong><span class="text-neutral-400"> — ponte MCP, tabela com nível N0 a N4 por açêo e modelos num arquivo só.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-purple-400 mb-2">Próximo módulo:</h3>
-<p class="text-neutral-300">3.3 — Agentes: papéis com julgamento 🤖</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-3-1.html">← Módulo anterior</a>
-<a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="modulo-3-3.html">Próximo módulo →</a>
-</div>
-</div>
-</section>
-</article>
-</div>
-</div>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Engenharia de AIOS · ARCKHÉ AI — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<!-- SCRIPTS NÚCLEO v1 -->
-<script>
-    function toggleTopic(button) {
+gmail        enviar e-mail     N1 (prepara, você envia)</pre> </div> <div class="bg-amber-900/20 rounded-xl border border-amber-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-amber-400 mb-2 flex items-center"><span class="mr-2">🔑</span> Fonte única de modelos e regra de API</h3> <p class="text-neutral-300 text-sm">Um arquivo único de configuração diz qual modelo cada bot ou app usa. Para trocar, mude <strong class="text-neutral-100">ali</strong>, nunca no código. E vale a regra: nenhuma API sem autorização explícita. Chave existente não é permissão.</p> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-6 border border-dark-600"><p class="text-sm text-neutral-300" data-arckhé-block="m3-2-t9-p4"><strong>🌱 Novo aqui?</strong> Ponte MCP é o fio que liga o agente a uma ferramenta externa. A guarda é o porteiro: confere o nível da ação antes de deixar passar.</p></div> <h3 class="text-lg font-semibold text-purple-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-2-t9-p2">Porque conectar ferramenta sem regra vira bagunça e risco. Com ponte, tabela de níveis e fonte única de modelos, o agente enxerga o que tem, age no limite certo e você troca de modelo em um lugar só.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Ponte MCP</div><div class="text-xs text-neutral-400">liga a ferramenta</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Guarda</div><div class="text-xs text-neutral-400">confere o nível</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">N0 a N4</div><div class="text-xs text-neutral-400">nível por ação</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Fonte única</div><div class="text-xs text-neutral-400">modelos num arquivo</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-8"> <div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-6 sm:p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Skill, CLI, API ou só MCP?</strong><span class="text-neutral-400"> — audite cada ferramenta antes de conectar.</span></div></div> <div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">MCP perde relevância</strong><span class="text-neutral-400"> — só vale quando não há API; havendo API, prefira CLI ou skill.</span></div></div> <div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Envolva a API numa CLI sua</strong><span class="text-neutral-400"> — só as funções que importam, no seu vocabulário.</span></div></div> <div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">O hack: CLI somente leitura</strong><span class="text-neutral-400"> — sem write, o POST acidental fica impossível por desenho.</span></div></div> <div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Seja intencional / saiba parar</strong><span class="text-neutral-400"> — toda infra vira manutenção; skill pronta às vezes basta.</span></div></div> <div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Runtime, níveis e fonte única</strong><span class="text-neutral-400"> — ponte MCP, tabela com nível N0 a N4 por ação e modelos num arquivo só.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-purple-400 mb-2">Próximo módulo:</h3> <p class="text-neutral-300">3.3 — Agentes: papéis com julgamento 🤖</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-3-1.html">← Módulo anterior</a> <a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="modulo-3-3.html">Próximo módulo →</a> </div> </div> </section> </article> </div> </div> </main> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Engenharia de AIOS · Arckhé — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a></p> </div> </footer> <script> function toggleTopic(button) {
       var topicItem = button.closest('.topic-item');
       if (!topicItem) return;
       var explanation = topicItem.querySelector('.topic-explanation');
@@ -841,12 +139,4 @@ gmail        enviar e-mail     N1 (prepara, você envia)</pre>
         try { var p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}'); p.theme = nowDark ? 'ARCKHÉ-dark' : 'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); } catch (e) {}
         sync();
       });
-    })();
-  </script>
-<!-- learn.js + ARCKHÉ.init() POR ÚLTIMO (autoResume rola ao último ponto) -->
-<script src="../../assets/learn.js"></script>
-<script>
-    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init({ autoResume: true }); }
-  </script>
-</body>
-</html>
+    })(); </script> <script src="../../assets/learn.js"></script> <script> if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init({ autoResume: true }); } </script> </body> </html> 

@@ -1,29 +1,35 @@
-<!--
-  oscoach · SNIPPET ANTI-FOUC (cole como PRIMEIRA coisa dentro do <head>)
-  ======================================================================
-  Erro Crítico #18. Este <script> é BLOQUEANTE de propósito: aplica o tema
-  (.dark + data-theme), o acento e as variáveis de leitura ANTES do primeiro
-  paint — matando o flash de tema (FOUC) a cada navegaçêo.
-
-  ORDEM no <head> (obrigatória):
-    1. <meta charset> + <meta viewport> + <meta name="ARCKHÉ-course" content="oscoach">
-    2. ESTE script anti-FOUC                  <-- antes de tudo
-    3. <script type="application/json" data-ARCKHÉ-manifest> ... </script>  (manifesto)
-    4. <script src="https://cdn.tailwindcss.com"></script> + tailwind.config
-    5. <link href="https://linnoff88-dev.github.io/arckhe-oscoach/en/curso/_shared/"> (Google Fonts)
-    6. <style> ... CSS base v1 + light-mode (Sec. 1.5) ... </style>
-    7. <link rel="stylesheet" href="https://linnoff88-dev.github.io/arckhe-oscoach/en/curso/_shared/">   <-- DEPOIS do CSS base
-
-  Troque REL pelo caminho relativo da pasta assets:
-    landing  (index.html, raiz)      -> REL = "."        => "assets/learn.css"
-    módulo/índice (curso/trilhaN/)   -> REL = "../.."     => "../../assets/learn.css"
-
-  - Lê ARCKHÉ.prefs (global, cross-curso). Sem ela, faz fallback ao localStorage.theme legado.
-  - try/catch total: qualquer erro => default dark (preserva a marca ARCKHÉ).
-  - Independente de learn.js: se o módulo grande falhar, o tema já foi aplicado.
--->
-<script>
-(function () {
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <script> (function () {
   try {
     var html = document.documentElement;
     var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
@@ -88,5 +94,4 @@
   } catch (err) {
     try { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme = 'dark'; } catch (e) {}
   }
-})();
-</script>
+})(); </script><div class="rc-panel" role="region" aria-label="Ajustes de leitura" translate="no"><div class="rc-group" role="group" aria-label="Tema"><button type="button" class="rc-btn" data-arckhe-set-theme="papel">Papel</button><button type="button" class="rc-btn" data-arckhe-set-theme="sepia">Sepia</button><button type="button" class="rc-btn" data-arckhe-set-theme="escuro">Escuro</button></div> <div class="rc-group" role="group" aria-label="Fonte"><button type="button" class="rc-btn" data-arckhe-set-font="serif">Serif</button><button type="button" class="rc-btn" data-arckhe-set-font="sans">Sans</button><button type="button" class="rc-btn" data-arckhe-set-font="hyperlegible" title="Atkinson Hyperlegible — legibilidade máxima">Aa↹</button></div> <div class="rc-group" role="group" aria-label="Tamanho do texto"><button type="button" class="rc-btn" data-arckhe-set-fontscale="100">A</button><button type="button" class="rc-btn" data-arckhe-set-fontscale="112">A+</button><button type="button" class="rc-btn" data-arckhe-set-fontscale="125">A++</button></div> <div class="rc-group" role="group" aria-label="Largura da linha"><button type="button" class="rc-btn" data-arckhe-set-linewidth="62">Estreito</button><button type="button" class="rc-btn" data-arckhe-set-linewidth="66">Medio</button><button type="button" class="rc-btn" data-arckhe-set-linewidth="70">Largo</button></div></div> 

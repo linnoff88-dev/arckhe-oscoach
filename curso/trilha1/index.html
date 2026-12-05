@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="oscoach" name="ARCKHÉ-course"/>
-<title>Trilha 1 · Fundamentos | AIOS</title>
-<!-- ANTI-FOUC (Erro #18) -->
-<script>
-  (function () {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="oscoach" name="ARCKHÉ-course"> <title>Trilha 1 · Fundamentos | AIOS</title> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
@@ -34,11 +55,7 @@
       var a = ACC[p.accent] || ACC.emerald;
       s.setProperty('--accent-h', a[0]+''); s.setProperty('--accent-s', a[1]+'%'); s.setProperty('--accent-l', a[2]+'%'); s.setProperty('--accent', 'hsl(' + a[0] + ' ' + a[1] + '% ' + a[2] + '%)');
     } catch (err) { try { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme = 'dark'; } catch (e) {} }
-  })();
-  </script>
-<!-- MANIFESTO (idêntico em toda página — Erro #28) -->
-<script data-ARCKHÉ-manifest="" type="application/json">
-{
+  })(); </script> <script data-arckhé-manifest="" type="application/json"> {
   "course": "oscoach",
   "tracks": [
     { "n": "1", "title": "Fundamentos", "modules": [
@@ -48,7 +65,7 @@
     ]},
     { "n": "2", "title": "Técnica I · Base", "modules": [
       { "id": "2-1", "title": "Identidade — o arquivo-alma (CLAUDE.md)", "topics": 9, "href": "curso/trilha2/modulo-2-1.html" },
-      { "id": "2-2", "title": "Substrato & Contexto — o caminhêo de lixo em chamas", "topics": 9, "href": "curso/trilha2/modulo-2-2.html" },
+      { "id": "2-2", "title": "Substrato & Contexto — o caminhão de lixo em chamas", "topics": 9, "href": "curso/trilha2/modulo-2-2.html" },
       { "id": "2-3", "title": "Regras & Ganchos — as cercas", "topics": 9, "href": "curso/trilha2/modulo-2-3.html" }
     ]},
     { "n": "3", "title": "Técnica II · Capacidade", "modules": [
@@ -70,585 +87,11 @@
       { "id": "5-3", "title": "Support OS", "topics": 7, "href": "curso/trilha5/modulo-5-3.html" },
       { "id": "5-4", "title": "Content OS", "topics": 7, "href": "curso/trilha5/modulo-5-4.html" },
       { "id": "5-5", "title": "Consulting OS", "topics": 7, "href": "curso/trilha5/modulo-5-5.html" },
-      { "id": "5-6", "title": "Freedom OS & padrões de produçêo", "topics": 8, "href": "curso/trilha5/modulo-5-6.html" },
+      { "id": "5-6", "title": "Freedom OS & padrões de produção", "topics": 8, "href": "curso/trilha5/modulo-5-6.html" },
       { "id": "5-7", "title": "OS que trabalha horas sozinho", "topics": 7, "href": "curso/trilha5/modulo-5-7.html" }
     ]}
   ]
-}
-</script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-
-    /* Light mode — Parte 1: base */
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    /* Light mode — Parte 2: acento da trilha (emerald) */
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5,150,105,0.12); }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .bg-emerald-900\/20 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5,150,105,0.25); }
-    html:not(.dark) .hover\:bg-emerald-500\/30:hover { background-color: rgba(5,150,105,0.18); }
-    html:not(.dark) .hover\:border-emerald-500\/30:hover { border-color: rgba(5,150,105,0.25); }
-    html:not(.dark) .group:hover .group-hover\:text-emerald-400 { color: #059669; }
-    /* outras trilhas no nav (hover) */
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.08); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13,148,136,0.08); }
-
-    /* Light mode — Parte 3: gradientes + especiais */
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.08); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-
-    /* Light mode — Parte 4: nav */
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    /* Parte 5: bordas suavizadas no DARK */
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-
-    /* SVG no claro */
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-
-    @keyframes t1-pulse { 0%,100% { opacity:.55 } 50% { opacity:1 } }
-    @media (prefers-reduced-motion: no-preference) {
-      .t1-a { animation: t1-pulse 2.8s ease-in-out infinite; }
-      .t1-a:nth-child(2){animation-delay:.2s} .t1-a:nth-child(3){animation-delay:.4s}
-      .t1-a:nth-child(4){animation-delay:.6s} .t1-a:nth-child(5){animation-delay:.8s} .t1-a:nth-child(6){animation-delay:1s}
-    }
-  </style>
-<link href="../../assets/learn.css" rel="stylesheet"/>
-<link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha1/index.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/en/curso/trilha1/index.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/es/curso/trilha1/index.html" hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha1/index.html" hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha1/index.html" rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="index.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha1/index.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha1/index.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<!-- NAV (curso/trilhaN/ — T1 ATIVA) -->
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14 gap-2">
-<div class="flex items-center space-x-3 flex-shrink-0">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">AIOS</span>
-</a>
-<span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center gap-1 sm:gap-1.5">
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10 whitespace-nowrap" href="index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentos</span></a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors whitespace-nowrap" href="../trilha2/index.html"><span class="lg:hidden">T2</span><span class="hidden lg:inline">Técnica I</span></a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors whitespace-nowrap" href="../trilha3/index.html"><span class="lg:hidden">T3</span><span class="hidden lg:inline">Técnica II</span></a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors whitespace-nowrap" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Passo a passo</span></a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors whitespace-nowrap" href="../trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Avançado</span></a>
-<span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
-<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
-<span aria-hidden="true">◷</span><span class="hidden md:inline">Minha jornada</span>
-<span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
-</button>
-<div class="relative">
-<button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-ARCKHÉ-appearance-toggle="#ARCKHÉ-appearance-panel" type="button">
-<span aria-hidden="true">◑</span><span class="hidden md:inline">Aparência</span>
-</button>
-<div class="ARCKHÉ-appearance-pop right-0" data-ARCKHÉ-appearance="" id="ARCKHÉ-appearance-panel">
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Escuro</button><button data-ARCKHÉ-set-theme="claro" type="button">Claro</button><button data-ARCKHÉ-set-theme="sepia" type="button">Sépia</button></div>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="foco" type="button">Foco</button><button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fonte</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-font="inter" type="button">Inter</button><button data-ARCKHÉ-set-font="system" type="button">Sistema</button><button data-ARCKHÉ-set-font="leitura" type="button">Leitura</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamanho</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-fontscale="100" type="button">A</button><button data-ARCKHÉ-set-fontscale="112" type="button">A+</button><button data-ARCKHÉ-set-fontscale="125" type="button">A++</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Largura</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-linewidth="60" type="button">Estreito</button><button data-ARCKHÉ-set-linewidth="68" type="button">Médio</button><button data-ARCKHÉ-set-linewidth="75" type="button">Largo</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entrelinha</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button><button data-ARCKHÉ-set-leading="1.7" type="button">Confortável</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span>
-<div class="ARCKHÉ-accent-grid">
-<button aria-label="Acento esmeralda" data-ARCKHÉ-set-accent="emerald" type="button"></button>
-<button aria-label="Acento azul" data-ARCKHÉ-set-accent="blue" type="button"></button>
-<button aria-label="Acento roxo" data-ARCKHÉ-set-accent="purple" type="button"></button>
-<button aria-label="Acento âmbar" data-ARCKHÉ-set-accent="amber" type="button"></button>
-<button aria-label="Acento teal" data-ARCKHÉ-set-accent="teal" type="button"></button>
-<button aria-label="Acento rosa" data-ARCKHÉ-set-accent="rose" type="button"></button>
-</div>
-</div>
-</div>
-</div>
-<button aria-label="Alternar tema claro/escuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<main id="conteudo">
-<!-- HEADER da trilha -->
-<header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">TRILHA 1</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">📦 Fundamentos &amp; Glossário</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">O modelo mental e o vocabulário do AIOS. O que é um sistema operacional de IA, as 6 camadas e cada termo definido inline. Ninguém avança sem entender os termos.</p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">3</div><div class="text-xs text-neutral-400">Módulos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">22</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">~2h</div><div class="text-xs text-neutral-400">Duraçêo</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Inicial</div><div class="text-xs text-neutral-400">Nível</div></div>
-</div>
-<!-- progresso da trilha -->
-<div class="flex items-center gap-3 mt-8">
-<div aria-label="Progresso da Trilha 1" class="ARCKHÉ-ring" data-ARCKHÉ-meter="trilha:1"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
-<div class="ARCKHÉ-meter-label" data-ARCKHÉ-meter="trilha:1"><strong data-ARCKHÉ-meter-frac="">0 de 0</strong> tópicos lidos</div>
-</div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<!-- HERO SVG da trilha: domínio -> 6 camadas -> OS vivo -->
-<div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-12 overflow-hidden">
-<svg aria-label="Do seu domínio para um OS vivo: o domínio alimenta as seis camadas (Identidade, Substrato, Regras, Habilidades, Ferramentas, Agentes) que convergem num sistema operacional de IA vivo." class="w-full h-auto" role="img" viewbox="0 0 1000 260">
-<defs>
-<lineargradient id="t1-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient>
-<filter height="180%" id="t1-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="t1-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle></pattern>
-<marker id="t1-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker>
-<marker id="t1-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker>
-</defs>
-<rect fill="url(#t1-grid)" height="260" width="1000" x="0" y="0"></rect>
-<g fill="none" opacity="0.6" stroke="#34d399" stroke-width="2">
-<path d="M196,130 C300,130 320,30 452,30" marker-end="url(#t1-ah)"></path>
-<path d="M196,130 C300,130 320,70 452,70" marker-end="url(#t1-ah)"></path>
-<path d="M196,130 C300,130 320,110 452,110" marker-end="url(#t1-ah)"></path>
-<path d="M196,130 C300,130 320,150 452,150" marker-end="url(#t1-ah)"></path>
-<path d="M196,130 C300,130 320,190 452,190" marker-end="url(#t1-ah)"></path>
-<path d="M196,130 C300,130 320,230 452,230" marker-end="url(#t1-ah)"></path>
-</g>
-<g fill="none" opacity="0.5" stroke="#697B93" stroke-width="2">
-<path d="M648,30  C740,30 760,130 820,130" marker-end="url(#t1-ahc)"></path>
-<path d="M648,70  C740,70 760,130 820,130" marker-end="url(#t1-ahc)"></path>
-<path d="M648,110 C740,110 760,130 820,130" marker-end="url(#t1-ahc)"></path>
-<path d="M648,150 C740,150 760,130 820,130" marker-end="url(#t1-ahc)"></path>
-<path d="M648,190 C740,190 760,130 820,130" marker-end="url(#t1-ahc)"></path>
-<path d="M648,230 C740,230 760,130 820,130" marker-end="url(#t1-ahc)"></path>
-</g>
-<g filter="url(#t1-glow)"><rect fill="#13261d" height="60" rx="14" stroke="url(#t1-grad)" stroke-width="2.5" width="156" x="40" y="100"></rect></g>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="18" font-weight="700" text-anchor="middle" x="118" y="126">Seu domínio</text>
-<text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="118" y="146">vida ou negócio</text>
-<g font-family="Inter,sans-serif" font-size="12.5" font-weight="600">
-<g class="t1-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="16"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="35">1 · Identidade</text></g>
-<g class="t1-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="56"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="75">2 · Substrato</text></g>
-<g class="t1-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="96"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="115">3 · Regras &amp; Ganchos</text></g>
-<g class="t1-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="136"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="155">4 · Habilidades</text></g>
-<g class="t1-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="176"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="195">5 · Ferramentas</text></g>
-<g class="t1-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="216"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="235">6 · Agentes</text></g>
-</g>
-<g filter="url(#t1-glow)"><rect fill="#13261d" height="60" rx="14" stroke="url(#t1-grad)" stroke-width="2.5" width="150" x="820" y="100"></rect></g>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="895" y="126">OS vivo</text>
-<text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="895" y="146">centro de comando</text>
-</svg>
-<p class="text-xs text-neutral-400 mt-3 px-1"><strong class="text-emerald-400">Como ler:</strong> um domínio (à esquerda) é "engenheirado" nas 6 camadas (centro, em ciano) que, juntas, formam um OS vivo (à direita). Esta trilha cobre as três primeiras: o conceito, as camadas e o glossário.</p>
-</div>
-<!-- MAPA DA TRILHA (obrigatório) -->
-<section class="mb-12">
-<h2 class="text-2xl font-bold mb-6">Mapa da trilha</h2>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-<a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-emerald-500/30 p-5 transition-all" href="#modulo-1-1">
-<div class="flex items-center justify-between mb-2"><span class="text-emerald-400 font-bold text-sm">1.1</span><span class="text-xs text-neutral-500">~45 min</span></div>
-<h3 class="font-semibold mb-1 group-hover:text-emerald-400 transition-colors">📦 O que é um AIOS</h3>
-<p class="text-xs text-neutral-400">Centro de comando, nêo produto</p>
-</a>
-<a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-emerald-500/30 p-5 transition-all" href="#modulo-1-2">
-<div class="flex items-center justify-between mb-2"><span class="text-emerald-400 font-bold text-sm">1.2</span><span class="text-xs text-neutral-500">~40 min</span></div>
-<h3 class="font-semibold mb-1 group-hover:text-emerald-400 transition-colors">🍕 As 6 camadas</h3>
-<p class="text-xs text-neutral-400">A pizza nêo é igual</p>
-</a>
-<a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-emerald-500/30 p-5 transition-all" href="#modulo-1-3">
-<div class="flex items-center justify-between mb-2"><span class="text-emerald-400 font-bold text-sm">1.3</span><span class="text-xs text-neutral-500">~50 min</span></div>
-<h3 class="font-semibold mb-1 group-hover:text-emerald-400 transition-colors">📖 Glossário essencial</h3>
-<p class="text-xs text-neutral-400">Todo termo, definido inline</p>
-</a>
-</div>
-</section>
-<h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2>
-<!-- MÓDULO 1.1 -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" id="modulo-1-1">
-<div class="p-6 border-b border-dark-600">
-<div class="flex items-center justify-between mb-2">
-<span class="text-emerald-400 font-bold">1.1</span>
-<div class="flex items-center gap-3">
-<span class="text-xs text-neutral-500">~45 min</span>
-<div aria-label="Progresso do módulo 1.1" class="ARCKHÉ-ring" data-ARCKHÉ-meter="modulo:1-1" style="--ring-size:2.4rem"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
-</div>
-</div>
-<h3 class="text-2xl font-bold mb-2">📦 O que é um Sistema Operacional de IA</h3>
-<p class="text-neutral-400 text-sm">Centro de comando para um domínio: o conceito, a origem, os exemplos e o anti-padrêo "instalar em vez de cultivar".</p>
-</div>
-<div class="divide-y divide-dark-600">
-<div class="topic-item">
-<button aria-controls="t11-1" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-<span class="text-lg">🎯</span><div><span class="font-medium">A definiçêo</span><span class="text-neutral-500 text-sm ml-2">- centro de comando para um domínio</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t11-1"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Um AIOS é um centro de comando para um domínio específico da sua vida ou negócio — nêo uma ferramenta única.</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a base de tudo: sem fechar o conceito, você confunde OS com "mais um app".</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Domínio · centro de comando · sob medida por área da vida.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t11-2" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-<span class="text-lg">🧭</span><div><span class="font-medium">De onde veio</span><span class="text-neutral-500 text-sm ml-2">- workshops AIOS e a analogia visual</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t11-2"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">O conceito nasceu de workshops onde o autor buscou a analogia visual que destrava a confusêo sobre AIOS.</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Entender a origem mostra que é arte mais que ciência — e que o modelo mental simples basta.</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Modelo mental simples · analogia visual · arte &gt; ciência.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t11-3" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-<span class="text-lg">🗂️</span><div><span class="font-medium">Os exemplos do autor</span><span class="text-neutral-500 text-sm ml-2">- Freedom, Tax, Skool, Health, Marketing OS</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t11-3"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Cinco OS reais: Freedom (residências/passaportes), Tax (leis/auditoria), Skool (anúncios), Health, Marketing.</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Os exemplos concretizam "um OS por domínio" e dêo referência para o seu próprio.</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Um OS por domínio · cada um com composiçêo diferente.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t11-4" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-<span class="text-lg">📁</span><div><span class="font-medium">Pastas + um CLAUDE.md</span><span class="text-neutral-500 text-sm ml-2">- a anatomia mínima</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t11-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Materialmente, um OS é um punhado de pastas + um arquivo de identidade (<span class="font-mono text-xs">CLAUDE.md</span>).</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Desmistifica: nêo precisa de infra pesada para começar, só estrutura de arquivos.</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Pastas · arquivo-alma · encanamento &gt; modelo.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t11-5" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-<span class="text-lg">🔌</span><div><span class="font-medium">Agnóstico de ferramenta</span><span class="text-neutral-500 text-sm ml-2">- Claude Code, Codex, open code</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t11-5"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">O conceito vale para qualquer harness: Claude Code, Codex, open code. Muda a pasta, nêo a ideia.</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você nêo fica preso a uma ferramenta; o investimento sobrevive a trocas.</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Agnóstico · portável · mesma ideia, pastas diferentes.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t11-6" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-<span class="text-lg">🎨</span><div><span class="font-medium">Arte mais que ciência</span><span class="text-neutral-500 text-sm ml-2">- por que isso importa</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t11-6"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Nêo há fórmula fechada: cada OS é desenhado a sentimento, ajustado por uso.</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Liberta da busca pela "configuraçêo perfeita" — o que importa é iterar.</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Design &gt; engenharia · iteraçêo · julgamento.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t11-7" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">7</span>
-<span class="text-lg">🌱</span><div><span class="font-medium">Anti-padrêo: instalar</span><span class="text-neutral-500 text-sm ml-2">- cultive, nêo instale</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t11-7"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Tratar o OS como produto pronto para instalar é o erro. Ele é um jardim que se cultiva.</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Calibra a expectativa: 80% num fim de semana, sólido só com uso diário e auditoria.</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Cultive &gt; instale · sistema vivo · trial by fire.</p></div>
-</div></div>
-</div>
-</div>
-<div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-<button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-1-1')">Ver em Modal</button>
-<a class="px-4 py-2 text-sm bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition-colors" href="modulo-1-1.html">Ver Completo</a>
-</div>
-</div>
-<!-- MÓDULO 1.2 -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" id="modulo-1-2">
-<div class="p-6 border-b border-dark-600">
-<div class="flex items-center justify-between mb-2">
-<span class="text-emerald-400 font-bold">1.2</span>
-<div class="flex items-center gap-3">
-<span class="text-xs text-neutral-500">~40 min</span>
-<div aria-label="Progresso do módulo 1.2" class="ARCKHÉ-ring" data-ARCKHÉ-meter="modulo:1-2" style="--ring-size:2.4rem"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
-</div>
-</div>
-<h3 class="text-2xl font-bold mb-2">🍕 As 6 camadas e o gráfico de pizza</h3>
-<p class="text-neutral-400 text-sm">Por que a pizza nêo é dividida igual, a ordem que funciona e o erro nº1: pular para agentes cedo demais.</p>
-</div>
-<div class="divide-y divide-dark-600">
-<div class="topic-item">
-<button aria-controls="t12-1" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-<span class="text-lg">🧱</span><div><span class="font-medium">Visêo geral das 6 camadas</span><span class="text-neutral-500 text-sm ml-2">- o mapa completo</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t12-1"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Identidade, Substrato/Contexto, Regras &amp; Ganchos, Habilidades, Ferramentas, Agentes.</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o vocabulário estrutural de todo OS — referência para as trilhas técnicas.</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">6 camadas · fundaçêo vs açêo.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t12-2" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-<span class="text-lg">🍕</span><div><span class="font-medium">A pizza nêo é igual</span><span class="text-neutral-500 text-sm ml-2">- distribuiçêo desigual</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t12-2"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">As fatias variam por domínio: num Tax OS o contexto pesa ~34%; noutros, skills ou tools dominam.</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você para de tratar todas as camadas como iguais e investe onde dói mais.</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Distribuiçêo por domínio · % desiguais.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t12-3" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-<span class="text-lg">🪜</span><div><span class="font-medium">A ordem que funciona</span><span class="text-neutral-500 text-sm ml-2">- Identidade → ... → Agentes</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t12-3"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">A sequência de construçêo: Identidade → Substrato → Regras → Skills → Tools → Agentes.</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Construir fora de ordem desperdiça esforço; a base sustenta a capacidade.</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Order of operations · base antes de capacidade.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t12-4" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-<span class="text-lg">⚠️</span><div><span class="font-medium">O erro nº1</span><span class="text-neutral-500 text-sm ml-2">- pular para agentes cedo demais</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t12-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">A maioria começa pelos agentes — a última camada — antes de ter base.</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Evita o erro mais comum e caro de quem começa.</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Agentes por último · pré-requisitos primeiro.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t12-5" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-<span class="text-lg">⚖️</span><div><span class="font-medium">Estáticas vs dinâmicas</span><span class="text-neutral-500 text-sm ml-2">- fundaçêo vs açêo</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t12-5"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Camadas estáticas (Identidade, Substrato, Regras) sustentam as dinâmicas (Skills, Tools, Agentes).</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Organiza o curso: Trilha 2 = fundaçêo, Trilha 3 = açêo.</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Estático = back of house · dinâmico = front.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t12-6" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-<span class="text-lg">📊</span><div><span class="font-medium">Distribuiçêo por domínio</span><span class="text-neutral-500 text-sm ml-2">- prévia dos exemplos</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t12-6"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Prévia de como Tax, Sales, Support, Content e Consulting redistribuem as camadas.</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Antecipa a Trilha 5 e treina a pergunta "qual camada importa aqui?".</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Tax ~34% contexto · Sales ~30% · prévia.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t12-7" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">7</span>
-<span class="text-lg">🔀</span><div><span class="font-medium">Por onde começar</span><span class="text-neutral-500 text-sm ml-2">- às vezes contexto antes da identidade</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t12-7"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Em domínio novo, às vezes vale juntar contexto antes de escrever a identidade.</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A ordem é guia, nêo dogma: você ajusta ao que sabe (ou nêo sabe).</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Naive no domínio · contexto-first.</p></div>
-</div></div>
-</div>
-</div>
-<div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-<button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-1-2')">Ver em Modal</button>
-<a class="px-4 py-2 text-sm bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition-colors" href="modulo-1-2.html">Ver Completo</a>
-</div>
-</div>
-<!-- MÓDULO 1.3 -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" id="modulo-1-3">
-<div class="p-6 border-b border-dark-600">
-<div class="flex items-center justify-between mb-2">
-<span class="text-emerald-400 font-bold">1.3</span>
-<div class="flex items-center gap-3">
-<span class="text-xs text-neutral-500">~50 min</span>
-<div aria-label="Progresso do módulo 1.3" class="ARCKHÉ-ring" data-ARCKHÉ-meter="modulo:1-3" style="--ring-size:2.4rem"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
-</div>
-</div>
-<h3 class="text-2xl font-bold mb-2">📖 Glossário essencial</h3>
-<p class="text-neutral-400 text-sm">Fundamento: define cada termo inline. Identidade, substrato, regra vs gancho, skill, agente, CLI/MCP/API, nugget, context rot, reverse meta-prompting, raw vs sintetizado.</p>
-</div>
-<div class="divide-y divide-dark-600">
-<div class="topic-item">
-<button aria-controls="t13-1" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span>
-<span class="text-lg">🪪</span><div><span class="font-medium">Identidade &amp; CLAUDE.md</span><span class="text-neutral-500 text-sm ml-2">- o arquivo-alma</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t13-1"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">A alma do OS: quem ele é, a quem serve, o que recusa. Vive no <span class="font-mono text-xs">CLAUDE.md</span>.</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o primeiro arquivo que o OS lê — define o tom de tudo.</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Arquivo-alma · enxuto · &lt; 30 linhas.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t13-2" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span>
-<span class="text-lg">🗄️</span><div><span class="font-medium">Substrato vs Contexto</span><span class="text-neutral-500 text-sm ml-2">- referência vs injetado</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t13-2"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Substrato = material de referência guardado; contexto = o que entra na conversa quando preciso.</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Distinguir os dois evita inchar a janela de contexto.</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Referência · injetado sob demanda.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t13-3" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span>
-<span class="text-lg">🚧</span><div><span class="font-medium">Regra vs Gancho</span><span class="text-neutral-500 text-sm ml-2">- sugestêo forte vs determinístico</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t13-3"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Regra = placa "nêo entre" (sugestêo forte); gancho = porta trancada (determinístico).</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você decide o que é "mole" e o que precisa ser inquebrável (PII, dinheiro).</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Nêo-determinístico vs determinístico.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t13-4" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span>
-<span class="text-lg">🛠️</span><div><span class="font-medium">Skill</span><span class="text-neutral-500 text-sm ml-2">- verbo repetível</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t13-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Uma skill é um cartêo de receita: tarefa empacotada para rodar igual toda vez.</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a unidade de capacidade — começa manual, depois vira receita.</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Verbo · repetível · 1 tarefa.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t13-5" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span>
-<span class="text-lg">🤖</span><div><span class="font-medium">Agente</span><span class="text-neutral-500 text-sm ml-2">- papel com julgamento</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t13-5"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">O chef que escolhe a ferramenta e prova o prato: orquestra várias skills com julgamento.</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Separa "verbo" (skill) de "trabalhador" (agente) — só promova rotinas que já faz à mêo.</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Julgamento · orquestra skills · review gate.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t13-6" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span>
-<span class="text-lg">🔗</span><div><span class="font-medium">Skill vs CLI vs MCP vs API</span><span class="text-neutral-500 text-sm ml-2">- quando usar cada</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t13-6"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">CLI = controle remoto enxuto; MCP = adaptador de tomada; API = porta de dados; skill = receita.</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber escolher evita infra desnecessária (toda infra vira manutençêo).</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">4 conectores · MCP perde relevância · CLI read-only.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t13-7" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">7</span>
-<span class="text-lg">💎</span><div><span class="font-medium">Nugget, context rot, reverse meta-prompting</span><span class="text-neutral-500 text-sm ml-2">- 3 conceitos ignorados</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t13-7"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Nugget = resumo super-destilado; context rot = contexto que envelhece; reverse meta-prompting = pedir à IA pra destilar a conversa numa skill.</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Sêo os conceitos que a maioria ignora — e que separam um OS vivo de um morto.</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Destilar · deterioraçêo · receita depois de cozinhar.</p></div>
-</div></div>
-</div>
-<div class="topic-item">
-<button aria-controls="t13-8" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)">
-<span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">8</span>
-<span class="text-lg">🧊</span><div><span class="font-medium">Raw vs sintetizado</span><span class="text-neutral-500 text-sm ml-2">- injetar só os nuggets</span></div>
-</button>
-<div class="topic-explanation px-6 pb-4" id="t13-8"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9">
-<div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Pasta <span class="font-mono text-xs">raw/</span> (cru, guardado por garantia) vs pasta destilada (nuggets que entram no contexto).</p></div>
-<div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o padrêo de dados que se repete em todo domínio: despensa vs prato pronto.</p></div>
-<div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">raw &gt; sintetizado · injetar só nuggets.</p></div>
-</div></div>
-</div>
-</div>
-<div class="p-4 bg-dark-700/30 flex justify-start space-x-3">
-<button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-1-3')">Ver em Modal</button>
-<a class="px-4 py-2 text-sm bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition-colors" href="modulo-1-3.html">Ver Completo</a>
-</div>
-</div>
-<!-- Navegaçêo entre trilhas -->
-<div class="flex flex-col sm:flex-row gap-4 mt-10">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="../../index.html">← Voltar para a landing</a>
-<a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="../trilha2/index.html">Próxima trilha: Técnica I →</a>
-</div>
-</div>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Engenharia de AIOS · ARCKHÉ AI — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<!-- MODAIS (iframe carrega a página completa do módulo) -->
-<div class="modal hidden fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-1-1" onclick="if(event.target === this) closeModal()">
-<div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-<div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-<div class="flex items-center space-x-3"><span class="text-emerald-400 font-bold">1.1</span><span class="font-semibold">O que é um Sistema Operacional de IA</span></div>
-<button aria-label="Fechar" class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button>
-</div>
-<iframe class="flex-1 w-full rounded-b-xl" src="modulo-1-1.html" title="Módulo 1.1"></iframe>
-</div>
-</div>
-<div class="modal hidden fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-1-2" onclick="if(event.target === this) closeModal()">
-<div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-<div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-<div class="flex items-center space-x-3"><span class="text-emerald-400 font-bold">1.2</span><span class="font-semibold">As 6 camadas e o gráfico de pizza</span></div>
-<button aria-label="Fechar" class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button>
-</div>
-<iframe class="flex-1 w-full rounded-b-xl" src="modulo-1-2.html" title="Módulo 1.2"></iframe>
-</div>
-</div>
-<div class="modal hidden fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-1-3" onclick="if(event.target === this) closeModal()">
-<div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600">
-<div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0">
-<div class="flex items-center space-x-3"><span class="text-emerald-400 font-bold">1.3</span><span class="font-semibold">Glossário essencial</span></div>
-<button aria-label="Fechar" class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button>
-</div>
-<iframe class="flex-1 w-full rounded-b-xl" src="modulo-1-3.html" title="Módulo 1.3"></iframe>
-</div>
-</div>
-<!-- SCRIPTS NÚCLEO v1 -->
-<script>
-    function toggleTopic(button) {
+} </script> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .bg-emerald-500\/20{background-color:rgba(5,150,105,.12)}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(5,150,105,.08)}html:not(.dark) .bg-emerald-900\/20{background-color:rgba(5,150,105,.08)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(5,150,105,.25)}html:not(.dark) .hover\:bg-emerald-500\/30:hover{background-color:rgba(5,150,105,.18)}html:not(.dark) .hover\:border-emerald-500\/30:hover{border-color:rgba(5,150,105,.25)}html:not(.dark) .group:hover .group-hover\:text-emerald-400{color:#059669}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}@keyframes t1-pulse{0%,100%{opacity:.55}50%{opacity:1}}@media (prefers-reduced-motion:no-preference){.t1-a{animation:t1-pulse 2.8s ease-in-out infinite}.t1-a:nth-child(2){animation-delay:.2s}.t1-a:nth-child(3){animation-delay:.4s}.t1-a:nth-child(4){animation-delay:.6s}.t1-a:nth-child(5){animation-delay:.8s}.t1-a:nth-child(6){animation-delay:1s}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="../../assets/learn.css" rel="stylesheet"> <link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha1/index.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-oscoach/en/curso/trilha1/index.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-oscoach/es/curso/trilha1/index.html" hreflang="es" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha1/index.html" hreflang="x-default" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha1/index.html" rel="canonical"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="index.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../../en/curso/trilha1/index.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha1/index.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div> <a class="skip" href="#conteudo">Pular para o conteúdo</a> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14 gap-2"> <div class="flex items-center space-x-3 flex-shrink-0"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">AIOS</span> </a> <span class="text-neutral-600 hidden sm:inline">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> <div class="flex items-center gap-1 sm:gap-1.5"> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10 whitespace-nowrap" href="index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentos</span></a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors whitespace-nowrap" href="../trilha2/index.html"><span class="lg:hidden">T2</span><span class="hidden lg:inline">Técnica I</span></a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors whitespace-nowrap" href="../trilha3/index.html"><span class="lg:hidden">T3</span><span class="hidden lg:inline">Técnica II</span></a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors whitespace-nowrap" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Passo a passo</span></a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors whitespace-nowrap" href="../trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Avançado</span></a> <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span> <button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-arckhé-journey-open="" type="button"> <span aria-hidden="true">◷</span><span class="hidden md:inline">Minha jornada</span> <span class="ARCKHÉ-journey-badge" data-count="0" data-arckhé-journey-badge=""></span> </button> <div class="relative"> <button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-arckhé-appearance-toggle="#ARCKHÉ-appearance-panel" type="button"> <span aria-hidden="true">◑</span><span class="hidden md:inline">Aparência</span> </button> <div class="ARCKHÉ-appearance-pop right-0" data-arckhé-appearance="" id="ARCKHÉ-appearance-panel"> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-theme="ARCKHÉ-dark" type="button">Escuro</button><button data-arckhé-set-theme="claro" type="button">Claro</button><button data-arckhé-set-theme="sepia" type="button">Sépia</button></div> <div class="ARCKHÉ-segment"><button data-arckhé-set-theme="foco" type="button">Foco</button><button data-arckhé-set-theme="contraste" type="button">Alto contraste</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fonte</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-font="inter" type="button">Inter</button><button data-arckhé-set-font="system" type="button">Sistema</button><button data-arckhé-set-font="leitura" type="button">Leitura</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamanho</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-fontscale="100" type="button">A</button><button data-arckhé-set-fontscale="112" type="button">A+</button><button data-arckhé-set-fontscale="125" type="button">A++</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Largura</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-linewidth="60" type="button">Estreito</button><button data-arckhé-set-linewidth="68" type="button">Médio</button><button data-arckhé-set-linewidth="75" type="button">Largo</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entrelinha</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-leading="1.45" type="button">Compacto</button><button data-arckhé-set-leading="1.7" type="button">Confortável</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span> <div class="ARCKHÉ-accent-grid"> <button aria-label="Acento esmeralda" data-arckhé-set-accent="emerald" type="button"></button> <button aria-label="Acento azul" data-arckhé-set-accent="blue" type="button"></button> <button aria-label="Acento roxo" data-arckhé-set-accent="purple" type="button"></button> <button aria-label="Acento âmbar" data-arckhé-set-accent="amber" type="button"></button> <button aria-label="Acento teal" data-arckhé-set-accent="teal" type="button"></button> <button aria-label="Acento rosa" data-arckhé-set-accent="rose" type="button"></button> </div> </div> </div> </div> <button aria-label="Alternar tema claro/escuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <main id="conteudo"> <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">TRILHA 1</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">📦 Fundamentos &amp; Glossário</h1> <p class="text-lg text-neutral-400 max-w-3xl">O modelo mental e o vocabulário do AIOS. O que é um sistema operacional de IA, as 6 camadas e cada termo definido inline. Ninguém avança sem entender os termos.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">3</div><div class="text-xs text-neutral-400">Módulos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">22</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">~2h</div><div class="text-xs text-neutral-400">Duração</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Inicial</div><div class="text-xs text-neutral-400">Nível</div></div> </div> <div class="flex items-center gap-3 mt-8"> <div aria-label="Progresso da Trilha 1" class="ARCKHÉ-ring" data-arckhé-meter="trilha:1"><span class="ARCKHÉ-ring__value" data-arckhé-meter-pct="">0%</span></div> <div class="ARCKHÉ-meter-label" data-arckhé-meter="trilha:1"><strong data-arckhé-meter-frac="">0 de 0</strong> tópicos lidos</div> </div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-12 overflow-hidden"> <svg aria-label="Do seu domínio para um OS vivo: o domínio alimenta as seis camadas (Identidade, Substrato, Regras, Habilidades, Ferramentas, Agentes) que convergem num sistema operacional de IA vivo." class="w-full h-auto" role="img" viewbox="0 0 1000 260"> <defs> <lineargradient id="t1-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop></lineargradient> <filter height="180%" id="t1-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="t1-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle></pattern> <marker id="t1-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker> <marker id="t1-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker> </defs> <rect fill="url(#t1-grid)" height="260" width="1000" x="0" y="0"></rect> <g fill="none" opacity="0.6" stroke="#34d399" stroke-width="2"> <path d="M196,130 C300,130 320,30 452,30" marker-end="url(#t1-ah)"></path> <path d="M196,130 C300,130 320,70 452,70" marker-end="url(#t1-ah)"></path> <path d="M196,130 C300,130 320,110 452,110" marker-end="url(#t1-ah)"></path> <path d="M196,130 C300,130 320,150 452,150" marker-end="url(#t1-ah)"></path> <path d="M196,130 C300,130 320,190 452,190" marker-end="url(#t1-ah)"></path> <path d="M196,130 C300,130 320,230 452,230" marker-end="url(#t1-ah)"></path> </g> <g fill="none" opacity="0.5" stroke="#697B93" stroke-width="2"> <path d="M648,30  C740,30 760,130 820,130" marker-end="url(#t1-ahc)"></path> <path d="M648,70  C740,70 760,130 820,130" marker-end="url(#t1-ahc)"></path> <path d="M648,110 C740,110 760,130 820,130" marker-end="url(#t1-ahc)"></path> <path d="M648,150 C740,150 760,130 820,130" marker-end="url(#t1-ahc)"></path> <path d="M648,190 C740,190 760,130 820,130" marker-end="url(#t1-ahc)"></path> <path d="M648,230 C740,230 760,130 820,130" marker-end="url(#t1-ahc)"></path> </g> <g filter="url(#t1-glow)"><rect fill="#13261d" height="60" rx="14" stroke="url(#t1-grad)" stroke-width="2.5" width="156" x="40" y="100"></rect></g> <text fill="#34d399" font-family="Inter,sans-serif" font-size="18" font-weight="700" text-anchor="middle" x="118" y="126">Seu domínio</text> <text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="118" y="146">vida ou negócio</text> <g font-family="Inter,sans-serif" font-size="12.5" font-weight="600"> <g class="t1-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="16"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="35">1 · Identidade</text></g> <g class="t1-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="56"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="75">2 · Substrato</text></g> <g class="t1-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="96"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="115">3 · Regras &amp; Ganchos</text></g> <g class="t1-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="136"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="155">4 · Habilidades</text></g> <g class="t1-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="176"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="195">5 · Ferramentas</text></g> <g class="t1-a"><rect fill="#0e1b26" height="28" rx="8" stroke="#697B93" stroke-width="2" width="196" x="452" y="216"></rect><text fill="#bfe6ff" text-anchor="middle" x="550" y="235">6 · Agentes</text></g> </g> <g filter="url(#t1-glow)"><rect fill="#13261d" height="60" rx="14" stroke="url(#t1-grad)" stroke-width="2.5" width="150" x="820" y="100"></rect></g> <text fill="#34d399" font-family="Inter,sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="895" y="126">OS vivo</text> <text fill="#a7f3d0" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="895" y="146">centro de comando</text> </svg> <p class="text-xs text-neutral-400 mt-3 px-1"><strong class="text-emerald-400">Como ler:</strong> um domínio (à esquerda) é "engenheirado" nas 6 camadas (centro, em ciano) que, juntas, formam um OS vivo (à direita). Esta trilha cobre as três primeiras: o conceito, as camadas e o glossário.</p> </div> <section class="mb-12"> <h2 class="text-2xl font-bold mb-6">Mapa da trilha</h2> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"> <a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-emerald-500/30 p-5 transition-all" href="#modulo-1-1"> <div class="flex items-center justify-between mb-2"><span class="text-emerald-400 font-bold text-sm">1.1</span><span class="text-xs text-neutral-500">~45 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-emerald-400 transition-colors">📦 O que é um AIOS</h3> <p class="text-xs text-neutral-400">Centro de comando, não produto</p> </a> <a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-emerald-500/30 p-5 transition-all" href="#modulo-1-2"> <div class="flex items-center justify-between mb-2"><span class="text-emerald-400 font-bold text-sm">1.2</span><span class="text-xs text-neutral-500">~40 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-emerald-400 transition-colors">🍕 As 6 camadas</h3> <p class="text-xs text-neutral-400">A pizza não é igual</p> </a> <a class="group bg-dark-800 rounded-xl border border-dark-600 hover:border-emerald-500/30 p-5 transition-all" href="#modulo-1-3"> <div class="flex items-center justify-between mb-2"><span class="text-emerald-400 font-bold text-sm">1.3</span><span class="text-xs text-neutral-500">~50 min</span></div> <h3 class="font-semibold mb-1 group-hover:text-emerald-400 transition-colors">📖 Glossário essencial</h3> <p class="text-xs text-neutral-400">Todo termo, definido inline</p> </a> </div> </section> <h2 class="text-2xl font-bold mb-6">Conteúdo detalhado</h2> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" id="modulo-1-1"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"> <span class="text-emerald-400 font-bold">1.1</span> <div class="flex items-center gap-3"> <span class="text-xs text-neutral-500">~45 min</span> <div aria-label="Progresso do módulo 1.1" class="ARCKHÉ-ring" data-arckhé-meter="modulo:1-1" style="--ring-size:2.4rem"><span class="ARCKHÉ-ring__value" data-arckhé-meter-pct="">0%</span></div> </div> </div> <h3 class="text-2xl font-bold mb-2">📦 O que é um Sistema Operacional de IA</h3> <p class="text-neutral-400 text-sm">Centro de comando para um domínio: o conceito, a origem, os exemplos e o anti-padrão "instalar em vez de cultivar".</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button aria-controls="t11-1" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">🎯</span><div><span class="font-medium">A definição</span><span class="text-neutral-500 text-sm ml-2">- centro de comando para um domínio</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t11-1"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Um AIOS é um centro de comando para um domínio específico da sua vida ou negócio — não uma ferramenta única.</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a base de tudo: sem fechar o conceito, você confunde OS com "mais um app".</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Domínio · centro de comando · sob medida por área da vida.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t11-2" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🧭</span><div><span class="font-medium">De onde veio</span><span class="text-neutral-500 text-sm ml-2">- workshops AIOS e a analogia visual</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t11-2"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">O conceito nasceu de workshops onde o autor buscou a analogia visual que destrava a confusão sobre AIOS.</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Entender a origem mostra que é arte mais que ciência — e que o modelo mental simples basta.</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Modelo mental simples · analogia visual · arte &gt; ciência.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t11-3" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">🗂️</span><div><span class="font-medium">Os exemplos do autor</span><span class="text-neutral-500 text-sm ml-2">- Freedom, Tax, Skool, Health, Marketing OS</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t11-3"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Cinco OS reais: Freedom (residências/passaportes), Tax (leis/auditoria), Skool (anúncios), Health, Marketing.</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Os exemplos concretizam "um OS por domínio" e dão referência para o seu próprio.</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Um OS por domínio · cada um com composição diferente.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t11-4" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">📁</span><div><span class="font-medium">Pastas + um CLAUDE.md</span><span class="text-neutral-500 text-sm ml-2">- a anatomia mínima</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t11-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Materialmente, um OS é um punhado de pastas + um arquivo de identidade (<span class="font-mono text-xs">CLAUDE.md</span>).</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Desmistifica: não precisa de infra pesada para começar, só estrutura de arquivos.</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Pastas · arquivo-alma · encanamento &gt; modelo.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t11-5" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">🔌</span><div><span class="font-medium">Agnóstico de ferramenta</span><span class="text-neutral-500 text-sm ml-2">- Claude Code, Codex, open code</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t11-5"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">O conceito vale para qualquer harness: Claude Code, Codex, open code. Muda a pasta, não a ideia.</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você não fica preso a uma ferramenta; o investimento sobrevive a trocas.</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Agnóstico · portável · mesma ideia, pastas diferentes.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t11-6" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">🎨</span><div><span class="font-medium">Arte mais que ciência</span><span class="text-neutral-500 text-sm ml-2">- por que isso importa</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t11-6"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Não há fórmula fechada: cada OS é desenhado a sentimento, ajustado por uso.</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Liberta da busca pela "configuração perfeita" — o que importa é iterar.</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Design &gt; engenharia · iteração · julgamento.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t11-7" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">7</span> <span class="text-lg">🌱</span><div><span class="font-medium">Anti-padrão: instalar</span><span class="text-neutral-500 text-sm ml-2">- cultive, não instale</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t11-7"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Tratar o OS como produto pronto para instalar é o erro. Ele é um jardim que se cultiva.</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Calibra a expectativa: 80% num fim de semana, sólido só com uso diário e auditoria.</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Cultive &gt; instale · sistema vivo · trial by fire.</p></div> </div></div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-1-1')">Ver em Modal</button> <a class="px-4 py-2 text-sm bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition-colors" href="modulo-1-1.html">Ver Completo</a> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" id="modulo-1-2"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"> <span class="text-emerald-400 font-bold">1.2</span> <div class="flex items-center gap-3"> <span class="text-xs text-neutral-500">~40 min</span> <div aria-label="Progresso do módulo 1.2" class="ARCKHÉ-ring" data-arckhé-meter="modulo:1-2" style="--ring-size:2.4rem"><span class="ARCKHÉ-ring__value" data-arckhé-meter-pct="">0%</span></div> </div> </div> <h3 class="text-2xl font-bold mb-2">🍕 As 6 camadas e o gráfico de pizza</h3> <p class="text-neutral-400 text-sm">Por que a pizza não é dividida igual, a ordem que funciona e o erro nº1: pular para agentes cedo demais.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button aria-controls="t12-1" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">🧱</span><div><span class="font-medium">Visão geral das 6 camadas</span><span class="text-neutral-500 text-sm ml-2">- o mapa completo</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t12-1"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Identidade, Substrato/Contexto, Regras &amp; Ganchos, Habilidades, Ferramentas, Agentes.</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o vocabulário estrutural de todo OS — referência para as trilhas técnicas.</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">6 camadas · fundação vs ação.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t12-2" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🍕</span><div><span class="font-medium">A pizza não é igual</span><span class="text-neutral-500 text-sm ml-2">- distribuição desigual</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t12-2"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">As fatias variam por domínio: num Tax OS o contexto pesa ~34%; noutros, skills ou tools dominam.</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você para de tratar todas as camadas como iguais e investe onde dói mais.</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Distribuição por domínio · % desiguais.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t12-3" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">🪜</span><div><span class="font-medium">A ordem que funciona</span><span class="text-neutral-500 text-sm ml-2">- Identidade → ... → Agentes</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t12-3"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">A sequência de construção: Identidade → Substrato → Regras → Skills → Tools → Agentes.</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Construir fora de ordem desperdiça esforço; a base sustenta a capacidade.</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Order of operations · base antes de capacidade.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t12-4" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">⚠️</span><div><span class="font-medium">O erro nº1</span><span class="text-neutral-500 text-sm ml-2">- pular para agentes cedo demais</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t12-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">A maioria começa pelos agentes — a última camada — antes de ter base.</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Evita o erro mais comum e caro de quem começa.</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Agentes por último · pré-requisitos primeiro.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t12-5" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">⚖️</span><div><span class="font-medium">Estáticas vs dinâmicas</span><span class="text-neutral-500 text-sm ml-2">- fundação vs ação</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t12-5"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Camadas estáticas (Identidade, Substrato, Regras) sustentam as dinâmicas (Skills, Tools, Agentes).</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Organiza o curso: Trilha 2 = fundação, Trilha 3 = ação.</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Estático = back of house · dinâmico = front.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t12-6" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">📊</span><div><span class="font-medium">Distribuição por domínio</span><span class="text-neutral-500 text-sm ml-2">- prévia dos exemplos</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t12-6"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Prévia de como Tax, Sales, Support, Content e Consulting redistribuem as camadas.</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Antecipa a Trilha 5 e treina a pergunta "qual camada importa aqui?".</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Tax ~34% contexto · Sales ~30% · prévia.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t12-7" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">7</span> <span class="text-lg">🔀</span><div><span class="font-medium">Por onde começar</span><span class="text-neutral-500 text-sm ml-2">- às vezes contexto antes da identidade</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t12-7"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Em domínio novo, às vezes vale juntar contexto antes de escrever a identidade.</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">A ordem é guia, não dogma: você ajusta ao que sabe (ou não sabe).</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Naive no domínio · contexto-first.</p></div> </div></div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-1-2')">Ver em Modal</button> <a class="px-4 py-2 text-sm bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition-colors" href="modulo-1-2.html">Ver Completo</a> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 mb-6" id="modulo-1-3"> <div class="p-6 border-b border-dark-600"> <div class="flex items-center justify-between mb-2"> <span class="text-emerald-400 font-bold">1.3</span> <div class="flex items-center gap-3"> <span class="text-xs text-neutral-500">~50 min</span> <div aria-label="Progresso do módulo 1.3" class="ARCKHÉ-ring" data-arckhé-meter="modulo:1-3" style="--ring-size:2.4rem"><span class="ARCKHÉ-ring__value" data-arckhé-meter-pct="">0%</span></div> </div> </div> <h3 class="text-2xl font-bold mb-2">📖 Glossário essencial</h3> <p class="text-neutral-400 text-sm">Fundamento: define cada termo inline. Identidade, substrato, regra vs gancho, skill, agente, CLI/MCP/API, nugget, context rot, reverse meta-prompting, raw vs sintetizado.</p> </div> <div class="divide-y divide-dark-600"> <div class="topic-item"> <button aria-controls="t13-1" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">1</span> <span class="text-lg">🪪</span><div><span class="font-medium">Identidade &amp; CLAUDE.md</span><span class="text-neutral-500 text-sm ml-2">- o arquivo-alma</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t13-1"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">A alma do OS: quem ele é, a quem serve, o que recusa. Vive no <span class="font-mono text-xs">CLAUDE.md</span>.</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o primeiro arquivo que o OS lê — define o tom de tudo.</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Arquivo-alma · enxuto · &lt; 30 linhas.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t13-2" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">2</span> <span class="text-lg">🗄️</span><div><span class="font-medium">Substrato vs Contexto</span><span class="text-neutral-500 text-sm ml-2">- referência vs injetado</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t13-2"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Substrato = material de referência guardado; contexto = o que entra na conversa quando preciso.</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Distinguir os dois evita inchar a janela de contexto.</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Referência · injetado sob demanda.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t13-3" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">3</span> <span class="text-lg">🚧</span><div><span class="font-medium">Regra vs Gancho</span><span class="text-neutral-500 text-sm ml-2">- sugestão forte vs determinístico</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t13-3"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Regra = placa "não entre" (sugestão forte); gancho = porta trancada (determinístico).</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Você decide o que é "mole" e o que precisa ser inquebrável (PII, dinheiro).</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Não-determinístico vs determinístico.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t13-4" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">4</span> <span class="text-lg">🛠️</span><div><span class="font-medium">Skill</span><span class="text-neutral-500 text-sm ml-2">- verbo repetível</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t13-4"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Uma skill é um cartão de receita: tarefa empacotada para rodar igual toda vez.</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É a unidade de capacidade — começa manual, depois vira receita.</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Verbo · repetível · 1 tarefa.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t13-5" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">5</span> <span class="text-lg">🤖</span><div><span class="font-medium">Agente</span><span class="text-neutral-500 text-sm ml-2">- papel com julgamento</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t13-5"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">O chef que escolhe a ferramenta e prova o prato: orquestra várias skills com julgamento.</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Separa "verbo" (skill) de "trabalhador" (agente) — só promova rotinas que já faz à mão.</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Julgamento · orquestra skills · review gate.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t13-6" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">6</span> <span class="text-lg">🔗</span><div><span class="font-medium">Skill vs CLI vs MCP vs API</span><span class="text-neutral-500 text-sm ml-2">- quando usar cada</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t13-6"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">CLI = controle remoto enxuto; MCP = adaptador de tomada; API = porta de dados; skill = receita.</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">Saber escolher evita infra desnecessária (toda infra vira manutenção).</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">4 conectores · MCP perde relevância · CLI read-only.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t13-7" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">7</span> <span class="text-lg">💎</span><div><span class="font-medium">Nugget, context rot, reverse meta-prompting</span><span class="text-neutral-500 text-sm ml-2">- 3 conceitos ignorados</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t13-7"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Nugget = resumo super-destilado; context rot = contexto que envelhece; reverse meta-prompting = pedir à IA pra destilar a conversa numa skill.</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">São os conceitos que a maioria ignora — e que separam um OS vivo de um morto.</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">Destilar · deterioração · receita depois de cozinhar.</p></div> </div></div> </div> <div class="topic-item"> <button aria-controls="t13-8" aria-expanded="false" class="w-full px-6 py-4 flex items-center space-x-3 hover:bg-dark-700/50 transition-colors text-left" onclick="toggleTopic(this)"> <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold flex items-center justify-center flex-shrink-0">8</span> <span class="text-lg">🧊</span><div><span class="font-medium">Raw vs sintetizado</span><span class="text-neutral-500 text-sm ml-2">- injetar só os nuggets</span></div> </button> <div class="topic-explanation px-6 pb-4" id="t13-8"><div class="bg-dark-700/50 rounded-lg p-4 space-y-3 ml-9"> <div><span class="text-emerald-400 font-semibold">O que é:</span><p class="text-neutral-300 text-sm">Pasta <span class="font-mono text-xs">raw/</span> (cru, guardado por garantia) vs pasta destilada (nuggets que entram no contexto).</p></div> <div><span class="text-emerald-400 font-semibold">Por que aprender:</span><p class="text-neutral-300 text-sm">É o padrão de dados que se repete em todo domínio: despensa vs prato pronto.</p></div> <div><span class="text-emerald-400 font-semibold">Conceitos-chave:</span><p class="text-neutral-300 text-sm">raw &gt; sintetizado · injetar só nuggets.</p></div> </div></div> </div> </div> <div class="p-4 bg-dark-700/30 flex justify-start space-x-3"> <button class="px-4 py-2 text-sm bg-dark-600 hover:bg-dark-500 rounded-lg transition-colors" onclick="openModal('modal-1-3')">Ver em Modal</button> <a class="px-4 py-2 text-sm bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition-colors" href="modulo-1-3.html">Ver Completo</a> </div> </div> <div class="flex flex-col sm:flex-row gap-4 mt-10"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="../../index.html">← Voltar para a landing</a> <a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="../trilha2/index.html">Próxima trilha: Técnica I →</a> </div> </div> </main> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Engenharia de AIOS · Arckhé — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a></p> </div> </footer> <div class="modal hidden fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-1-1" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"><span class="text-emerald-400 font-bold">1.1</span><span class="font-semibold">O que é um Sistema Operacional de IA</span></div> <button aria-label="Fechar" class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button> </div> <iframe class="flex-1 w-full rounded-b-xl" src="modulo-1-1.html" title="Módulo 1.1"></iframe> </div> </div> <div class="modal hidden fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-1-2" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"><span class="text-emerald-400 font-bold">1.2</span><span class="font-semibold">As 6 camadas e o gráfico de pizza</span></div> <button aria-label="Fechar" class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button> </div> <iframe class="flex-1 w-full rounded-b-xl" src="modulo-1-2.html" title="Módulo 1.2"></iframe> </div> </div> <div class="modal hidden fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-4 bg-black/80" id="modal-1-3" onclick="if(event.target === this) closeModal()"> <div class="bg-dark-800 rounded-xl w-full max-w-6xl h-[95vh] flex flex-col border border-dark-600"> <div class="p-4 border-b border-dark-600 flex justify-between items-center flex-shrink-0"> <div class="flex items-center space-x-3"><span class="text-emerald-400 font-bold">1.3</span><span class="font-semibold">Glossário essencial</span></div> <button aria-label="Fechar" class="text-neutral-400 hover:text-white text-2xl leading-none" onclick="closeModal()">×</button> </div> <iframe class="flex-1 w-full rounded-b-xl" src="modulo-1-3.html" title="Módulo 1.3"></iframe> </div> </div> <script> function toggleTopic(button) {
       var topicItem = button.closest('.topic-item');
       var explanation = topicItem.querySelector('.topic-explanation');
       var moduleCard = button.closest('.bg-dark-800');
@@ -679,12 +122,4 @@
         try { var p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}'); p.theme = nowDark ? 'ARCKHÉ-dark' : 'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); } catch (e) {}
         sync();
       });
-    })();
-  </script>
-<!-- learn.js + ARCKHÉ.init() POR ÚLTIMO -->
-<script src="../../assets/learn.js"></script>
-<script>
-    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init(); }
-  </script>
-</body>
-</html>
+    })(); </script> <script src="../../assets/learn.js"></script> <script> if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init(); } </script> </body> </html> 

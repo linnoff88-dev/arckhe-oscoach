@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="es">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="oscoach" name="ARCKHÉ-course"/>
-<title>Módulo 3.3 · Agentes — roles con criterio | AIOS</title>
-<!-- ANTI-FOUC (Erro #18) -->
-<script>
-  (function () {
+<!DOCTYPE html> <html class="dark" lang="es"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="oscoach" name="ARCKHÉ-course"> <title>Módulo 3.3 · Agentes — roles con criterio | AIOS</title> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
@@ -34,11 +55,7 @@
       var a = ACC[p.accent] || ACC.emerald;
       s.setProperty('--accent-h', a[0]+''); s.setProperty('--accent-s', a[1]+'%'); s.setProperty('--accent-l', a[2]+'%'); s.setProperty('--accent', 'hsl(' + a[0] + ' ' + a[1] + '% ' + a[2] + '%)');
     } catch (err) { try { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme = 'dark'; } catch (e) {} }
-  })();
-  </script>
-<!-- MANIFESTO (idêntico em toda página — Erro #28) -->
-<script data-ARCKHÉ-manifest="" type="application/json">
-{
+  })(); </script> <script data-arckhé-manifest="" type="application/json"> {
   "course": "oscoach",
   "tracks": [
     {
@@ -204,588 +221,25 @@
       ]
     }
   ]
-}
-</script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-
-    /* Light mode — Parte 1: base */
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    /* Light mode — Parte 2: acento (purple) */
-    html:not(.dark) .text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .bg-purple-500\/20 { background-color: rgba(124,58,237,0.12); }
-    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .bg-purple-900\/20 { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .bg-purple-900\/30 { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .border-purple-500\/30 { border-color: rgba(124,58,237,0.25); }
-    html:not(.dark) .hover\:bg-purple-500\/30:hover { background-color: rgba(124,58,237,0.18); }
-
-    /* nav: hover das outras trilhas */
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217,119,6,0.08); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13,148,136,0.08); }
-
-    /* Light mode — Parte 3: gradientes + especiais */
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.08); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-
-    /* Light mode — Parte 4: nav */
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    /* Parte 5: bordas suavizadas no DARK */
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-
-    /* SVG no claro */
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-
-    @keyframes m33-pulse { 0%,100% { opacity:.55 } 50% { opacity:1 } }
-    @media (prefers-reduced-motion: no-preference) {
-      .m33-a { animation: m33-pulse 2.8s ease-in-out infinite; }
-      .m33-a:nth-child(2){animation-delay:.25s} .m33-a:nth-child(3){animation-delay:.5s}
-      .m33-a:nth-child(4){animation-delay:.75s} .m33-a:nth-child(5){animation-delay:1s}
-    }
-  </style>
-<link href="../../../assets/learn.css" rel="stylesheet"/>
-<link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha3/modulo-3-3.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/en/curso/trilha3/modulo-3-3.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/es/curso/trilha3/modulo-3-3.html" hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha3/modulo-3-3.html" hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-oscoach/es/curso/trilha3/modulo-3-3.html" rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha3/modulo-3-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-3-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div>
-<a class="skip" href="#conteudo">Saltar al contenido</a>
-<!-- NAV (curso/trilhaN/ — T3 ATIVA) -->
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14 gap-2">
-<div class="flex items-center space-x-3 flex-shrink-0">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">AIOS</span>
-</a>
-<span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center gap-1 sm:gap-1.5">
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors whitespace-nowrap" href="../trilha1/index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentos</span></a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors whitespace-nowrap" href="../trilha2/index.html"><span class="lg:hidden">T2</span><span class="hidden lg:inline">Técnica I</span></a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10 whitespace-nowrap" href="index.html"><span class="lg:hidden">T3</span><span class="hidden lg:inline">Técnica II</span></a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors whitespace-nowrap" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Paso a paso</span></a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors whitespace-nowrap" href="../trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Avanzado</span></a>
-<span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
-<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
-<span aria-hidden="true">◷</span><span class="hidden md:inline">Mi recorrido</span>
-<span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
-</button>
-<div class="relative">
-<button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-ARCKHÉ-appearance-toggle="#ARCKHÉ-appearance-panel" type="button">
-<span aria-hidden="true">◑</span><span class="hidden md:inline">Apariencia</span>
-</button>
-<div class="ARCKHÉ-appearance-pop right-0" data-ARCKHÉ-appearance="" id="ARCKHÉ-appearance-panel">
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Oscuro</button><button data-ARCKHÉ-set-theme="claro" type="button">Claro</button><button data-ARCKHÉ-set-theme="sepia" type="button">Sepia</button></div>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-theme="foco" type="button">Enfoque</button><button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fuente</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-font="inter" type="button">Inter</button><button data-ARCKHÉ-set-font="system" type="button">Sistema</button><button data-ARCKHÉ-set-font="leitura" type="button">Lectura</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamaño</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-fontscale="100" type="button">A</button><button data-ARCKHÉ-set-fontscale="112" type="button">A+</button><button data-ARCKHÉ-set-fontscale="125" type="button">A++</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Ancho</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-linewidth="60" type="button">Estrecho</button><button data-ARCKHÉ-set-linewidth="68" type="button">Medio</button><button data-ARCKHÉ-set-linewidth="75" type="button">Amplio</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entre líneas</span>
-<div class="ARCKHÉ-segment"><button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button><button data-ARCKHÉ-set-leading="1.7" type="button">Cómodo</button></div>
-</div>
-<div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span>
-<div class="ARCKHÉ-accent-grid">
-<button aria-label="Acento esmeralda" data-ARCKHÉ-set-accent="emerald" type="button"></button>
-<button aria-label="Acento azul" data-ARCKHÉ-set-accent="blue" type="button"></button>
-<button aria-label="Acento morado" data-ARCKHÉ-set-accent="purple" type="button"></button>
-<button aria-label="Acento ámbar" data-ARCKHÉ-set-accent="amber" type="button"></button>
-<button aria-label="Acento teal" data-ARCKHÉ-set-accent="teal" type="button"></button>
-<button aria-label="Acento rosa" data-ARCKHÉ-set-accent="rose" type="button"></button>
-</div>
-</div>
-</div>
-</div>
-<button aria-label="Alternar tema claro/oscuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<main data-ARCKHÉ-module="3-3" data-ARCKHÉ-track="3" id="conteudo">
-<!-- BREADCRUMB -->
-<nav aria-label="Ruta de navegación" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-purple-400" href="../../index.html">Inicio</a><span>/</span>
-<a class="hover:text-purple-400" href="index.html">Ruta 3</a><span>/</span>
-<span class="text-purple-400">Módulo 3.3</span>
-</div>
-</nav>
-<!-- HEADER do módulo -->
-<header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MÓDULO 3.3</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🤖 Agentes — roles con criterio</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">La última capa, no la primera. Skill es un verbo; <strong class="text-neutral-300">agente</strong> es el chef que elige skills, en orden y con criterio, siempre con un <strong class="text-purple-400">barrera de revisión</strong> antes de que algo salga.</p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">9</div><div class="text-xs text-neutral-400">Temas</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~58</div><div class="text-xs text-neutral-400">Minutos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Inter.</div><div class="text-xs text-neutral-400">Nivel</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Práctico</div><div class="text-xs text-neutral-400">Tipo</div></div>
-</div>
-<!-- progresso do módulo -->
-<div class="flex items-center gap-3 mt-8">
-<div aria-label="Progreso del módulo 3.3" class="ARCKHÉ-ring" data-ARCKHÉ-meter="modulo:3-3"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
-<div class="ARCKHÉ-meter-label" data-ARCKHÉ-meter="modulo:3-3"><strong data-ARCKHÉ-meter-frac="">0 de 0</strong> temas leídos · <span data-ARCKHÉ-section-counter="">Sección 1 de 9</span></div>
-</div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-<div class="lg:flex lg:gap-10">
-<!-- TOC sticky + scrollspy -->
-<aside class="hidden lg:block lg:w-56 flex-shrink-0">
-<nav aria-label="Índice de la página" class="sticky top-20 self-start" data-ARCKHÉ-toc="">
-<p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">En este módulo</p>
-<ol class="space-y-1 text-sm">
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-1">1. Skill vs agente</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-2">2. La puerta de revisión</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-3">3. Promueve solo lo que ya haces a mano</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-4">4. Agente vs. workflow vs. subagentes</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-5">5. Ejemplos</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-6">6. Puertas de revisión</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-7">7. Modelos más inteligentes</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-8">8. Copiar y ejecutar: AGENT.md</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-9">9. Delegar con criterio</a></li>
-</ol>
-</nav>
-</aside>
-<!-- ARTIGO -->
-<article class="ARCKHÉ-prose flex-1 min-w-0">
-<h2 class="text-2xl font-bold mb-8">Contenido detallado</h2>
-<!-- TÓPICO 1 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-1" id="topico-1" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold pt-1">🧑‍🍳 Skill = 1 verbo; agente = el chef</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t1-p1">La diferencia esencial: una <strong class="text-purple-400">skill es un verbo</strong> — una tarea. En algún momento, varias skills relacionadas merecen convertirse en una entidad propia, equipada con criterio: el <strong class="text-purple-400">agente</strong>. No es una skill única; es un especialista que coordina <em>varias</em> skills, en el orden correcto, decidiendo cuál usar.</p>
-<div class="bg-dark-800 border border-purple-500/30 rounded-xl p-4 mb-6">
-<p class="text-sm text-purple-400 font-semibold mb-1">🌱 ¿Nuevo aquí?</p>
-<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m3-3-t1-p2">Un <strong>agente</strong> es un rol: piensa en un «empleado» de tu OS, especialista en una parte del dominio. <strong>Orquestar</strong> significa elegir y activar skills en la secuencia correcta, como un chef que decide qué herramienta tomar y prueba el plato antes de servirlo. La skill es el cuchillo; el agente es quien decide cortar.</p>
-</div>
-<!-- SVG A: agente contém skills (aninhamento) -->
-<div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
-<svg aria-label="Un agente es una caja más grande, con criterio, que contiene y coordina varias skills más pequeñas: decide qué skill usar, en qué orden, y revisa el resultado." class="w-full h-auto" role="img" viewbox="0 0 820 230">
-<defs>
-<lineargradient id="m33a-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient>
-<filter height="180%" id="m33a-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m33a-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.1" r="1.3"></circle></pattern>
-</defs>
-<rect fill="url(#m33a-grid)" height="230" width="820" x="0" y="0"></rect>
-<g filter="url(#m33a-glow)"><rect fill="#1a1230" height="150" rx="16" stroke="url(#m33a-grad)" stroke-width="2.5" width="700" x="60" y="40"></rect></g>
-<text fill="#c084fc" font-family="Inter,sans-serif" font-size="16" font-weight="700" x="84" y="70">🤖 Agente — rol con criterio</text>
-<text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="11.5" x="84" y="90">elige qué skill, en qué orden, y revisa</text>
-<g font-family="Inter,sans-serif" font-size="13" font-weight="600">
-<g class="m33-a"><rect fill="#0e1b26" height="52" rx="10" stroke="#697B93" stroke-width="2" width="190" x="96" y="116"></rect><text fill="#bfe6ff" text-anchor="middle" x="191" y="139">skill: buscar documentación</text><text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="191" y="157">un verbo</text></g>
-<g class="m33-a"><rect fill="#0e1b26" height="52" rx="10" stroke="#697B93" stroke-width="2" width="190" x="316" y="116"></rect><text fill="#bfe6ff" text-anchor="middle" x="411" y="139">skill: redactar un borrador</text><text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="411" y="157">un verbo</text></g>
-<g class="m33-a"><rect fill="#0e1b26" height="52" rx="10" stroke="#697B93" stroke-width="2" width="190" x="536" y="116"></rect><text fill="#bfe6ff" text-anchor="middle" x="631" y="139">skill: clasificar</text><text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="631" y="157">un verbo</text></g>
-</g>
-</svg>
-</div>
-<p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-purple-400">Cómo leer:</strong> el cuadro grande (morado) es el agente; los tres más pequeños (cian) son skills, cada uno un verbo. Lo que el agente agrega no es otro verbo: es la <em>criterio</em> de cuál llamar, cuándo y con qué revisión.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t1-p3">Porque confundir una skill con un agente es el error que infla el costo y la fragilidad. Si la tarea se expresa con un solo verbo, es una skill: crear un «agente» para eso es exagerado. El agente solo se justifica cuando hay varias skills que coordinar con criterio. Mantener clara esa frontera evita el antipatrón que da inicio a la Trilha 1: saltar a los agentes demasiado pronto.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Verbo</div><div class="text-xs text-neutral-400">la skill</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Chef</div><div class="text-xs text-neutral-400">el agente</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Orquesta</div><div class="text-xs text-neutral-400">varias skills</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Juicio</div><div class="text-xs text-neutral-400">cuál, cuándo, revisa</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como leído</span>
-<span class="ARCKHÉ-label-done">Leído</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 2 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-2" id="topico-2" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold pt-1">🚪 El portón de revisión antes de que algo salga</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t2-p1">Lo que hace confiable a un agente no es solo lo que hace: es el <strong class="text-purple-400">barrera de revisión</strong> (review gate) antes de que algo salga al mundo. Todo agente que produce algo que va hacia afuera (un correo electrónico, un informe, un lanzamiento) pasa por un punto de verificación: tú u otro agente revisan antes del envío.</p>
-<!-- SVG B: review gate flow -->
-<div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden">
-<svg aria-label="El flujo de una puerta de revisión: el agente genera un borrador, que pasa por una revisión; si se aprueba, sale; si se rechaza, vuelve al agente para que lo rehaga." class="w-full h-auto" role="img" viewbox="0 0 880 270">
-<defs>
-<lineargradient id="m33b-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient>
-<filter height="180%" id="m33b-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="32" id="m33b-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.1" r="1.3"></circle></pattern>
-<marker id="m33b-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker>
-<marker id="m33b-ahr" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#f87171"></path></marker>
-<marker id="m33b-ahg" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#c084fc"></path></marker>
-</defs>
-<rect fill="url(#m33b-grid)" height="270" width="880" x="0" y="0"></rect>
-<!-- agente -->
-<rect fill="#0e1b26" height="56" rx="11" stroke="#697B93" stroke-width="2" width="150" x="40" y="100"></rect><text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" x="115" y="132">Agente</text>
-<!-- rascunho -->
-<rect fill="#0e1b26" height="56" rx="11" stroke="#697B93" stroke-width="2" width="150" x="250" y="100"></rect><text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" x="325" y="132">Borrador</text>
-<!-- diamante revisêo (foco) -->
-<g filter="url(#m33b-glow)"><polygon fill="#1a1230" points="540,80 620,128 540,176 460,128" stroke="url(#m33b-grad)" stroke-width="2.5"></polygon></g>
-<text fill="#c084fc" font-family="Inter,sans-serif" font-size="14" font-weight="700" text-anchor="middle" x="540" y="124">Revisión</text>
-<text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="540" y="142">¿pasa?</text>
-<!-- sai pra fora -->
-<rect fill="#1a1230" height="56" rx="11" stroke="#c084fc" stroke-width="2" width="160" x="690" y="100"></rect><text fill="#c084fc" font-family="Inter,sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" x="770" y="125">Va hacia afuera</text><text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="770" y="143">correo electrónico, informe…</text>
-<!-- setas -->
-<path d="M190,128 L250,128" fill="none" marker-end="url(#m33b-ah)" opacity="0.7" stroke="#697B93" stroke-width="2.2"></path>
-<path d="M400,128 L460,128" fill="none" marker-end="url(#m33b-ah)" opacity="0.7" stroke="#697B93" stroke-width="2.2"></path>
-<path d="M620,128 L690,128" fill="none" marker-end="url(#m33b-ahg)" opacity="0.8" stroke="#c084fc" stroke-width="2.4"></path>
-<text fill="#c084fc" font-family="Inter,sans-serif" font-size="11.5" font-weight="600" text-anchor="middle" x="652" y="118">sí ✓</text>
-<!-- volta (reprovado) -->
-<path d="M540,176 C540,236 115,236 115,156" fill="none" marker-end="url(#m33b-ahr)" opacity="0.8" stroke="#f87171" stroke-width="2.2"></path>
-<text fill="#f87171" font-family="Inter,sans-serif" font-size="11.5" font-weight="600" text-anchor="middle" x="320" y="232">no ✗ — vuelve y reházlo</text>
-</svg>
-</div>
-<p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-purple-400">Cómo leer:</strong> el borrador del agente no sale directamente. Pasa por la revisión (el rombo morado). «Sí» sigue hacia el mundo; «no» (rojo) vuelve al agente para que lo rehaga. Ese ciclo es lo que evita que tonterías lleguen al cliente.</p>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Quién revisa</h3>
-<p class="text-neutral-300 text-sm">El revisor puede ser <strong class="text-neutral-100">tú</strong> (humano en el ciclo, dando el OK final) o <strong class="text-neutral-100">otro agente</strong> — el revisor escéptico del tema 6. En dominios serios (dinero, asuntos legales), el filtro es obligatorio; es lo que sostiene la confianza en el agente.</p>
-</div>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t2-p2">Porque un agente sin barrera es un riesgo suelto. Con el review gate, ganas autonomía sin perder el control: el agente trabaja, pero nada irreversible sucede sin pasar por la revisión. Es el equivalente, en la capa de agentes, al hack de solo lectura de la capa de herramientas: seguridad desde el diseño.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Review gate</div><div class="text-xs text-neutral-400">la puerta de revisión</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Antes de salir</div><div class="text-xs text-neutral-400">verifica lo que sale</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Humano en el bucle</div><div class="text-xs text-neutral-400">tú das el OK</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Confianza</div><div class="text-xs text-neutral-400">autonomía con control</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como leído</span>
-<span class="ARCKHÉ-label-done">Leído</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 3 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-3" id="topico-3" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold pt-1">🔼 Promueve solo una rutina que ya haces a mano</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t3-p1">El criterio para decidir cuándo crear un agente es directo: convierte en agente solo una rutina que tú <strong class="text-purple-400">ya ejecuta manualmente hoy</strong>, con skills que ya existen para que lo orqueste. Es el mismo "empieza de forma manual" de la capa de skills, un nivel más arriba: el agente no es donde empiezas, sino a donde llegas.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ Listo para convertirse en agente</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Ya haces esta rutina a mano, repetidamente.</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Ya existen skills para que el agente las orqueste.</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Hay una puerta de revisión clara antes del envío.</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Agente de teatro</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Agente para algo que nunca hiciste a mano.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>No hay ninguna habilidad debajo, solo una promesa.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Parece potente, pero no ofrece nada confiable.</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-red-400 mb-2 flex items-center"><span class="mr-2">⚠️</span> El error n.º 1 del curso, otra vez</h3>
-<p class="text-neutral-300 text-sm">La mayoría de las personas empieza por la capa de agentes, la última que debería tocar. Un agente es un "empleado" que solo tiene sentido contratar después de que hayas construido el contexto, las skills y las reglas. Sin esa base, el agente no tiene en qué apoyarse.</p>
-</div>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t3-p2">Porque es el freno al entusiasmo. Los agentes son la parte "divertida", y por eso la tentación de empezar por ellos es enorme. Promover solo rutinas reales, con skills listas debajo, garantiza que cada agente sea un trabajador de verdad, no un adorno que impresiona y falla.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Rutina real</div><div class="text-xs text-neutral-400">ya lo hace manualmente</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Skills primero</div><div class="text-xs text-neutral-400">prerrequisito</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Última capa</div><div class="text-xs text-neutral-400">no la primera</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Sin teatro</div><div class="text-xs text-neutral-400">trabajador de verdad</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como leído</span>
-<span class="ARCKHÉ-label-done">Leído</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 4 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-4" id="topico-4" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold pt-1">🔀 Agente vs. workflow vs. subagentes desechables</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t4-p1">No todo trabajo merece un "empleado" permanente. Antes de crear un agente, pregúntate: <strong class="text-purple-400">¿realmente necesitas un agente o solo un proceso que se ejecute de vez en cuando?</strong> Una auditoría puntual de cientos de archivos quizá sea un <strong class="text-neutral-100">workflow dinámico</strong>, no un agente fijo. Y cuando necesita más fuerza bruta, subes <strong class="text-neutral-100">subagentes descartables</strong>.</p>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><div class="text-2xl mb-2">🧑‍💼</div><div class="font-semibold mb-1">Agente fijo</div><p class="text-xs text-neutral-400">Un rol permanente que tú «contratas». Tiene sentido para rutinas recurrentes que requieren criterio; por ejemplo, el agente de respuesta.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><div class="text-2xl mb-2">⚙️</div><div class="font-semibold mb-1">Workflow dinámico</div><p class="text-xs text-neutral-400">Un proceso puntual, creado para una tarea específica; por ejemplo, auditar cientos de archivos una sola vez. No necesita un «empleado».</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><div class="text-2xl mb-2">🧨</div><div class="font-semibold mb-1">Subagentes desechables</div><p class="text-xs text-neutral-400">Cuando necesitas mucho más firepower, lanza varios agentes throwaway para encargarse de la carga y luego descártalos.</p></div>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">🔎</span> La escala de la elección</h3>
-<p class="text-neutral-300 text-sm">Piensa en términos de escala: una tarea única y grande → workflow. Una rutina recurrente que requiere criterio → agente fijo. Un pico de carga que exige paralelismo → subagentes descartables. Elegir la forma adecuada evita crear un "empleado" permanente para un trabajo que ocurre una sola vez.</p>
-</div>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t4-p2">Porque «agente» no es la única respuesta, ni siempre la mejor. Tratar todo como un agente fijo llena el OS de roles que rara vez se ejecutan. Distinguir entre agente, workflow y sub-agentes te permite aplicar la forma adecuada a cada tarea y ahorrar contexto y mantenimiento.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Agente fijo</div><div class="text-xs text-neutral-400">rol permanente</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Workflow</div><div class="text-xs text-neutral-400">tarea puntual</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Subagentes</div><div class="text-xs text-neutral-400">desechable, bajo carga</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Poder de fuego</div><div class="text-xs text-neutral-400">paralelismo cuando lo necesitas</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como leído</span>
-<span class="ARCKHÉ-label-done">Leído</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 5 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-5" id="topico-5" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold pt-1">🗂️ Ejemplos: agente de respuesta y de deep research</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t5-p1">En Freedom OS, los agentes surgieron de rutinas que el autor ya hacía a mano. Muestran la capa activa: cada agente es un "empleado" con un trabajo claro, y van apareciendo otros nuevos a medida que el OS madura.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-4">Por qué aprender — cómo aparecieron los agentes</h3>
-<div class="space-y-6 mb-6">
-<div class="flex items-start gap-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">1</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Agente de respuesta</h4><p class="text-neutral-300 text-sm">Tiene acceso a Gmail (vía CLI). Cuando el autor dice "revisa mi correo", consulta los mensajes de las agencias, reúne los 10 documentos correctos y <strong class="text-neutral-100">redacta las respuestas</strong> — el autor solo revisa y envía (review gate).</p></div>
-</div>
-<div class="flex items-start gap-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">2</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Agente de investigación profunda</h4><p class="text-neutral-300 text-sm">Monitorea constantemente los cambios en las leyes de pasaporte y residencia. Cuando un país cambia la legislación (p. ej., la nueva ley tributaria de Turquía), indica que conviene revisar esa ciudadanía.</p></div>
-</div>
-<div class="flex items-start gap-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">3</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Un OS vivo</h4><p class="text-neutral-300 text-sm">Cada parte es muy intencional, con etapas de revisión. Los agentes no surgieron de una vez: se incorporaron uno a uno, a medida que se consolidaban las rutinas.</p></div>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> El hilo conductor</h3>
-<p class="text-neutral-300 text-sm">Fíjate: el agente de respuesta usa una <strong class="text-neutral-100">CLI</strong> (Gmail) y varias <strong class="text-neutral-100">skills</strong> (buscar un documento, redactar un borrador). Solo fue posible porque las capas inferiores —contexto, skills, herramientas— ya existían. Es toda la Ruta 3 convergiendo en un agente.</p>
-</div>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t5-p2">Porque los ejemplos reales sacan al agente de lo abstracto. Muestran que un agente es un trabajador con un alcance claro —no una "IA mágica"— y que se apoya en las skills y herramientas que ya construiste. Es tu modelo para diseñar el primer agente de tu OS.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Agente de respuesta</div><div class="text-xs text-neutral-400">redacta, tú envías</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Deep research</div><div class="text-xs text-neutral-400">monitorea los cambios</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Uno a uno</div><div class="text-xs text-neutral-400">úsalo poco a poco</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">OS vivo</div><div class="text-xs text-neutral-400">intencional, con gates</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como leído</span>
-<span class="ARCKHÉ-label-done">Leído</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 6 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-6" id="topico-6" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold pt-1">🛡️ Review gates: el revisor escéptico</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t6-p1">La puerta del tema 2 recibe un nombre cuando el revisor es otro agente: el <strong class="text-purple-400">revisor escéptico</strong> (abogado del diablo). Es un agente diseñado para "regañarte antes que el contador" —o el cliente—: revisa el trabajo con una mirada adversarial antes de que salga.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ Con un revisor escéptico</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Tu OS te hace una crítica dura antes de que el error se filtre.</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Menos idas y vueltas con el contador/cliente.</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>El agente busca la fuente del problema antes que tú.</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Sin gate adversarial</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>El error solo aparece cuando se queja el contador.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Trabajo repetido y desgaste para quien lo recibe.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>El agente «vendedor de sí mismo» no se cuestiona.</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">🔎</span> Caso real</h3>
-<p class="text-neutral-300 text-sm">En Tax OS, antes de enviar un ledger al contador, un revisor escéptico comprueba si hay algo extraño. En consultoría, el revisor puede asumir la <strong class="text-neutral-100">voz del cliente</strong> — un agente con nombre y contacto, como referencia principal de todas las reuniones sintetizadas — y a veces quieres <strong class="text-neutral-100">varios</strong> revisores adversariales, no uno solo.</p>
-</div>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t6-p2">Porque el revisor escéptico es lo que transforma la autonomía en confianza. Reduce la probabilidad de que un error llegue a quien importa, disminuye las interacciones tediosas (que arruinan lo que te gusta hacer) y te permite delegar de verdad. Es el punto de revisión en su forma más poderosa.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Revisor escéptico</div><div class="text-xs text-neutral-400">abogado del diablo</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Adversarial</div><div class="text-xs text-neutral-400">pregunta antes</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Voz del cliente</div><div class="text-xs text-neutral-400">revisor designado</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Varios gates</div><div class="text-xs text-neutral-400">a veces más de uno</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como leído</span>
-<span class="ARCKHÉ-label-done">Leído</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 7 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-7" id="topico-7" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">7</span>
-<h2 class="text-2xl font-bold pt-1">🧠 Modelos más inteligentes → menos instrucciones, quizá ningún agente</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t7-p1">Un punto que cambia la forma en que gestionas la capa: los agentes <strong class="text-purple-400">cambian con el tiempo</strong>. A medida que los modelos se vuelven más inteligentes, el mismo agente necesita <strong class="text-neutral-100">menos instrucciones</strong> para obtener el mismo resultado — o puede dejar de ser necesario, porque Claude Code o Codex ya lo hacen de forma nativa.</p>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Revisa, no acumules</h3>
-<p class="text-neutral-300 text-sm">Pregunta de vez en cuando: "¿este agente todavía necesita todas estas instrucciones? ¿Todavía necesita <strong class="text-neutral-100">existir</strong>, ¿o el modelo ya lo resuelve por sí solo?". Tratar a los agentes como permanentes para siempre es el camino a la hinchazón; revisarlos mantiene el OS ágil.</p>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">🔎</span> Qué decae según el dominio</h3>
-<p class="text-neutral-300 text-sm">Recuerda la Trilha 1: cada capa se deteriora a un ritmo distinto. Los agentes cambian porque los modelos evolucionan; la identidad tiende a ser más estática; el contexto puede necesitar una actualización mensual. Saber qué decae (y cuándo) es parte de mantener vivo el OS.</p>
-</div>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t7-p2">Porque te protege de la acumulación. Si nunca vuelves a revisar los agentes, terminas con una flota de "empleados" que quizá el nuevo modelo ya no necesita. Auditar periódicamente —¿menos instrucciones? ¿sigue siendo necesario?— es lo que mantiene la capa de agentes en proporción con lo que realmente necesitas.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Menos instrucciones</div><div class="text-xs text-neutral-400">mejores modelos</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Quizás ninguno</div><div class="text-xs text-neutral-400">lo que el harness ya hace</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Revisitar</div><div class="text-xs text-neutral-400">audita periódicamente</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Conciso</div><div class="text-xs text-neutral-400">proporcional a lo necesario</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como leído</span>
-<span class="ARCKHÉ-label-done">Leído</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 8 — PRÁTICO / COPY-RUN -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-8" id="topico-8" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">8</span>
-<h2 class="text-2xl font-bold pt-1">📄 Copy-run: el esqueleto de un AGENT.md</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t8-p1">Hora de bosquejar tu primer agente. Un agente vive en un archivo <span class="font-mono text-sm">AGENT.md</span> (en la carpeta <span class="font-mono text-sm">agents/</span> del OS) con partes claras: el <strong class="text-purple-400">rol</strong>, las <strong class="text-purple-400">skills</strong> que orquesta, la <strong class="text-purple-400">orden</strong>, o <strong class="text-purple-400">review gate</strong> y los <strong class="text-purple-400">límites</strong>. Copia el esqueleto de abajo y complétalo para una rutina que ya haces a mano.</p>
-<!-- CODE BOX copy-run: esqueleto AGENT.md -->
-<div class="bg-dark-800 border border-purple-500/30 rounded-xl p-5 mb-6">
-<div class="flex items-center gap-2 mb-3"><span class="text-lg">📋</span><h4 class="font-bold text-purple-400">Copia y completa — agents/&lt;nome&gt;/AGENT.md</h4></div>
-<p class="text-sm text-neutral-300 mb-1"><strong class="text-neutral-100">Objetivo:</strong> esbozar un agente que orqueste las skills que ya tienes, con una puerta de revisión antes de cualquier envío.</p>
-<p class="text-xs text-neutral-500 mb-2 font-semibold">Crea el archivo y cambia lo que está entre &lt; &gt;:</p>
-<pre class="font-mono text-xs sm:text-sm text-neutral-200 bg-dark-900 border border-dark-600 rounded-lg p-4 overflow-x-auto leading-relaxed whitespace-pre-wrap">---
+} </script> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .bg-purple-500\/20{background-color:rgba(124,58,237,.12)}html:not(.dark) .bg-purple-500\/10{background-color:rgba(124,58,237,.08)}html:not(.dark) .bg-purple-900\/20{background-color:rgba(124,58,237,.08)}html:not(.dark) .bg-purple-900\/30{background-color:rgba(124,58,237,.08)}html:not(.dark) .border-purple-500\/30{border-color:rgba(124,58,237,.25)}html:not(.dark) .hover\:bg-purple-500\/30:hover{background-color:rgba(124,58,237,.18)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}@keyframes m33-pulse{0%,100%{opacity:.55}50%{opacity:1}}@media (prefers-reduced-motion:no-preference){.m33-a{animation:m33-pulse 2.8s ease-in-out infinite}.m33-a:nth-child(2){animation-delay:.25s}.m33-a:nth-child(3){animation-delay:.5s}.m33-a:nth-child(4){animation-delay:.75s}.m33-a:nth-child(5){animation-delay:1s}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="../../../assets/learn.css" rel="stylesheet"> <link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha3/modulo-3-3.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-oscoach/en/curso/trilha3/modulo-3-3.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-oscoach/es/curso/trilha3/modulo-3-3.html" hreflang="es" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-oscoach/curso/trilha3/modulo-3-3.html" hreflang="x-default" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-oscoach/es/curso/trilha3/modulo-3-3.html" rel="canonical"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha3/modulo-3-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-3-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">ES</a></div> <a class="skip" href="#conteudo">Saltar al contenido</a> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14 gap-2"> <div class="flex items-center space-x-3 flex-shrink-0"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🧠</span><span class="font-bold text-lg hidden sm:inline">AIOS</span> </a> <span class="text-neutral-600 hidden sm:inline">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> </div> <div class="flex items-center gap-1 sm:gap-1.5"> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors whitespace-nowrap" href="../trilha1/index.html"><span class="lg:hidden">T1</span><span class="hidden lg:inline">Fundamentos</span></a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors whitespace-nowrap" href="../trilha2/index.html"><span class="lg:hidden">T2</span><span class="hidden lg:inline">Técnica I</span></a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10 whitespace-nowrap" href="index.html"><span class="lg:hidden">T3</span><span class="hidden lg:inline">Técnica II</span></a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors whitespace-nowrap" href="../trilha4/index.html"><span class="lg:hidden">T4</span><span class="hidden lg:inline">Paso a paso</span></a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors whitespace-nowrap" href="../trilha5/index.html"><span class="lg:hidden">T5</span><span class="hidden lg:inline">Avanzado</span></a> <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span> <button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-arckhé-journey-open="" type="button"> <span aria-hidden="true">◷</span><span class="hidden md:inline">Mi recorrido</span> <span class="ARCKHÉ-journey-badge" data-count="0" data-arckhé-journey-badge=""></span> </button> <div class="relative"> <button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-arckhé-appearance-toggle="#ARCKHÉ-appearance-panel" type="button"> <span aria-hidden="true">◑</span><span class="hidden md:inline">Apariencia</span> </button> <div class="ARCKHÉ-appearance-pop right-0" data-arckhé-appearance="" id="ARCKHÉ-appearance-panel"> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tema</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-theme="ARCKHÉ-dark" type="button">Oscuro</button><button data-arckhé-set-theme="claro" type="button">Claro</button><button data-arckhé-set-theme="sepia" type="button">Sepia</button></div> <div class="ARCKHÉ-segment"><button data-arckhé-set-theme="foco" type="button">Enfoque</button><button data-arckhé-set-theme="contraste" type="button">Alto contraste</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Fuente</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-font="inter" type="button">Inter</button><button data-arckhé-set-font="system" type="button">Sistema</button><button data-arckhé-set-font="leitura" type="button">Lectura</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Tamaño</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-fontscale="100" type="button">A</button><button data-arckhé-set-fontscale="112" type="button">A+</button><button data-arckhé-set-fontscale="125" type="button">A++</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Ancho</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-linewidth="60" type="button">Estrecho</button><button data-arckhé-set-linewidth="68" type="button">Medio</button><button data-arckhé-set-linewidth="75" type="button">Amplio</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Entre líneas</span> <div class="ARCKHÉ-segment"><button data-arckhé-set-leading="1.45" type="button">Compacto</button><button data-arckhé-set-leading="1.7" type="button">Cómodo</button></div> </div> <div class="ARCKHÉ-pref-group"><span class="ARCKHÉ-pref-group__label">Acento</span> <div class="ARCKHÉ-accent-grid"> <button aria-label="Acento esmeralda" data-arckhé-set-accent="emerald" type="button"></button> <button aria-label="Acento azul" data-arckhé-set-accent="blue" type="button"></button> <button aria-label="Acento morado" data-arckhé-set-accent="purple" type="button"></button> <button aria-label="Acento ámbar" data-arckhé-set-accent="amber" type="button"></button> <button aria-label="Acento teal" data-arckhé-set-accent="teal" type="button"></button> <button aria-label="Acento rosa" data-arckhé-set-accent="rose" type="button"></button> </div> </div> </div> </div> <button aria-label="Alternar tema claro/oscuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <main data-arckhé-module="3-3" data-arckhé-track="3" id="conteudo"> <nav aria-label="Ruta de navegación" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-purple-400" href="../../index.html">Inicio</a><span>/</span> <a class="hover:text-purple-400" href="index.html">Ruta 3</a><span>/</span> <span class="text-purple-400">Módulo 3.3</span> </div> </nav> <header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MÓDULO 3.3</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🤖 Agentes — roles con criterio</h1> <p class="text-lg text-neutral-400 max-w-3xl">La última capa, no la primera. Skill es un verbo; <strong class="text-neutral-300">agente</strong> es el chef que elige skills, en orden y con criterio, siempre con un <strong class="text-purple-400">barrera de revisión</strong> antes de que algo salga.</p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">9</div><div class="text-xs text-neutral-400">Temas</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~58</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Inter.</div><div class="text-xs text-neutral-400">Nivel</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Práctico</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> <div class="flex items-center gap-3 mt-8"> <div aria-label="Progreso del módulo 3.3" class="ARCKHÉ-ring" data-arckhé-meter="modulo:3-3"><span class="ARCKHÉ-ring__value" data-arckhé-meter-pct="">0%</span></div> <div class="ARCKHÉ-meter-label" data-arckhé-meter="modulo:3-3"><strong data-arckhé-meter-frac="">0 de 0</strong> temas leídos · <span data-arckhé-section-counter="">Sección 1 de 9</span></div> </div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10"> <div class="lg:flex lg:gap-10"> <aside class="hidden lg:block lg:w-56 flex-shrink-0"> <nav aria-label="Índice de la página" class="sticky top-20 self-start" data-arckhé-toc=""> <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">En este módulo</p> <ol class="space-y-1 text-sm"> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-1">1. Skill vs agente</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-2">2. La puerta de revisión</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-3">3. Promueve solo lo que ya haces a mano</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-4">4. Agente vs. workflow vs. subagentes</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-5">5. Ejemplos</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-6">6. Puertas de revisión</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-7">7. Modelos más inteligentes</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-8">8. Copiar y ejecutar: AGENT.md</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-purple-400" href="#topico-9">9. Delegar con criterio</a></li> </ol> </nav> </aside> <article class="ARCKHÉ-prose flex-1 min-w-0"> <h2 class="text-2xl font-bold mb-8">Contenido detallado</h2> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-1" id="topico-1" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold pt-1">🧑‍🍳 Skill = 1 verbo; agente = el chef</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-3-t1-p1">La diferencia esencial: una <strong class="text-purple-400">skill es un verbo</strong> — una tarea. En algún momento, varias skills relacionadas merecen convertirse en una entidad propia, equipada con criterio: el <strong class="text-purple-400">agente</strong>. No es una skill única; es un especialista que coordina <em>varias</em> skills, en el orden correcto, decidiendo cuál usar.</p> <div class="bg-dark-800 border border-purple-500/30 rounded-xl p-4 mb-6"> <p class="text-sm text-purple-400 font-semibold mb-1">🌱 ¿Nuevo aquí?</p> <p class="text-sm text-neutral-300" data-arckhé-block="m3-3-t1-p2">Un <strong>agente</strong> es un rol: piensa en un «empleado» de tu OS, especialista en una parte del dominio. <strong>Orquestar</strong> significa elegir y activar skills en la secuencia correcta, como un chef que decide qué herramienta tomar y prueba el plato antes de servirlo. La skill es el cuchillo; el agente es quien decide cortar.</p> </div> <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden"> <svg aria-label="Un agente es una caja más grande, con criterio, que contiene y coordina varias skills más pequeñas: decide qué skill usar, en qué orden, y revisa el resultado." class="w-full h-auto" role="img" viewbox="0 0 820 230"> <defs> <lineargradient id="m33a-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient> <filter height="180%" id="m33a-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m33a-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.1" r="1.3"></circle></pattern> </defs> <rect fill="url(#m33a-grid)" height="230" width="820" x="0" y="0"></rect> <g filter="url(#m33a-glow)"><rect fill="#1a1230" height="150" rx="16" stroke="url(#m33a-grad)" stroke-width="2.5" width="700" x="60" y="40"></rect></g> <text fill="#c084fc" font-family="Inter,sans-serif" font-size="16" font-weight="700" x="84" y="70">🤖 Agente — rol con criterio</text> <text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="11.5" x="84" y="90">elige qué skill, en qué orden, y revisa</text> <g font-family="Inter,sans-serif" font-size="13" font-weight="600"> <g class="m33-a"><rect fill="#0e1b26" height="52" rx="10" stroke="#697B93" stroke-width="2" width="190" x="96" y="116"></rect><text fill="#bfe6ff" text-anchor="middle" x="191" y="139">skill: buscar documentación</text><text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="191" y="157">un verbo</text></g> <g class="m33-a"><rect fill="#0e1b26" height="52" rx="10" stroke="#697B93" stroke-width="2" width="190" x="316" y="116"></rect><text fill="#bfe6ff" text-anchor="middle" x="411" y="139">skill: redactar un borrador</text><text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="411" y="157">un verbo</text></g> <g class="m33-a"><rect fill="#0e1b26" height="52" rx="10" stroke="#697B93" stroke-width="2" width="190" x="536" y="116"></rect><text fill="#bfe6ff" text-anchor="middle" x="631" y="139">skill: clasificar</text><text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="631" y="157">un verbo</text></g> </g> </svg> </div> <p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-purple-400">Cómo leer:</strong> el cuadro grande (morado) es el agente; los tres más pequeños (cian) son skills, cada uno un verbo. Lo que el agente agrega no es otro verbo: es la <em>criterio</em> de cuál llamar, cuándo y con qué revisión.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-3-t1-p3">Porque confundir una skill con un agente es el error que infla el costo y la fragilidad. Si la tarea se expresa con un solo verbo, es una skill: crear un «agente» para eso es exagerado. El agente solo se justifica cuando hay varias skills que coordinar con criterio. Mantener clara esa frontera evita el antipatrón que da inicio a la Trilha 1: saltar a los agentes demasiado pronto.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Verbo</div><div class="text-xs text-neutral-400">la skill</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Chef</div><div class="text-xs text-neutral-400">el agente</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Orquesta</div><div class="text-xs text-neutral-400">varias skills</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Juicio</div><div class="text-xs text-neutral-400">cuál, cuándo, revisa</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como leído</span> <span class="ARCKHÉ-label-done">Leído</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-2" id="topico-2" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold pt-1">🚪 El portón de revisión antes de que algo salga</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-3-t2-p1">Lo que hace confiable a un agente no es solo lo que hace: es el <strong class="text-purple-400">barrera de revisión</strong> (review gate) antes de que algo salga al mundo. Todo agente que produce algo que va hacia afuera (un correo electrónico, un informe, un lanzamiento) pasa por un punto de verificación: tú u otro agente revisan antes del envío.</p> <div class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-3 overflow-hidden"> <svg aria-label="El flujo de una puerta de revisión: el agente genera un borrador, que pasa por una revisión; si se aprueba, sale; si se rechaza, vuelve al agente para que lo rehaga." class="w-full h-auto" role="img" viewbox="0 0 880 270"> <defs> <lineargradient id="m33b-grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c084fc"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient> <filter height="180%" id="m33b-glow" width="180%" x="-40%" y="-40%"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="32" id="m33b-grid" patternunits="userSpaceOnUse" width="32"><circle cx="1.3" cy="1.3" fill="#a855f7" opacity="0.1" r="1.3"></circle></pattern> <marker id="m33b-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker> <marker id="m33b-ahr" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#f87171"></path></marker> <marker id="m33b-ahg" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#c084fc"></path></marker> </defs> <rect fill="url(#m33b-grid)" height="270" width="880" x="0" y="0"></rect> <rect fill="#0e1b26" height="56" rx="11" stroke="#697B93" stroke-width="2" width="150" x="40" y="100"></rect><text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" x="115" y="132">Agente</text> <rect fill="#0e1b26" height="56" rx="11" stroke="#697B93" stroke-width="2" width="150" x="250" y="100"></rect><text fill="#bfe6ff" font-family="Inter,sans-serif" font-size="13.5" font-weight="600" text-anchor="middle" x="325" y="132">Borrador</text> <g filter="url(#m33b-glow)"><polygon fill="#1a1230" points="540,80 620,128 540,176 460,128" stroke="url(#m33b-grad)" stroke-width="2.5"></polygon></g> <text fill="#c084fc" font-family="Inter,sans-serif" font-size="14" font-weight="700" text-anchor="middle" x="540" y="124">Revisión</text> <text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="540" y="142">¿pasa?</text> <rect fill="#1a1230" height="56" rx="11" stroke="#c084fc" stroke-width="2" width="160" x="690" y="100"></rect><text fill="#c084fc" font-family="Inter,sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" x="770" y="125">Va hacia afuera</text><text fill="#e9d5ff" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="770" y="143">correo electrónico, informe…</text> <path d="M190,128 L250,128" fill="none" marker-end="url(#m33b-ah)" opacity="0.7" stroke="#697B93" stroke-width="2.2"></path> <path d="M400,128 L460,128" fill="none" marker-end="url(#m33b-ah)" opacity="0.7" stroke="#697B93" stroke-width="2.2"></path> <path d="M620,128 L690,128" fill="none" marker-end="url(#m33b-ahg)" opacity="0.8" stroke="#c084fc" stroke-width="2.4"></path> <text fill="#c084fc" font-family="Inter,sans-serif" font-size="11.5" font-weight="600" text-anchor="middle" x="652" y="118">sí ✓</text> <path d="M540,176 C540,236 115,236 115,156" fill="none" marker-end="url(#m33b-ahr)" opacity="0.8" stroke="#f87171" stroke-width="2.2"></path> <text fill="#f87171" font-family="Inter,sans-serif" font-size="11.5" font-weight="600" text-anchor="middle" x="320" y="232">no ✗ — vuelve y reházlo</text> </svg> </div> <p class="text-xs text-neutral-400 mb-6 px-1"><strong class="text-purple-400">Cómo leer:</strong> el borrador del agente no sale directamente. Pasa por la revisión (el rombo morado). «Sí» sigue hacia el mundo; «no» (rojo) vuelve al agente para que lo rehaga. Ese ciclo es lo que evita que tonterías lleguen al cliente.</p> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Quién revisa</h3> <p class="text-neutral-300 text-sm">El revisor puede ser <strong class="text-neutral-100">tú</strong> (humano en el ciclo, dando el OK final) o <strong class="text-neutral-100">otro agente</strong> — el revisor escéptico del tema 6. En dominios serios (dinero, asuntos legales), el filtro es obligatorio; es lo que sostiene la confianza en el agente.</p> </div> <h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-3-t2-p2">Porque un agente sin barrera es un riesgo suelto. Con el review gate, ganas autonomía sin perder el control: el agente trabaja, pero nada irreversible sucede sin pasar por la revisión. Es el equivalente, en la capa de agentes, al hack de solo lectura de la capa de herramientas: seguridad desde el diseño.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Review gate</div><div class="text-xs text-neutral-400">la puerta de revisión</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Antes de salir</div><div class="text-xs text-neutral-400">verifica lo que sale</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Humano en el bucle</div><div class="text-xs text-neutral-400">tú das el OK</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Confianza</div><div class="text-xs text-neutral-400">autonomía con control</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como leído</span> <span class="ARCKHÉ-label-done">Leído</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-3" id="topico-3" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold pt-1">🔼 Promueve solo una rutina que ya haces a mano</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-3-t3-p1">El criterio para decidir cuándo crear un agente es directo: convierte en agente solo una rutina que tú <strong class="text-purple-400">ya ejecuta manualmente hoy</strong>, con skills que ya existen para que lo orqueste. Es el mismo "empieza de forma manual" de la capa de skills, un nivel más arriba: el agente no es donde empiezas, sino a donde llegas.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ Listo para convertirse en agente</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Ya haces esta rutina a mano, repetidamente.</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Ya existen skills para que el agente las orqueste.</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Hay una puerta de revisión clara antes del envío.</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Agente de teatro</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Agente para algo que nunca hiciste a mano.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>No hay ninguna habilidad debajo, solo una promesa.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Parece potente, pero no ofrece nada confiable.</span></li> </ul> </div> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-red-400 mb-2 flex items-center"><span class="mr-2">⚠️</span> El error n.º 1 del curso, otra vez</h3> <p class="text-neutral-300 text-sm">La mayoría de las personas empieza por la capa de agentes, la última que debería tocar. Un agente es un "empleado" que solo tiene sentido contratar después de que hayas construido el contexto, las skills y las reglas. Sin esa base, el agente no tiene en qué apoyarse.</p> </div> <h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-3-t3-p2">Porque es el freno al entusiasmo. Los agentes son la parte "divertida", y por eso la tentación de empezar por ellos es enorme. Promover solo rutinas reales, con skills listas debajo, garantiza que cada agente sea un trabajador de verdad, no un adorno que impresiona y falla.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Rutina real</div><div class="text-xs text-neutral-400">ya lo hace manualmente</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Skills primero</div><div class="text-xs text-neutral-400">prerrequisito</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Última capa</div><div class="text-xs text-neutral-400">no la primera</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Sin teatro</div><div class="text-xs text-neutral-400">trabajador de verdad</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como leído</span> <span class="ARCKHÉ-label-done">Leído</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-4" id="topico-4" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold pt-1">🔀 Agente vs. workflow vs. subagentes desechables</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-3-t4-p1">No todo trabajo merece un "empleado" permanente. Antes de crear un agente, pregúntate: <strong class="text-purple-400">¿realmente necesitas un agente o solo un proceso que se ejecute de vez en cuando?</strong> Una auditoría puntual de cientos de archivos quizá sea un <strong class="text-neutral-100">workflow dinámico</strong>, no un agente fijo. Y cuando necesita más fuerza bruta, subes <strong class="text-neutral-100">subagentes descartables</strong>.</p> <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6"> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><div class="text-2xl mb-2">🧑‍💼</div><div class="font-semibold mb-1">Agente fijo</div><p class="text-xs text-neutral-400">Un rol permanente que tú «contratas». Tiene sentido para rutinas recurrentes que requieren criterio; por ejemplo, el agente de respuesta.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><div class="text-2xl mb-2">⚙️</div><div class="font-semibold mb-1">Workflow dinámico</div><p class="text-xs text-neutral-400">Un proceso puntual, creado para una tarea específica; por ejemplo, auditar cientos de archivos una sola vez. No necesita un «empleado».</p></div> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><div class="text-2xl mb-2">🧨</div><div class="font-semibold mb-1">Subagentes desechables</div><p class="text-xs text-neutral-400">Cuando necesitas mucho más firepower, lanza varios agentes throwaway para encargarse de la carga y luego descártalos.</p></div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">🔎</span> La escala de la elección</h3> <p class="text-neutral-300 text-sm">Piensa en términos de escala: una tarea única y grande → workflow. Una rutina recurrente que requiere criterio → agente fijo. Un pico de carga que exige paralelismo → subagentes descartables. Elegir la forma adecuada evita crear un "empleado" permanente para un trabajo que ocurre una sola vez.</p> </div> <h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-3-t4-p2">Porque «agente» no es la única respuesta, ni siempre la mejor. Tratar todo como un agente fijo llena el OS de roles que rara vez se ejecutan. Distinguir entre agente, workflow y sub-agentes te permite aplicar la forma adecuada a cada tarea y ahorrar contexto y mantenimiento.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Agente fijo</div><div class="text-xs text-neutral-400">rol permanente</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Workflow</div><div class="text-xs text-neutral-400">tarea puntual</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Subagentes</div><div class="text-xs text-neutral-400">desechable, bajo carga</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Poder de fuego</div><div class="text-xs text-neutral-400">paralelismo cuando lo necesitas</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como leído</span> <span class="ARCKHÉ-label-done">Leído</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-5" id="topico-5" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold pt-1">🗂️ Ejemplos: agente de respuesta y de deep research</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-3-t5-p1">En Freedom OS, los agentes surgieron de rutinas que el autor ya hacía a mano. Muestran la capa activa: cada agente es un "empleado" con un trabajo claro, y van apareciendo otros nuevos a medida que el OS madura.</p> <h3 class="text-lg font-semibold text-purple-400 mb-4">Por qué aprender — cómo aparecieron los agentes</h3> <div class="space-y-6 mb-6"> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Agente de respuesta</h4><p class="text-neutral-300 text-sm">Tiene acceso a Gmail (vía CLI). Cuando el autor dice "revisa mi correo", consulta los mensajes de las agencias, reúne los 10 documentos correctos y <strong class="text-neutral-100">redacta las respuestas</strong> — el autor solo revisa y envía (review gate).</p></div> </div> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Agente de investigación profunda</h4><p class="text-neutral-300 text-sm">Monitorea constantemente los cambios en las leyes de pasaporte y residencia. Cuando un país cambia la legislación (p. ej., la nueva ley tributaria de Turquía), indica que conviene revisar esa ciudadanía.</p></div> </div> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">3</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">Un OS vivo</h4><p class="text-neutral-300 text-sm">Cada parte es muy intencional, con etapas de revisión. Los agentes no surgieron de una vez: se incorporaron uno a uno, a medida que se consolidaban las rutinas.</p></div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> El hilo conductor</h3> <p class="text-neutral-300 text-sm">Fíjate: el agente de respuesta usa una <strong class="text-neutral-100">CLI</strong> (Gmail) y varias <strong class="text-neutral-100">skills</strong> (buscar un documento, redactar un borrador). Solo fue posible porque las capas inferiores —contexto, skills, herramientas— ya existían. Es toda la Ruta 3 convergiendo en un agente.</p> </div> <h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-3-t5-p2">Porque los ejemplos reales sacan al agente de lo abstracto. Muestran que un agente es un trabajador con un alcance claro —no una "IA mágica"— y que se apoya en las skills y herramientas que ya construiste. Es tu modelo para diseñar el primer agente de tu OS.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Agente de respuesta</div><div class="text-xs text-neutral-400">redacta, tú envías</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Deep research</div><div class="text-xs text-neutral-400">monitorea los cambios</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Uno a uno</div><div class="text-xs text-neutral-400">úsalo poco a poco</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">OS vivo</div><div class="text-xs text-neutral-400">intencional, con gates</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como leído</span> <span class="ARCKHÉ-label-done">Leído</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-6" id="topico-6" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold pt-1">🛡️ Review gates: el revisor escéptico</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-3-t6-p1">La puerta del tema 2 recibe un nombre cuando el revisor es otro agente: el <strong class="text-purple-400">revisor escéptico</strong> (abogado del diablo). Es un agente diseñado para "regañarte antes que el contador" —o el cliente—: revisa el trabajo con una mirada adversarial antes de que salga.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ Con un revisor escéptico</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Tu OS te hace una crítica dura antes de que el error se filtre.</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Menos idas y vueltas con el contador/cliente.</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>El agente busca la fuente del problema antes que tú.</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Sin gate adversarial</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>El error solo aparece cuando se queja el contador.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Trabajo repetido y desgaste para quien lo recibe.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>El agente «vendedor de sí mismo» no se cuestiona.</span></li> </ul> </div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">🔎</span> Caso real</h3> <p class="text-neutral-300 text-sm">En Tax OS, antes de enviar un ledger al contador, un revisor escéptico comprueba si hay algo extraño. En consultoría, el revisor puede asumir la <strong class="text-neutral-100">voz del cliente</strong> — un agente con nombre y contacto, como referencia principal de todas las reuniones sintetizadas — y a veces quieres <strong class="text-neutral-100">varios</strong> revisores adversariales, no uno solo.</p> </div> <h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-3-t6-p2">Porque el revisor escéptico es lo que transforma la autonomía en confianza. Reduce la probabilidad de que un error llegue a quien importa, disminuye las interacciones tediosas (que arruinan lo que te gusta hacer) y te permite delegar de verdad. Es el punto de revisión en su forma más poderosa.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Revisor escéptico</div><div class="text-xs text-neutral-400">abogado del diablo</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Adversarial</div><div class="text-xs text-neutral-400">pregunta antes</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Voz del cliente</div><div class="text-xs text-neutral-400">revisor designado</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Varios gates</div><div class="text-xs text-neutral-400">a veces más de uno</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como leído</span> <span class="ARCKHÉ-label-done">Leído</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-7" id="topico-7" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">7</span> <h2 class="text-2xl font-bold pt-1">🧠 Modelos más inteligentes → menos instrucciones, quizá ningún agente</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-3-t7-p1">Un punto que cambia la forma en que gestionas la capa: los agentes <strong class="text-purple-400">cambian con el tiempo</strong>. A medida que los modelos se vuelven más inteligentes, el mismo agente necesita <strong class="text-neutral-100">menos instrucciones</strong> para obtener el mismo resultado — o puede dejar de ser necesario, porque Claude Code o Codex ya lo hacen de forma nativa.</p> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Revisa, no acumules</h3> <p class="text-neutral-300 text-sm">Pregunta de vez en cuando: "¿este agente todavía necesita todas estas instrucciones? ¿Todavía necesita <strong class="text-neutral-100">existir</strong>, ¿o el modelo ya lo resuelve por sí solo?". Tratar a los agentes como permanentes para siempre es el camino a la hinchazón; revisarlos mantiene el OS ágil.</p> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">🔎</span> Qué decae según el dominio</h3> <p class="text-neutral-300 text-sm">Recuerda la Trilha 1: cada capa se deteriora a un ritmo distinto. Los agentes cambian porque los modelos evolucionan; la identidad tiende a ser más estática; el contexto puede necesitar una actualización mensual. Saber qué decae (y cuándo) es parte de mantener vivo el OS.</p> </div> <h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-3-t7-p2">Porque te protege de la acumulación. Si nunca vuelves a revisar los agentes, terminas con una flota de "empleados" que quizá el nuevo modelo ya no necesita. Auditar periódicamente —¿menos instrucciones? ¿sigue siendo necesario?— es lo que mantiene la capa de agentes en proporción con lo que realmente necesitas.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Menos instrucciones</div><div class="text-xs text-neutral-400">mejores modelos</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Quizás ninguno</div><div class="text-xs text-neutral-400">lo que el harness ya hace</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Revisitar</div><div class="text-xs text-neutral-400">audita periódicamente</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Conciso</div><div class="text-xs text-neutral-400">proporcional a lo necesario</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como leído</span> <span class="ARCKHÉ-label-done">Leído</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-8" id="topico-8" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">8</span> <h2 class="text-2xl font-bold pt-1">📄 Copy-run: el esqueleto de un AGENT.md</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-3-t8-p1">Hora de bosquejar tu primer agente. Un agente vive en un archivo <span class="font-mono text-sm">AGENT.md</span> (en la carpeta <span class="font-mono text-sm">agents/</span> del OS) con partes claras: el <strong class="text-purple-400">rol</strong>, las <strong class="text-purple-400">skills</strong> que orquesta, la <strong class="text-purple-400">orden</strong>, o <strong class="text-purple-400">review gate</strong> y los <strong class="text-purple-400">límites</strong>. Copia el esqueleto de abajo y complétalo para una rutina que ya haces a mano.</p> <div class="bg-dark-800 border border-purple-500/30 rounded-xl p-5 mb-6"> <div class="flex items-center gap-2 mb-3"><span class="text-lg">📋</span><h4 class="font-bold text-purple-400">Copia y completa — agents/&lt;nome&gt;/AGENT.md</h4></div> <p class="text-sm text-neutral-300 mb-1"><strong class="text-neutral-100">Objetivo:</strong> esbozar un agente que orqueste las skills que ya tienes, con una puerta de revisión antes de cualquier envío.</p> <p class="text-xs text-neutral-500 mb-2 font-semibold">Crea el archivo y cambia lo que está entre &lt; &gt;:</p> <pre class="font-mono text-xs sm:text-sm text-neutral-200 bg-dark-900 border border-dark-600 rounded-lg p-4 overflow-x-auto leading-relaxed whitespace-pre-wrap">---
 name: &lt;nome-do-agente&gt;
 role: &lt;o funcionário que ele é, ex.: "agente de resposta de e-mail"&gt;
 ---
 
 ## Quando empregar
-&lt;a rotina que eu JÁ faço à mêo hoje e quero delegar&gt;
+&lt;a rotina que eu JÁ faço à mão hoje e quero delegar&gt;
 
 ## Skills que orquestra (já existem)
 - /&lt;skill-1&gt; — &lt;o que faz&gt;
 - /&lt;skill-2&gt; — &lt;o que faz&gt;
 
-## Ordem de operaçêo
+## Ordem de operação
 1. &lt;primeiro passo&gt;
 2. &lt;segundo passo&gt;
 3. produzir um RASCUNHO (nunca enviar direto).
 
 ## Review gate (obrigatório)
-- nada sai sem revisêo: &lt;eu confiro / um revisor cético confere&gt;;
+- nada sai sem revisão: &lt;eu confiro / um revisor cético confere&gt;;
 - se reprovar, voltar ao passo &lt;N&gt; e refazer.
 
 ## Limites (never)
@@ -793,109 +247,7 @@ role: &lt;o funcionário que ele é, ex.: "agente de resposta de e-mail"&gt;
 - &lt;ex.: só LER do CRM, nunca escrever&gt;.
 
 ## Done-check
-- &lt;como sei que o agente fez um bom trabalho&gt;.</pre>
-<div class="mt-3 bg-purple-900/20 border border-purple-500/30 rounded-lg p-3">
-<p class="text-sm text-neutral-300"><strong class="text-purple-400">Cómo verificar:</strong> lee el archivo y confirma las cinco partes: rol, skills, orden, review gate y límites. Si falta el <strong class="text-neutral-100">review gate</strong> o si alguna «skill» no existe realmente en tu carpeta <span class="font-mono text-xs">skills/</span>, el agente todavía no está listo: vuelve y construye la base antes.</p>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Consejo</h3>
-<p class="text-neutral-300 text-sm">El bloque «producir un BORRADOR (nunca enviar directamente)» + la puerta de revisión son el corazón de la seguridad. Sin ellos, tienes un agente que actúa sin freno. Empieza siempre con la puerta activada y relájala solo cuando confíes en él, nunca al revés.</p>
-</div>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t8-p2">Porque cierra la Ruta 3 con un artefacto tuyo. Al completar esta plantilla, reúnes las tres capas de acción —skills (3.1), herramientas (3.2) y agentes (3.3)— en un solo documento con criterio y revisión. Desde aquí sigues a la Ruta 4, donde el <span class="font-mono text-sm">/os-coach</span> construye todo esto contigo, capa por capa.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Rol</div><div class="text-xs text-neutral-400">el empleado que es</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Skills + orden</div><div class="text-xs text-neutral-400">lo que orquesta</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Review gate</div><div class="text-xs text-neutral-400">obligatorio</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Límites</div><div class="text-xs text-neutral-400">lo que nunca hacer</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como leído</span>
-<span class="ARCKHÉ-label-done">Leído</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 9 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-9" id="topico-9" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">9</span>
-<h2 class="text-2xl font-bold pt-1">🧭 Delegar con criterio: equipo de 3 roles, modelo adecuado y revisión cruzada</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t9-p1">Tener agentes es solo el comienzo. Lo que distingue a un OS maduro es <strong class="text-purple-400">cómo delegas</strong>: quién hace qué, con qué modelo y quién revisa el resultado. Cuatro hábitos resuelven la mayor parte.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-<div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-purple-400">1. Equipo de tres roles</h4><p class="text-neutral-300 text-sm">Es la receta <strong class="text-purple-400">R2</strong> del Agent Runtime: tres roles con funciones diferentes en lugar de un agente que lo hace todo.</p></div>
-<div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-purple-400">2. Modelo y esfuerzo adecuados</h4><p class="text-neutral-300 text-sm">El trabajo mecánico por lotes se asigna a un modelo más pequeño, con instrucciones precisas. La decisión queda en manos del agente principal.</p></div>
-<div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-purple-400">3. Consejo de Agentes</h4><p class="text-neutral-300 text-sm">Un optimista, un abogado del diablo y un analista neutral, coordinados por un maestro. Tres perspectivas antes de decidir.</p></div>
-<div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-purple-400">4. Revisión cruzada</h4><p class="text-neutral-300 text-sm">Claude y Codex: uno escribe el plan, el otro lo cuestiona, y van y vienen hasta aprobarlo.</p></div>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">🔎</span> Regla práctica</h3>
-<p class="text-neutral-300 text-sm">Pregunta antes de delegar: ¿esto es trabajo mecánico o requiere criterio? El trabajo mecánico va al modelo más pequeño, con pasos definidos. El criterio queda en manos de quien tiene todo el contexto. Y nada importante sale sin un segundo par de ojos.</p>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-6 border border-dark-600"><p class="text-sm text-neutral-300" data-ARCKHÉ-block="m3-3-t9-p3"><strong>🌱 ¿Nuevo aquí?</strong> El esfuerzo es cuánto "piensa" el modelo antes de responder. Más esfuerzo cuesta más tiempo y dinero, así que úsalo solo cuando la tarea lo requiera.</p></div>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m3-3-t9-p2">Porque delegar sin criterio sale caro y lleva a errores. Con roles claros, el modelo adecuado y una revisión cruzada, cada tarea va a quien mejor la hace y nada pasa sin verificación. Es el cierre de la Trilha 3: verbos, brazos y, ahora, gestión.</p>
-<h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">R2</div><div class="text-xs text-neutral-400">equipo de 3 roles</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Modelo adecuado</div><div class="text-xs text-neutral-400">trabajo mecánico vs. criterio</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Consejo</div><div class="text-xs text-neutral-400">3 perspectivas + maestro</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Revisión cruzada</div><div class="text-xs text-neutral-400">Claude ↔ Codex</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como leído</span>
-<span class="ARCKHÉ-label-done">Leído</span>
-</button>
-</div>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-8">
-<div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-6 sm:p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumen del módulo</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Skill = verbo; agente = chef</strong><span class="text-neutral-400"> — el agente orquesta varias skills con criterio.</span></div></div>
-<div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Review gate antes de que algo salga</strong><span class="text-neutral-400"> — nada irreversible sin verificación; tú o un revisor escéptico.</span></div></div>
-<div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Promociona solo lo que ya haces a mano</strong><span class="text-neutral-400"> — el agente es la última capa; necesita skills debajo.</span></div></div>
-<div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Agente vs. workflow vs. subagentes</strong><span class="text-neutral-400"> — elige la forma adecuada para cada carga.</span></div></div>
-<div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Los modelos mejoran</strong><span class="text-neutral-400"> — menos instrucciones, quizá ningún agente; revísalo siempre. El AGENT.md tiene el rol, las skills, el gate y los límites.</span></div></div>
-<div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Delegar con criterio</strong><span class="text-neutral-400"> — equipo de 3 roles, modelo adecuado para cada tarea y revisión cruzada hasta aprobar.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-purple-400 mb-2">Siguiente ruta:</h3>
-<p class="text-neutral-300">Ruta 4 — Paso a paso: construye tu OS con /os-coach 🛠️</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Volver a la Ruta</a>
-<a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="../trilha4/index.html">Siguiente ruta: Paso a paso →</a>
-</div>
-</div>
-</section>
-</article>
-</div>
-</div>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Ingeniería de AIOS · ARCKHÉ AI — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<!-- SCRIPTS NÚCLEO v1 -->
-<script>
-    function toggleTopic(button) {
+- &lt;como sei que o agente fez um bom trabalho&gt;.</pre> <div class="mt-3 bg-purple-900/20 border border-purple-500/30 rounded-lg p-3"> <p class="text-sm text-neutral-300"><strong class="text-purple-400">Cómo verificar:</strong> lee el archivo y confirma las cinco partes: rol, skills, orden, review gate y límites. Si falta el <strong class="text-neutral-100">review gate</strong> o si alguna «skill» no existe realmente en tu carpeta <span class="font-mono text-xs">skills/</span>, el agente todavía no está listo: vuelve y construye la base antes.</p> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> Consejo</h3> <p class="text-neutral-300 text-sm">El bloque «producir un BORRADOR (nunca enviar directamente)» + la puerta de revisión son el corazón de la seguridad. Sin ellos, tienes un agente que actúa sin freno. Empieza siempre con la puerta activada y relájala solo cuando confíes en él, nunca al revés.</p> </div> <h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-3-t8-p2">Porque cierra la Ruta 3 con un artefacto tuyo. Al completar esta plantilla, reúnes las tres capas de acción —skills (3.1), herramientas (3.2) y agentes (3.3)— en un solo documento con criterio y revisión. Desde aquí sigues a la Ruta 4, donde el <span class="font-mono text-sm">/os-coach</span> construye todo esto contigo, capa por capa.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Rol</div><div class="text-xs text-neutral-400">el empleado que es</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Skills + orden</div><div class="text-xs text-neutral-400">lo que orquesta</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Review gate</div><div class="text-xs text-neutral-400">obligatorio</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Límites</div><div class="text-xs text-neutral-400">lo que nunca hacer</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como leído</span> <span class="ARCKHÉ-label-done">Leído</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-9" id="topico-9" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl">9</span> <h2 class="text-2xl font-bold pt-1">🧭 Delegar con criterio: equipo de 3 roles, modelo adecuado y revisión cruzada</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span>Tengo una duda</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-3-t9-p1">Tener agentes es solo el comienzo. Lo que distingue a un OS maduro es <strong class="text-purple-400">cómo delegas</strong>: quién hace qué, con qué modelo y quién revisa el resultado. Cuatro hábitos resuelven la mayor parte.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"> <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-purple-400">1. Equipo de tres roles</h4><p class="text-neutral-300 text-sm">Es la receta <strong class="text-purple-400">R2</strong> del Agent Runtime: tres roles con funciones diferentes en lugar de un agente que lo hace todo.</p></div> <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-purple-400">2. Modelo y esfuerzo adecuados</h4><p class="text-neutral-300 text-sm">El trabajo mecánico por lotes se asigna a un modelo más pequeño, con instrucciones precisas. La decisión queda en manos del agente principal.</p></div> <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-purple-400">3. Consejo de Agentes</h4><p class="text-neutral-300 text-sm">Un optimista, un abogado del diablo y un analista neutral, coordinados por un maestro. Tres perspectivas antes de decidir.</p></div> <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1 text-purple-400">4. Revisión cruzada</h4><p class="text-neutral-300 text-sm">Claude y Codex: uno escribe el plan, el otro lo cuestiona, y van y vienen hasta aprobarlo.</p></div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">🔎</span> Regla práctica</h3> <p class="text-neutral-300 text-sm">Pregunta antes de delegar: ¿esto es trabajo mecánico o requiere criterio? El trabajo mecánico va al modelo más pequeño, con pasos definidos. El criterio queda en manos de quien tiene todo el contexto. Y nada importante sale sin un segundo par de ojos.</p> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-6 border border-dark-600"><p class="text-sm text-neutral-300" data-arckhé-block="m3-3-t9-p3"><strong>🌱 ¿Nuevo aquí?</strong> El esfuerzo es cuánto "piensa" el modelo antes de responder. Más esfuerzo cuesta más tiempo y dinero, así que úsalo solo cuando la tarea lo requiera.</p></div> <h3 class="text-lg font-semibold text-purple-400 mb-3">Por qué aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m3-3-t9-p2">Porque delegar sin criterio sale caro y lleva a errores. Con roles claros, el modelo adecuado y una revisión cruzada, cada tarea va a quien mejor la hace y nada pasa sin verificación. Es el cierre de la Trilha 3: verbos, brazos y, ahora, gestión.</p> <h3 class="text-lg font-semibold text-purple-400 mb-3">Conceptos clave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">R2</div><div class="text-xs text-neutral-400">equipo de 3 roles</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Modelo adecuado</div><div class="text-xs text-neutral-400">trabajo mecánico vs. criterio</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Consejo</div><div class="text-xs text-neutral-400">3 perspectivas + maestro</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-purple-400 font-semibold text-sm">Revisión cruzada</div><div class="text-xs text-neutral-400">Claude ↔ Codex</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como leído</span> <span class="ARCKHÉ-label-done">Leído</span> </button> </div> </div> </section> <section class="mb-8"> <div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-6 sm:p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumen del módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Skill = verbo; agente = chef</strong><span class="text-neutral-400"> — el agente orquesta varias skills con criterio.</span></div></div> <div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Review gate antes de que algo salga</strong><span class="text-neutral-400"> — nada irreversible sin verificación; tú o un revisor escéptico.</span></div></div> <div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Promociona solo lo que ya haces a mano</strong><span class="text-neutral-400"> — el agente es la última capa; necesita skills debajo.</span></div></div> <div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Agente vs. workflow vs. subagentes</strong><span class="text-neutral-400"> — elige la forma adecuada para cada carga.</span></div></div> <div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Los modelos mejoran</strong><span class="text-neutral-400"> — menos instrucciones, quizá ningún agente; revísalo siempre. El AGENT.md tiene el rol, las skills, el gate y los límites.</span></div></div> <div class="flex items-start gap-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Delegar con criterio</strong><span class="text-neutral-400"> — equipo de 3 roles, modelo adecuado para cada tarea y revisión cruzada hasta aprobar.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-purple-400 mb-2">Siguiente ruta:</h3> <p class="text-neutral-300">Ruta 4 — Paso a paso: construye tu OS con /os-coach 🛠️</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Volver a la Ruta</a> <a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="../trilha4/index.html">Siguiente ruta: Paso a paso →</a> </div> </div> </section> </article> </div> </div> </main> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Ingeniería de AIOS · Arckhé — 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a></p> </div> </footer> <script> function toggleTopic(button) {
       var topicItem = button.closest('.topic-item');
       if (!topicItem) return;
       var explanation = topicItem.querySelector('.topic-explanation');
@@ -919,12 +271,4 @@ role: &lt;o funcionário que ele é, ex.: "agente de resposta de e-mail"&gt;
         try { var p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}'); p.theme = nowDark ? 'ARCKHÉ-dark' : 'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); } catch (e) {}
         sync();
       });
-    })();
-  </script>
-<!-- learn.js + ARCKHÉ.init() POR ÚLTIMO (autoResume rola ao último ponto) -->
-<script src="../../../assets/learn.js"></script>
-<script>
-    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init({ autoResume: true }); }
-  </script>
-</body>
-</html>
+    })(); </script> <script src="../../../assets/learn.js"></script> <script> if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init({ autoResume: true }); } </script> </body> </html> 
